@@ -1,0 +1,64 @@
+{
+  "block": "layer3.1",
+  "shape_hwc": [
+    14,
+    14,
+    256
+  ],
+  "input_source": "Final layer3.0 values matched by the P7-E full XSim test",
+  "layer3_0_output_sha256": "ca2c81a0401f4d61d35f1f2370c75975b16d0724f164092ef2054a0718a37a09",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "generator_sha256": "0d04f97899c7787da408a568ff927eb3867b11739cbefe846455902c59b87ab9",
+  "block_io_scale": 0.030107051368773452,
+  "conv1_output_scale": 0.01814757557365838,
+  "multiplier_shift": 24,
+  "prefix_channels_per_layer": [
+    64,
+    128,
+    192
+  ],
+  "shortcut_changes_final_outputs": 13728,
+  "files": {
+    "input.mem": {
+      "bits": 8,
+      "elements": 50176,
+      "sha256": "20317cf9caa5d0f78ad8952c091d5622334c51dc8fd4ba414440a2e8daba6e7d"
+    },
+    "weights.mem": {
+      "bits": 8,
+      "elements": 1179648,
+      "sha256": "0103efe97c933f20923c067a092bae5cb19fa85e35ab3fde451742b8b567d7a9"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 512,
+      "sha256": "d3f2f6e3c2f33e969acecdd85ac8853df2578379ed7895281f538cfa3711eaf1"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 512,
+      "sha256": "ba3739012e9aea6925afd13cdf05d12175fb23cc70b791744526bde19fedb812"
+    },
+    "prefix.mem": {
+      "bits": 32,
+      "elements": 301056,
+      "sha256": "7d71518840d38ad660b64bca9d71d45a47206b63aebddf91ec2bc59a8a89ec95"
+    },
+    "acc.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "ebff909c286f9dc8ac8f1b68fbb34e8b6b3b6b5f76ea3eb7f84dd8637a7da2d6"
+    },
+    "output.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "0efe61e6b24c2cb181c920dd7bc9cd95b86fa8161f5ecf9ac0bc011cded24319"
+    },
+    "tail.mem": {
+      "bits": 32,
+      "elements": 512,
+      "sha256": "7bfc7fdb9e73c8e4dcdd7f9c611e644857bca8e1cf7af26d3644f546c75376c7"
+    }
+  }
+}

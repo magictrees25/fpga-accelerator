@@ -1,0 +1,123 @@
+{
+  "chain": [
+    "layer1.0",
+    "layer1.1",
+    "layer2.0"
+  ],
+  "input_hwc": [
+    56,
+    56,
+    64
+  ],
+  "output_hwc": [
+    28,
+    28,
+    128
+  ],
+  "scales": {
+    "input": 0.03741808012714536,
+    "conv1_output": 0.01529019179306631,
+    "shared_main_shortcut_output": 0.03599752591350886
+  },
+  "layer1_output_sha256": "985d6234c3a161d28f28c7d4ce2319d3e5a70412e92093851fcd764988d57838",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "p7b_parameter_files": {
+    "weight0.mem": "a037a3663d96399ce41e2681b9c0186b21f66ce9b14250419ff4145e365fb024",
+    "bias0.mem": "76c9fae3970cfa1d3e81416fbf9b78121b066e4d519f10ab1f3bb261bb69f2a2",
+    "mult0.mem": "25d9ee242774245c83b0b8106077275b93886f1f8f9c273661c027eb174f5109",
+    "weight1.mem": "275df69d6a42a0a3f0382bbf9347befe5ea9785235659255c8fec6f65768e601",
+    "bias1.mem": "7f64050ed9ee4389048d0a39ab85bdb8f6611414f70fe1f1fed88382c57425a2",
+    "mult1.mem": "b96aa8cd1440ed419c74fc621a5b4c15b538c5d24539f1ea127e2029d73f474b",
+    "weight2.mem": "6ac699bc40ad342edaad600c5ed94516b4057a642945c39a7ed4628af7371e91",
+    "bias2.mem": "80d9bd416a1274ff5d585332f3a14a75b3b0e7ede683558b5c3d55ce72fb3677",
+    "mult2.mem": "7951aeebc44f8aac75add1925f450bcc8c6f6fa55845a126cebb1facc6a3df7c"
+  },
+  "smoke_tiles": [
+    {
+      "output_origin": [
+        0,
+        0
+      ],
+      "channel_base": 0
+    },
+    {
+      "output_origin": [
+        4,
+        4
+      ],
+      "channel_base": 120
+    }
+  ],
+  "projection_negative_elements": 44655,
+  "premature_projection_relu_changes": 16497,
+  "stages": [
+    {
+      "name": "projection",
+      "output_range": [
+        -57,
+        93
+      ],
+      "output_sum": 11119
+    },
+    {
+      "name": "conv1",
+      "output_range": [
+        0,
+        127
+      ],
+      "output_sum": 633135
+    },
+    {
+      "name": "conv2+add",
+      "output_range": [
+        0,
+        127
+      ],
+      "output_sum": 477351
+    }
+  ],
+  "files": {
+    "input.mem": {
+      "bits": 8,
+      "elements": 200704,
+      "sha256": "3a6ec58033ea8b792feb446ad675d390218e31a355a7319bf7de6ade25430687"
+    },
+    "acc0.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "23aab550bafad083c1112af97eca63f2789f72f951ab9c9264ce396077bc49b8"
+    },
+    "output0.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "3e403dc8266b3efec8bc9e5ca2a0bc282defcc4189b27daf27572b9e6dd9734a"
+    },
+    "acc1.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "d2137c79b8925f36df5e7cc9dac1e6e1b1df32cd9c3ada8c2614cc3997343d2c"
+    },
+    "output1.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "4a9eb12d53f1d5a20b7727ff41e4de902e93b128f881dc6e64ed84627ee6156a"
+    },
+    "prefix2.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "6a671e7986e3a5f38626cf2798b37e577158d8702d1e1bc5e960aa003d3cad1e"
+    },
+    "acc2.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "3d4369f130006c000d72214e4916cb138a7833f9be8b1d926fd05442c7e67921"
+    },
+    "output2.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "18c75b9b31d1d9bcaaf346e1fe7d0eb322a7d2a9ee396c1e62b981a1c79276da"
+    }
+  },
+  "generator_sha256": "2573b11eb06ba91d6f55cbc07a4951d1142d73e2e06ee8d17486a8b629942601"
+}

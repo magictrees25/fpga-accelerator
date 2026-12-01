@@ -3,7 +3,9 @@
 // A single P7-A tile DUT runs four convolutions, without an intervening reset.
 // Only the stem is precomputed input. RTL output RAM readbacks supply later
 // convolutions and the second block's identity shortcut. Golden is compare-only.
-module tb_fpga_system_top_p7c_layer1_chain;
+module tb_fpga_system_top_p7c_layer1_chain #(
+    parameter bit CHAIN_MODE=0
+);
     localparam int SIDE=56, CHANNELS=64, TILE_SIDE=8, LANES=8, PATCH_SIDE=10;
     localparam int STAGES=4, ELEMENTS=SIDE*SIDE*CHANNELS, K_LEN=3*3*CHANNELS;
     localparam int WEIGHTS=K_LEN*CHANNELS, POSITIONS=TILE_SIDE*TILE_SIDE;
@@ -41,6 +43,7 @@ module tb_fpga_system_top_p7c_layer1_chain;
     int padding_loads, padding_k_elements, cross_main_bytes, cross_skip_words;
     int boundary_differences;
     bit checking_job, done_q;
+    bit chain_done;
     string data_dir;
 
     function automatic bit exists(input string path);
@@ -79,6 +82,15 @@ module tb_fpga_system_top_p7c_layer1_chain;
 
     function automatic logic signed [7:0] weight_at(input int k,lane);
         return weights[stage_idx*WEIGHTS+k*CHANNELS+channel_base+lane];
+    endfunction
+
+    // Called by the three-block test only after all layer1 readbacks passed.
+    function automatic logic signed [7:0] get_chain_sample(input int index);
+        if (!CHAIN_MODE || !chain_done || index<0 || index>=ELEMENTS)
+            $fatal(1,"P7-C layer1 output unavailable at HWC index %0d",index);
+        if (!seen[(STAGES-1)*ELEMENTS+index])
+            $fatal(1,"P7-C missing layer1.1 DUT readback at HWC index %0d",index);
+        return actual[(STAGES-1)*ELEMENTS+index];
     endfunction
 
     task automatic load_job;
@@ -302,7 +314,7 @@ module tb_fpga_system_top_p7c_layer1_chain;
         stage_idx=0; origin_y=0; origin_x=0; channel_base=0; job=0;
         starts_seen=0; dones_seen=0; total_pairs=0; total_raw=0; total_post=0; total_reads=0;
         padding_loads=0; padding_k_elements=0; cross_main_bytes=0; cross_skip_words=0;
-        checking_job=0; done_q=0; boundary_differences=0;
+        checking_job=0; done_q=0; boundary_differences=0; chain_done=0;
         load_vectors();
         $display("INFO: P7-C layer1.0 -> layer1.1 using one DUT, data=%s",data_dir);
         repeat (4) @(negedge clk);
@@ -313,6 +325,9 @@ module tb_fpga_system_top_p7c_layer1_chain;
                     for (int nt=0; nt<CHANNEL_GROUPS; nt++) begin
                         origin_y=ty*TILE_SIDE; origin_x=tx*TILE_SIDE; channel_base=nt*LANES;
                         run_tile();
+                        if (CHAIN_MODE && job%98==0 && job%TILES_PER_STAGE!=0)
+                            $display("INFO: P7-C layer1.%0d.conv%0d checked %0d/%0d Tiles",
+                                     stage_idx/2,stage_idx%2+1,job%TILES_PER_STAGE,TILES_PER_STAGE);
                     end
             for (int i=0; i<ELEMENTS; i++)
                 if (!seen[stage_idx*ELEMENTS+i] || actual[stage_idx*ELEMENTS+i]!==output_golden[stage_idx*ELEMENTS+i])
@@ -331,9 +346,14 @@ module tb_fpga_system_top_p7c_layer1_chain;
                  cross_main_bytes,cross_skip_words);
         $display("INFO: %0d FEED pairs, %0d INT32 accumulators and %0d INT8 lane readbacks",
                  total_pairs,total_raw*LANES,total_reads);
-        $display("PASS: P7-C RESNET18 layer1.0 -> layer1.1, %0d Tiles, %0d/%0d final INT8 outputs correct",
-                 JOBS,ELEMENTS,ELEMENTS);
-        $finish;
+        if (CHAIN_MODE) begin
+            $display("INFO: P7-C first two blocks complete. Layer1.1 DUT readback ready for layer2.0.");
+            chain_done=1;
+        end else begin
+            $display("PASS: P7-C RESNET18 layer1.0 -> layer1.1, %0d Tiles, %0d/%0d final INT8 outputs correct",
+                     JOBS,ELEMENTS,ELEMENTS);
+            $finish;
+        end
     end
-    initial begin #1_000_000_000; $fatal(1,"P7-C global simulation timeout"); end
+    initial begin #1_000_000_000; if (!chain_done) $fatal(1,"P7-C layer1 timeout"); end
 endmodule
