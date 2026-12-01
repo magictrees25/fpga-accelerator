@@ -1,0 +1,114 @@
+{
+  "model": "torchvision ResNet18 IMAGENET1K_V1",
+  "shape_hwc": [
+    56,
+    56,
+    64
+  ],
+  "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "image_url": "https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+cpu",
+    "torchvision": "0.28.0+cpu"
+  },
+  "boundary_scale": 0.03741808012714536,
+  "multiplier_shift": 24,
+  "calibration": "single image, shared stem and block-boundary scale",
+  "activation_layout": "stage-major HWC; input.mem contains only the stem",
+  "weight_layout": "stage-major, ky,kx,ci,co; co fastest",
+  "stage_order": [
+    "layer1.0.conv1",
+    "layer1.0.conv2",
+    "layer1.1.conv1",
+    "layer1.1.conv2"
+  ],
+  "stages": [
+    {
+      "scale_in": 0.03741808012714536,
+      "scale_out": 0.010387958504083588,
+      "bn_fold_max_abs_error": 3.5574053551812312e-06,
+      "output_sum": 2302340,
+      "saturated_above_127": 0,
+      "residual_changed_outputs": 0,
+      "name": "layer1.0.conv1"
+    },
+    {
+      "scale_in": 0.010387958504083588,
+      "scale_out": 0.03741808012714536,
+      "bn_fold_max_abs_error": 2.425499795510877e-06,
+      "output_sum": 2232539,
+      "saturated_above_127": 0,
+      "residual_changed_outputs": 141021,
+      "name": "layer1.0.conv2"
+    },
+    {
+      "scale_in": 0.03741808012714536,
+      "scale_out": 0.01788494342894066,
+      "bn_fold_max_abs_error": 2.787953695237988e-06,
+      "output_sum": 1012645,
+      "saturated_above_127": 0,
+      "residual_changed_outputs": 0,
+      "name": "layer1.1.conv1"
+    },
+    {
+      "scale_in": 0.01788494342894066,
+      "scale_out": 0.03741808012714536,
+      "bn_fold_max_abs_error": 3.3038723512568424e-06,
+      "output_sum": 2602083,
+      "saturated_above_127": 0,
+      "residual_changed_outputs": 142121,
+      "name": "layer1.1.conv2"
+    }
+  ],
+  "block_outputs_vs_float": [
+    {
+      "block": "layer1.0",
+      "mae": 0.014949762640452016,
+      "relative_l2": 0.03829489228777684
+    },
+    {
+      "block": "layer1.1",
+      "mae": 0.031235154200121792,
+      "relative_l2": 0.07315804298720112
+    }
+  ],
+  "layer1_0_output_elements_different_from_stem": 170309,
+  "software_checks": "full NumPy integer vs full PyTorch exact-double convolution; BN folds; MEM round-trips",
+  "generator_sha256": "31313ed1df8c5d184934bcb567040556fa12c06edc616798ca9164349cf74d66",
+  "files": {
+    "input.mem": {
+      "elements": 200704,
+      "bits": 8,
+      "sha256": "fe34de1b150a141b699bbdca6ecb77f15cac44b2bc8241a3009d856f51ca9620"
+    },
+    "weights.mem": {
+      "elements": 147456,
+      "bits": 8,
+      "sha256": "82085847fd95148c8981bc84dfad17a04e9dd270a785bb1c55f0f9688b50c9ae"
+    },
+    "biases.mem": {
+      "elements": 256,
+      "bits": 32,
+      "sha256": "33a74dbc7be76657f2ae304fe4b5d3c60a1281781edc54cb983eb88c82aa3c90"
+    },
+    "multipliers.mem": {
+      "elements": 256,
+      "bits": 32,
+      "sha256": "cc945a8d46995470e1e459750f9ef9304e5ba7cbf58ae4f5a35f8153cda611d5"
+    },
+    "acc.mem": {
+      "elements": 802816,
+      "bits": 32,
+      "sha256": "4532d80f54f365e28c2cbc9a3cfb45f42d2e2f1997ca58c5af9f63dc4479acda"
+    },
+    "output.mem": {
+      "elements": 802816,
+      "bits": 8,
+      "sha256": "985d6234c3a161d28f28c7d4ce2319d3e5a70412e92093851fcd764988d57838"
+    }
+  }
+}
