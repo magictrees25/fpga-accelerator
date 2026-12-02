@@ -4,7 +4,8 @@
 // the final conv2/add phase. One DUT, one reset, 3 x 784 Host-scheduled tiles.
 module tb_fpga_system_top_p7b_layer2_block #(
     parameter bit CHAIN_MODE=0,
-    parameter bit SMOKE_ONLY=0
+    parameter bit SMOKE_ONLY=0,
+    parameter bit NETWORK_CHAIN=0
 );
     localparam int INPUTS=56*56*64,OUTPUTS=28*28*128;
     localparam int PROJECTION_JOBS=SMOKE_ONLY ? 2 : 784;
@@ -48,7 +49,7 @@ module tb_fpga_system_top_p7b_layer2_block #(
     int negative_shortcuts,changed_cache,phase_reads[0:2];
     int signed pe_ref[0:7][0:7],held_pe[0:7][0:7],previous_cache[0:127];
     bit active,load_q,done_q,previous_valid;
-    bit layer2_done;
+    bit layer2_done,vectors_ready;
     int chain_samples;
     string data_dir, params_dir;
 
@@ -68,6 +69,13 @@ module tb_fpga_system_top_p7b_layer2_block #(
         input_q[index]=sample_value;
         chain_samples++;
     endtask
+
+    function automatic logic signed [7:0] get_chain_sample(input int index);
+        if (!CHAIN_MODE || SMOKE_ONLY || !layer2_done || index<0 || index>=OUTPUTS)
+            $fatal(1,"P7-B layer2.0 DUT readback unavailable at index %0d",index);
+        if (!seen2[index]) $fatal(1,"P7-B missing layer2.0 DUT readback at %0d",index);
+        return final_actual[index];
+    endfunction
 
     function automatic bit tile_selected(input int phase,ty,tx,nt);
         if (!SMOKE_ONLY) return 1;
@@ -300,18 +308,27 @@ module tb_fpga_system_top_p7b_layer2_block #(
         a_slot=0;w_slot=0;starts=0;dones=0;total_segments=0;total_pairs=0;total_raw=0;total_post=0;total_reads=0;total_acks=0;
         pipe_clears=0;acc_clears=0;total_a_loads=0;total_w_loads=0;pad_loads=0;pad_elements=0;
         negative_shortcuts=0;changed_cache=0;active=0;load_q=0;done_q=0;previous_valid=0;
-        layer2_done=0;chain_samples=0;
+        layer2_done=0;chain_samples=0;vectors_ready=0;
         for(int i=0;i<3;i++)phase_reads[i]=0;
         if (SMOKE_ONLY && !CHAIN_MODE) $fatal(1,"P7-C smoke requires chain vectors");
-        if(!$value$plusargs("P7B_DATA_DIR=%s",params_dir))begin
-            params_dir="../../../../../reference/p7b_layer2_0";
-            if(!exists({params_dir,"/weight0.mem"}))params_dir="reference/p7b_layer2_0";
-        end
-        data_dir=params_dir;
-        if(CHAIN_MODE)begin
-            if(!$value$plusargs("P7C_LAYER2_DATA_DIR=%s",data_dir))begin
-                data_dir="../../../../../reference/p7c_layer2_chain";
-                if(!exists({data_dir,"/prefix2.mem"}))data_dir="reference/p7c_layer2_chain";
+        if (NETWORK_CHAIN) begin
+            if (!CHAIN_MODE || SMOKE_ONLY) $fatal(1,"P7-L layer2.0 requires full chain mode");
+            if (!$value$plusargs("P7L_LAYER20_DATA_DIR=%s",data_dir)) begin
+                data_dir="../../../../../reference/p7l_layer2/layer2_0";
+                if (!exists({data_dir,"/prefix2.mem"})) data_dir="reference/p7l_layer2/layer2_0";
+            end
+            params_dir=data_dir;
+        end else begin
+            if(!$value$plusargs("P7B_DATA_DIR=%s",params_dir))begin
+                params_dir="../../../../../reference/p7b_layer2_0";
+                if(!exists({params_dir,"/weight0.mem"}))params_dir="reference/p7b_layer2_0";
+            end
+            data_dir=params_dir;
+            if(CHAIN_MODE)begin
+                if(!$value$plusargs("P7C_LAYER2_DATA_DIR=%s",data_dir))begin
+                    data_dir="../../../../../reference/p7c_layer2_chain";
+                    if(!exists({data_dir,"/prefix2.mem"}))data_dir="reference/p7c_layer2_chain";
+                end
             end
         end
         if (!CHAIN_MODE || SMOKE_ONLY) begin
@@ -341,6 +358,7 @@ module tb_fpga_system_top_p7b_layer2_block #(
             seen0[i]=0;seen1[i]=0;seen2[i]=0;
             if($isunknown({acc0[i],acc1[i],acc2[i],prefix2[i],golden0[i],golden1[i],golden2[i]}))$fatal(1,"P7-B incomplete Golden");
         end
+        vectors_ready=1;
         if (CHAIN_MODE && !SMOKE_ONLY) begin
             $display("INFO: P7-C layer2.0 waiting for layer1.1 DUT readback");
             wait(chain_samples==INPUTS);

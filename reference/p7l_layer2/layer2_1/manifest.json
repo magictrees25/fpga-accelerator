@@ -1,0 +1,58 @@
+{
+  "shape_hwc": [
+    28,
+    28,
+    128
+  ],
+  "block_io_scale": 0.03599752591350886,
+  "multiplier_shift": 24,
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "p7d_snapshots_sha256": "e07bdf1d6857a59aef355baad004c2119abade2a3fd912a7b1156f05bdc8a975",
+  "generator_sha256": "cc61c541ec9408ab72562790c9077664b6bc0a4968cba9643e1965d1e41dd016",
+  "block": "layer2.1",
+  "input_hwc": [
+    28,
+    28,
+    128
+  ],
+  "layer2_0_output_sha256": "7162dd67b996dcafb069be7f447bf744998aca25948a393b5eaa4f0042115183",
+  "shortcut_changes_final_outputs": 37127,
+  "files": {
+    "input.mem": {
+      "bits": 8,
+      "elements": 100352,
+      "sha256": "058defe046df61fe8738025e86268b34afb2f3a7564a93e0ab442322433e5195"
+    },
+    "weights.mem": {
+      "bits": 8,
+      "elements": 294912,
+      "sha256": "6fae8aa9acc35fd4f5475c200082ae0a26076bcfc89d758d8f26c2d69bb62f35"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 256,
+      "sha256": "e2a67bf422dca4bea2adec0c12ff7382adc96188eadb5200b525720dfea139e3"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 256,
+      "sha256": "298755277a577f26be2e6656f6f6489ce02f67049296c9e08f46cb75b1e96f49"
+    },
+    "prefix.mem": {
+      "bits": 32,
+      "elements": 200704,
+      "sha256": "642e8c895537678d8116e1a15692df4b56a07a59484e5c1148bb18ec474ce318"
+    },
+    "acc.mem": {
+      "bits": 32,
+      "elements": 200704,
+      "sha256": "a569742c9fc5222d0bb31d43bd50d1289e69ef2377c67cfcf17d1041ba4d943a"
+    },
+    "output.mem": {
+      "bits": 8,
+      "elements": 200704,
+      "sha256": "e7e5b10635ba7f658953cc6cf147f3e8d664e9e7c148ca562ecf5d42a9cb63b5"
+    }
+  }
+}

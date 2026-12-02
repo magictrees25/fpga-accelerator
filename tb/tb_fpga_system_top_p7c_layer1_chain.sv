@@ -1,10 +1,11 @@
 `timescale 1ns / 1ps
 
 // A single P7-A tile DUT runs four convolutions, without an intervening reset.
-// Only the stem is precomputed input. RTL output RAM readbacks supply later
-// convolutions and the second block's identity shortcut. Golden is compare-only.
+// RTL output RAM readbacks supply later convolutions and the second block's
+// identity shortcut. The stem can come from a standalone fixture or the RTL chain.
 module tb_fpga_system_top_p7c_layer1_chain #(
-    parameter bit CHAIN_MODE=0
+    parameter bit CHAIN_MODE=0,
+    parameter bit EXTERNAL_STEM=0
 );
     localparam int SIDE=56, CHANNELS=64, TILE_SIDE=8, LANES=8, PATCH_SIDE=10;
     localparam int STAGES=4, ELEMENTS=SIDE*SIDE*CHANNELS, K_LEN=3*3*CHANNELS;
@@ -30,6 +31,7 @@ module tb_fpga_system_top_p7c_layer1_chain #(
     fpga_system_top_p7_residual_tile dut (.*);
 
     logic signed [7:0] stem[0:ELEMENTS-1], weights[0:STAGES*WEIGHTS-1];
+    logic signed [7:0] stem_from_dut[0:(EXTERNAL_STEM ? ELEMENTS : 1)-1];
     logic signed [31:0] biases[0:STAGES*CHANNELS-1], multipliers[0:STAGES*CHANNELS-1];
     logic signed [31:0] acc_golden[0:STAGES*ELEMENTS-1];
     logic signed [7:0] output_golden[0:STAGES*ELEMENTS-1];
@@ -42,7 +44,8 @@ module tb_fpga_system_top_p7c_layer1_chain #(
     int starts_seen, dones_seen, total_pairs, total_raw, total_post, total_reads;
     int padding_loads, padding_k_elements, cross_main_bytes, cross_skip_words;
     int boundary_differences;
-    bit checking_job, done_q;
+    int stem_samples, stem_main_bytes, stem_skip_words;
+    bit checking_job, done_q, vectors_ready;
     bit chain_done;
     string data_dir;
 
@@ -66,12 +69,21 @@ module tb_fpga_system_top_p7c_layer1_chain #(
         return (y*SIDE+x)*CHANNELS+c;
     endfunction
 
+    task automatic accept_stem_sample(input int index, input logic signed [7:0] sample);
+        if (!EXTERNAL_STEM || !vectors_ready || index<0 || index>=ELEMENTS || index!=stem_samples)
+            $fatal(1,"P7-C unexpected stem handoff index=%0d count=%0d",index,stem_samples);
+        if ($isunknown(sample) || sample!==stem[index])
+            $fatal(1,"P7-C live Stem differs from reference at HWC index=%0d",index);
+        stem_from_dut[index]=sample;
+        stem_samples++;
+    endtask
+
     // producer=-1 means stem. All other producers must have been read from DUT.
     function automatic logic signed [7:0] source_at(input int producer,y,x,c);
         int elem, offset;
         if (outside_image(y,x)) return 0;
         elem=index_hwc(y,x,c);
-        if (producer==-1) return stem[elem];
+        if (producer==-1) return EXTERNAL_STEM ? stem_from_dut[elem] : stem[elem];
         if (producer<0 || producer>=stage_idx)
             $fatal(1,"P7-C illegal activation source stage=%0d producer=%0d",stage_idx,producer);
         offset=producer*ELEMENTS+elem;
@@ -145,6 +157,10 @@ module tb_fpga_system_top_p7c_layer1_chain #(
             if (outside_image(gy,gx)) begin
                 if (fmap_wr_data!==8'd0) $fatal(1,"P7-C nonzero padding job=%0d",job);
                 padding_loads++;
+            end else if (EXTERNAL_STEM && stage_idx==0) begin
+                if (fmap_wr_data!==source_at(-1,gy,gx,act_count%CHANNELS))
+                    $fatal(1,"P7-C incorrect Stem activation at job=%0d",job);
+                stem_main_bytes++;
             end else if (stage_idx==2) begin
                 if (fmap_wr_data!==source_at(1,gy,gx,act_count%CHANNELS))
                     $fatal(1,"P7-C incorrect cross-block activation at job=%0d",job);
@@ -160,6 +176,13 @@ module tb_fpga_system_top_p7c_layer1_chain #(
         if (skip_wr_en) begin
             if (busy || stage_idx%2!=1 || skip_count>=POSITIONS || skip_wr_addr!==6'(skip_count))
                 $fatal(1,"P7-C skip preload address job=%0d",job);
+            if (EXTERNAL_STEM && stage_idx==1) begin
+                for (int lane=0; lane<LANES; lane++)
+                    if (skip_wr_data[lane*8+:8]!==source_at(-1,origin_y+skip_count/TILE_SIDE,
+                        origin_x+skip_count%TILE_SIDE,channel_base+lane))
+                        $fatal(1,"P7-C incorrect Stem shortcut at job=%0d",job);
+                stem_skip_words++;
+            end
             if (stage_idx==3) cross_skip_words++;
             skip_count++;
         end
@@ -251,7 +274,8 @@ module tb_fpga_system_top_p7c_layer1_chain #(
                 if (seen[offset]) $fatal(1,"P7-C duplicate output stage=%0d idx=%0d",stage_idx,elem);
                 actual[offset]=out_rd_data;
                 seen[offset]=1;
-                if (stage_idx==1 && out_rd_data!==stem[elem]) boundary_differences++;
+                if (stage_idx==1 &&
+                    out_rd_data!==(EXTERNAL_STEM ? stem_from_dut[elem] : stem[elem])) boundary_differences++;
                 read_count++; total_reads++;
             end
         @(negedge clk); out_rd_en=0;
@@ -282,7 +306,12 @@ module tb_fpga_system_top_p7c_layer1_chain #(
     endtask
 
     task automatic load_vectors;
-        if (!$value$plusargs("P7C_DATA_DIR=%s",data_dir)) begin
+        if (EXTERNAL_STEM) begin
+            if (!$value$plusargs("P7K_LAYER1_DATA_DIR=%s",data_dir)) begin
+                data_dir="../../../../../reference/p7k_stem_layer1";
+                if (!exists({data_dir,"/input.mem"})) data_dir="reference/p7k_stem_layer1";
+            end
+        end else if (!$value$plusargs("P7C_DATA_DIR=%s",data_dir)) begin
             data_dir="reference/p7c_layer1_chain";
             if (!exists({data_dir,"/input.mem"})) data_dir="../../../../../reference/p7c_layer1_chain";
         end
@@ -304,6 +333,7 @@ module tb_fpga_system_top_p7c_layer1_chain #(
         for (int i=0; i<STAGES*CHANNELS; i++)
             if ($isunknown({biases[i],multipliers[i]}) || multipliers[i]<=0)
                 $fatal(1,"P7-C missing/invalid quantization parameter index=%0d",i);
+        vectors_ready=1;
     endtask
 
     initial begin : stimulus
@@ -314,9 +344,14 @@ module tb_fpga_system_top_p7c_layer1_chain #(
         stage_idx=0; origin_y=0; origin_x=0; channel_base=0; job=0;
         starts_seen=0; dones_seen=0; total_pairs=0; total_raw=0; total_post=0; total_reads=0;
         padding_loads=0; padding_k_elements=0; cross_main_bytes=0; cross_skip_words=0;
-        checking_job=0; done_q=0; boundary_differences=0; chain_done=0;
+        stem_samples=0; stem_main_bytes=0; stem_skip_words=0;
+        checking_job=0; done_q=0; boundary_differences=0; chain_done=0; vectors_ready=0;
         load_vectors();
         $display("INFO: P7-C layer1.0 -> layer1.1 using one DUT, data=%s",data_dir);
+        if (EXTERNAL_STEM) begin
+            $display("INFO: P7-C waiting for %0d live Stem samples",ELEMENTS);
+            wait (stem_samples==ELEMENTS);
+        end
         repeat (4) @(negedge clk);
         rst_n=1;
         for (stage_idx=0; stage_idx<STAGES; stage_idx++) begin
@@ -346,6 +381,13 @@ module tb_fpga_system_top_p7c_layer1_chain #(
                  cross_main_bytes,cross_skip_words);
         $display("INFO: %0d FEED pairs, %0d INT32 accumulators and %0d INT8 lane readbacks",
                  total_pairs,total_raw*LANES,total_reads);
+        if (EXTERNAL_STEM) begin
+            if (stem_samples!=ELEMENTS || stem_main_bytes!=TILES_PER_STAGE*PATCH_BYTES-PAD_BYTES_PER_STAGE ||
+                stem_skip_words!=TILES_PER_STAGE*POSITIONS)
+                $fatal(1,"P7-C incomplete Stem handoff coverage");
+            $display("INFO: layer1.0 consumed %0d non-padding main bytes and %0d identity shortcut words from Stem DUT",
+                     stem_main_bytes,stem_skip_words);
+        end
         if (CHAIN_MODE) begin
             $display("INFO: P7-C first two blocks complete. Layer1.1 DUT readback ready for layer2.0.");
             chain_done=1;
@@ -355,5 +397,9 @@ module tb_fpga_system_top_p7c_layer1_chain #(
             $finish;
         end
     end
-    initial begin #1_000_000_000; if (!chain_done) $fatal(1,"P7-C layer1 timeout"); end
+    initial begin
+        if (EXTERNAL_STEM) wait (stem_samples==ELEMENTS);
+        #1_000_000_000;
+        if (!chain_done) $fatal(1,"P7-C layer1 timeout");
+    end
 endmodule

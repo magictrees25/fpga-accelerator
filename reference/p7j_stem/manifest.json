@@ -1,0 +1,99 @@
+{
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "p7d_snapshots_sha256": "e07bdf1d6857a59aef355baad004c2119abade2a3fd912a7b1156f05bdc8a975",
+  "generator_sha256": "570697853e2b08bcf73d08efd4fb11743d27c7776a1ecb69fb38badcfe0c96d1",
+  "input_hwc": [
+    224,
+    224,
+    3
+  ],
+  "conv_hwc": [
+    112,
+    112,
+    64
+  ],
+  "pool_hwc": [
+    56,
+    56,
+    64
+  ],
+  "input_scale": 0.020787402400820273,
+  "stem_scale": 0.03741808012714536,
+  "bridge_conv1_scale": 0.010387958504083588,
+  "bridge_tiles_y_x_c": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      48,
+      48,
+      56
+    ]
+  ],
+  "multiplier_shift": 24,
+  "files": {
+    "rgb.mem": {
+      "bits": 8,
+      "elements": 150528,
+      "sha256": "62f7d3eb93ccac23deabbc0585a1cd2842e43058c794d9c70180569b92577f4b"
+    },
+    "weights.mem": {
+      "bits": 8,
+      "elements": 9408,
+      "sha256": "2431e8830f264b9e25bda5ad902f41769af0dd2d33dc662bede7fc011500d292"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 64,
+      "sha256": "2c00018f5a8b8017e2600259cb0fe2950eae2f12a823761a00c65b43c71d768f"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 64,
+      "sha256": "41a8c022b304f11f7d9d3083edb025316830f3c77108626a656bfbc3e119c844"
+    },
+    "raw.mem": {
+      "bits": 32,
+      "elements": 802816,
+      "sha256": "931e03ff15db6d65308bb24641e1eb1b7e8c3ff0bf22ba6db3a935b6f3054464"
+    },
+    "relu.mem": {
+      "bits": 8,
+      "elements": 802816,
+      "sha256": "8bee7d302e59c0384b44304f870a710773079739b1ee652d3ec3c932eded2fc6"
+    },
+    "pool.mem": {
+      "bits": 8,
+      "elements": 200704,
+      "sha256": "c7f49216076874fdd24905e1ec061f073bb6a37fc15fe5bf20834385bb34cda8"
+    },
+    "bridge_weights.mem": {
+      "bits": 8,
+      "elements": 36864,
+      "sha256": "e0f8ace9c0512a4f31c2fe064956a153ccd8d1bec13171eeb67bca66587f6620"
+    },
+    "bridge_biases.mem": {
+      "bits": 32,
+      "elements": 64,
+      "sha256": "317045aeed31a356a98e4b9dd420c9a94b908e320946abb17f4174a5825f2678"
+    },
+    "bridge_multipliers.mem": {
+      "bits": 32,
+      "elements": 64,
+      "sha256": "2731e1b63341467468b1c03b63e9d1f852cd240bb8ed3fbe5387f4a8a292bc6d"
+    },
+    "bridge_raw.mem": {
+      "bits": 32,
+      "elements": 1024,
+      "sha256": "46def5417373b38a9f24e48ce3398bc4e5fadb49b44009a5df35930ed68ad8b9"
+    },
+    "bridge_relu.mem": {
+      "bits": 8,
+      "elements": 1024,
+      "sha256": "f77e067e970677b15483e7915a78f904892bfdf06203411b67579a7c6ada11c7"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "input_source": "P7-J full integer MaxPool reference",
+  "shape_hwc": [
+    56,
+    56,
+    64
+  ],
+  "stage_order": [
+    "layer1.0.conv1",
+    "layer1.0.conv2",
+    "layer1.1.conv1",
+    "layer1.1.conv2"
+  ],
+  "stages": [
+    {
+      "name": "layer1.0.conv1",
+      "scale_in": 0.03741808012714536,
+      "scale_out": 0.010387958504083588,
+      "shortcut_changed_outputs": 0
+    },
+    {
+      "name": "layer1.0.conv2",
+      "scale_in": 0.010387958504083588,
+      "scale_out": 0.03741808012714536,
+      "shortcut_changed_outputs": 141094
+    },
+    {
+      "name": "layer1.1.conv1",
+      "scale_in": 0.03741808012714536,
+      "scale_out": 0.01788494342894066,
+      "shortcut_changed_outputs": 0
+    },
+    {
+      "name": "layer1.1.conv2",
+      "scale_in": 0.01788494342894066,
+      "scale_out": 0.03741808012714536,
+      "shortcut_changed_outputs": 141959
+    }
+  ],
+  "boundary_scale": 0.03741808012714536,
+  "multiplier_shift": 24,
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "p7j_pool_sha256": "c7f49216076874fdd24905e1ec061f073bb6a37fc15fe5bf20834385bb34cda8",
+  "p7d_snapshots_sha256": "e07bdf1d6857a59aef355baad004c2119abade2a3fd912a7b1156f05bdc8a975",
+  "generator_sha256": "38c3bdc2092a203bad42fbfcb1f689c97851a04f3b7e4183b439e06048a20fef",
+  "files": {
+    "input.mem": {
+      "bits": 8,
+      "elements": 200704,
+      "sha256": "c7f49216076874fdd24905e1ec061f073bb6a37fc15fe5bf20834385bb34cda8"
+    },
+    "weights.mem": {
+      "bits": 8,
+      "elements": 147456,
+      "sha256": "82085847fd95148c8981bc84dfad17a04e9dd270a785bb1c55f0f9688b50c9ae"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 256,
+      "sha256": "33a74dbc7be76657f2ae304fe4b5d3c60a1281781edc54cb983eb88c82aa3c90"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 256,
+      "sha256": "cc945a8d46995470e1e459750f9ef9304e5ba7cbf58ae4f5a35f8153cda611d5"
+    },
+    "acc.mem": {
+      "bits": 32,
+      "elements": 802816,
+      "sha256": "d43f5864b09c8e9064255fdfa3172ccdbc6c2ae3d6eac175d9cc1c3654abbaaf"
+    },
+    "output.mem": {
+      "bits": 8,
+      "elements": 802816,
+      "sha256": "9d8cb35fe7b59efec9e69c105d7c543d37f5d13310f85c9b6d748576a4c6acb2"
+    }
+  }
+}

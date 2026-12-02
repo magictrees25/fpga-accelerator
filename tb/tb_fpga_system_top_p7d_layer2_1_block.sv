@@ -4,7 +4,8 @@
 // the existing DUT supports both. Conv1 loads a zero shortcut. Conv2
 // consumes actual conv1 readbacks and adds the original block input.
 module tb_fpga_system_top_p7d_layer2_1_block #(
-    parameter bit SMOKE_ONLY=0
+    parameter bit SMOKE_ONLY=0,
+    parameter bit CHAIN_MODE=0
 );
     localparam int SIDE=28, CHANNELS=128, TILE=4, LANES=8;
     localparam int ELEMENTS=SIDE*SIDE*CHANNELS, WEIGHTS=9*CHANNELS*CHANNELS;
@@ -33,6 +34,8 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
     fpga_system_top_p7b_downsample_tile dut (.*);
 
     logic signed [7:0] input_q[0:ELEMENTS-1], mid_actual[0:ELEMENTS-1];
+    logic signed [7:0] chain_input[0:(CHAIN_MODE ? ELEMENTS : 1)-1];
+    logic signed [7:0] final_actual[0:(CHAIN_MODE ? ELEMENTS : 1)-1];
     logic signed [7:0] weights[0:2*WEIGHTS-1], output_q[0:2*ELEMENTS-1];
     logic signed [31:0] prefix[0:2*ELEMENTS-1], accum[0:2*ELEMENTS-1];
     logic signed [31:0] biases[0:2*CHANNELS-1], multipliers[0:2*CHANNELS-1];
@@ -40,7 +43,8 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
     int layer,origin_y,origin_x,channel_base,job;
     int segments,reqs,feeds,act_loads,wgt_loads,acks,clears,raw_writes,post_writes,reads;
     int starts_seen,dones_seen,total_feeds,total_reads,total_pad,reads_in_layer[0:1];
-    bit running,done_q;
+    bit running,done_q,chain_done,vectors_ready;
+    int chain_samples;
     string data_dir;
 
     function automatic bit exists(input string path);
@@ -48,6 +52,26 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
         fd=$fopen(path,"r");
         if(fd!=0) $fclose(fd);
         return fd!=0;
+    endfunction
+
+    task automatic accept_chain_sample(input int index, input logic signed [7:0] sample);
+        if (!CHAIN_MODE || !vectors_ready || index<0 || index>=ELEMENTS || index!=chain_samples)
+            $fatal(1,"P7-D unexpected layer2.0 handoff index=%0d received=%0d",index,chain_samples);
+        if ($isunknown(sample) || sample!==input_q[index])
+            $fatal(1,"P7-D live layer2.0 differs from reference at HWC index %0d",index);
+        chain_input[index]=sample;
+        chain_samples++;
+    endtask
+
+    function automatic logic signed [7:0] block_input(input int index);
+        return CHAIN_MODE ? chain_input[index] : input_q[index];
+    endfunction
+
+    function automatic logic signed [7:0] get_chain_sample(input int index);
+        if (!CHAIN_MODE || !chain_done || index<0 || index>=ELEMENTS)
+            $fatal(1,"P7-D layer2.1 DUT readback unavailable at index %0d",index);
+        if (!seen_final[index]) $fatal(1,"P7-D missing layer2.1 DUT readback at %0d",index);
+        return final_actual[index];
     endfunction
 
     function automatic bit selected(input int which,ty,tx,ng);
@@ -68,7 +92,7 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
         c=ct*64+k%64;
         if(y<0 || y>=SIDE || x<0 || x>=SIDE) return 8'sd0;
         i=(y*SIDE+x)*CHANNELS+c;
-        if(layer==0) return input_q[i];
+        if(layer==0) return block_input(i);
         if(!seen_mid[i]) $fatal(1,"P7-D conv2 missing actual conv1 activation %0d",i);
         return mid_actual[i];
     endfunction
@@ -81,7 +105,7 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
 
     function automatic logic signed [31:0] shortcut_at(input int m,n);
         if(layer==0) return 32'sd0;
-        return int'($signed(input_q[hwc_index(m,n)]));
+        return int'($signed(block_input(hwc_index(m,n))));
     endfunction
 
     always @(posedge clk) if(rst_n) begin : monitor
@@ -214,6 +238,7 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
                 end else begin
                     if(seen_final[idx]) $fatal(1,"P7-D duplicate conv2 output %0d",idx);
                     seen_final[idx]=1;
+                    if (CHAIN_MODE) final_actual[idx]=out_rd_data[7:0];
                 end
                 reads++; total_reads++; reads_in_layer[layer]++;
             end
@@ -253,7 +278,12 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
     endtask
 
     task automatic load_vectors;
-        if(!$value$plusargs("P7D_LAYER21_DATA_DIR=%s",data_dir)) begin
+        if (CHAIN_MODE) begin
+            if (!$value$plusargs("P7L_LAYER21_DATA_DIR=%s",data_dir)) begin
+                data_dir="../../../../../reference/p7l_layer2/layer2_1";
+                if (!exists({data_dir,"/input.mem"})) data_dir="reference/p7l_layer2/layer2_1";
+            end
+        end else if(!$value$plusargs("P7D_LAYER21_DATA_DIR=%s",data_dir)) begin
             data_dir="../../../../../reference/p7d_layer2_1";
             if(!exists({data_dir,"/input.mem"})) data_dir="reference/p7d_layer2_1";
         end
@@ -275,6 +305,7 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
         for(int i=0;i<2*ELEMENTS;i++)
             if($isunknown({prefix[i],accum[i],output_q[i]}) || output_q[i]<0)
                 $fatal(1,"P7-D invalid reference outputs at %0d",i);
+        vectors_ready=1;
     endtask
 
     initial begin : stimulus
@@ -289,8 +320,13 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
         raw_writes=0; post_writes=0; reads=0;
         starts_seen=0; dones_seen=0; total_feeds=0; total_reads=0; total_pad=0;
         reads_in_layer[0]=0; reads_in_layer[1]=0;
+        chain_samples=0; chain_done=0; vectors_ready=0;
+        if (CHAIN_MODE && SMOKE_ONLY) $fatal(1,"P7-L layer2.1 requires full chain mode");
         load_vectors();
-        $display("INFO: P7-D layer2.1 uses the verified P7-C output reference, smoke=%0b",SMOKE_ONLY);
+        if (CHAIN_MODE) begin
+            $display("INFO: P7-D layer2.1 waiting for %0d actual layer2.0 outputs",ELEMENTS);
+            wait (chain_samples==ELEMENTS);
+        end else $display("INFO: P7-D layer2.1 uses the verified P7-C output reference, smoke=%0b",SMOKE_ONLY);
         repeat(4) @(negedge clk); rst_n=1;
         for(layer=0;layer<2;layer++) begin
             layer_jobs=0; expected_jobs=layer==0?FIRST_JOBS:LAST_JOBS;
@@ -323,7 +359,12 @@ module tb_fpga_system_top_p7d_layer2_1_block #(
             $display("PASS: P7-D layer2.1 smoke, %0d Tiles, 256/256 final INT8 outputs correct",job);
         else
             $display("PASS: P7-D layer2.1 full block, %0d Tiles, 100352/100352 final INT8 outputs correct",job);
-        $finish;
+        if (CHAIN_MODE) chain_done=1;
+        else $finish;
     end
-    initial begin #2_000_000_000; $fatal(1,"P7-D global simulation timeout"); end
+    initial begin
+        if (CHAIN_MODE) wait (chain_samples==ELEMENTS);
+        #2_000_000_000;
+        if (!chain_done) $fatal(1,"P7-D global simulation timeout");
+    end
 endmodule

@@ -1,0 +1,119 @@
+{
+  "input_source": "P7-H verified layer4.1 boundary and a deterministic GAP stress frame",
+  "layer4_1_output_sha256": "b25d99cac7631eeac907704b9533ffb7acea4c6919a1fe50c24df481d7710852",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "generator_sha256": "5a5cd297932885d931b976d49029b39c72386bc39c228f0e7d75754cf1d8c9dc",
+  "input_hwc": [
+    7,
+    7,
+    512
+  ],
+  "classes": 1000,
+  "frame_order": [
+    "P7-H",
+    "stress"
+  ],
+  "input_scale": 0.1643382245161402,
+  "logits_scale": 0.0004966398341526143,
+  "multiplier_shift": 24,
+  "tie_break": "lower class ID first",
+  "top5": [
+    [
+      {
+        "class_id": 258,
+        "label": "Samoyed",
+        "logit_int32": 32623
+      },
+      {
+        "class_id": 279,
+        "label": "Arctic fox",
+        "logit_int32": 26977
+      },
+      {
+        "class_id": 270,
+        "label": "white wolf",
+        "logit_int32": 26426
+      },
+      {
+        "class_id": 259,
+        "label": "Pomeranian",
+        "logit_int32": 23244
+      },
+      {
+        "class_id": 248,
+        "label": "Eskimo dog",
+        "logit_int32": 21614
+      }
+    ],
+    [
+      {
+        "class_id": 472,
+        "label": "canoe",
+        "logit_int32": 84568
+      },
+      {
+        "class_id": 559,
+        "label": "folding chair",
+        "logit_int32": 81701
+      },
+      {
+        "class_id": 600,
+        "label": "hook",
+        "logit_int32": 77536
+      },
+      {
+        "class_id": 571,
+        "label": "gas pump",
+        "logit_int32": 77179
+      },
+      {
+        "class_id": 835,
+        "label": "sundial",
+        "logit_int32": 76269
+      }
+    ]
+  ],
+  "files": {
+    "fmap.mem": {
+      "bits": 8,
+      "elements": 50176,
+      "sha256": "0c955fba23f43c93cff7420ee9ac68670d6addd70b2533cc20fc35c28778e061"
+    },
+    "pooled.mem": {
+      "bits": 8,
+      "elements": 1024,
+      "sha256": "954ffec866d8828e8a9584949a2ff155b66bf10d9daf26db4ca9dd68e0caa6ba"
+    },
+    "weights64.mem": {
+      "bits": 64,
+      "elements": 64000,
+      "sha256": "fb59e416a8717b53dd4ac1e9e66084b8cb35ae2fc0eb54451e8d4f1faee3bdca"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 1000,
+      "sha256": "2279232d36135a02159ec73f3119d856930010f4dba4e666a9b986c880fd650a"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 1000,
+      "sha256": "fbf362fed5e5b3c4204d958e171a2d05d300949282d0037a11c53ae623a62401"
+    },
+    "fc_acc.mem": {
+      "bits": 32,
+      "elements": 2000,
+      "sha256": "289f07ea9119732a7689b0293d9c55a3e00e17be42623e9e46e8b6f15b5dbee5"
+    },
+    "logits.mem": {
+      "bits": 32,
+      "elements": 2000,
+      "sha256": "f017dfce81277ee97e65157dea0e3279f02c2440ef7f7f34de6a2f846920abaf"
+    },
+    "top5.mem": {
+      "bits": 16,
+      "elements": 10,
+      "sha256": "79e63a18b6d30aabd27bb6e32b714c8d701de725968f2bb9899f364d6678b333"
+    }
+  }
+}

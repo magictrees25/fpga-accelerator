@@ -1,0 +1,68 @@
+{
+  "block": "layer4.1",
+  "shape_hwc": [
+    7,
+    7,
+    512
+  ],
+  "input_source": "Final layer4.0 values matched by the P7-G full XSim test",
+  "layer4_0_output_sha256": "7e9aaa10ada6a5f81aab5d1b49ffae13df030ea854a04a998a8a4e5d31ac50c9",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "generator_sha256": "6568a98f5155f1f3f5a794becf09cadcecc8bbedd966991a07a99a3e22fdfb5c",
+  "block_io_scale": 0.1643382245161402,
+  "conv1_output_scale": 0.01159655766224298,
+  "multiplier_shift": 24,
+  "prefix_channels_per_layer": [
+    64,
+    128,
+    192,
+    256,
+    320,
+    384,
+    448
+  ],
+  "shortcut_changes_final_outputs": 2639,
+  "files": {
+    "input.mem": {
+      "bits": 8,
+      "elements": 25088,
+      "sha256": "8a699a753657cf17401328e8d012413486bc37466deb17f2264a5d544e462881"
+    },
+    "weights.mem": {
+      "bits": 8,
+      "elements": 4718592,
+      "sha256": "8234da16ee567fb910b96b15fdd4fc5c0b78ea3924e47541fe2ab8474768db40"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 1024,
+      "sha256": "e284b45f32eec3934940868b31c217cb2f896afc309bbaf35a1efd59bb6a957e"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 1024,
+      "sha256": "d6a67f48b2ed2d001d3cd63d0c66e71e32bc3e43593f4076f26f20ab2acfd6d3"
+    },
+    "prefix.mem": {
+      "bits": 32,
+      "elements": 351232,
+      "sha256": "9a65a0f2458358d7f592d7cc9bb8ff7c1d9532588ace38ef1069519e41ad805f"
+    },
+    "acc.mem": {
+      "bits": 32,
+      "elements": 50176,
+      "sha256": "a3a2b3c16daf2d10d79077ae35e141af62fd2248c50db94248e8f23acff43d68"
+    },
+    "output.mem": {
+      "bits": 32,
+      "elements": 50176,
+      "sha256": "b25d99cac7631eeac907704b9533ffb7acea4c6919a1fe50c24df481d7710852"
+    },
+    "tail.mem": {
+      "bits": 32,
+      "elements": 1024,
+      "sha256": "226bd0a0acb5c6bb9c2a86bef9d2265ac691a96570ca89c7f7557444039c658a"
+    }
+  }
+}
