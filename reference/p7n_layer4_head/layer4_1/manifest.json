@@ -1,0 +1,70 @@
+{
+  "block": "layer4.1",
+  "shape_hwc": [
+    7,
+    7,
+    512
+  ],
+  "input_source": "P7-N layer4.0 integer Golden; replay supplies actual DUT values",
+  "layer4_0_output_sha256": "44717c181c5e88dba311f169173987d87461bcfcc2f35f7cc1ebf12ce64c87fc",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "generator_sha256": "6568a98f5155f1f3f5a794becf09cadcecc8bbedd966991a07a99a3e22fdfb5c",
+  "block_io_scale": 0.1643382245161402,
+  "conv1_output_scale": 0.01159655766224298,
+  "multiplier_shift": 24,
+  "prefix_channels_per_layer": [
+    64,
+    128,
+    192,
+    256,
+    320,
+    384,
+    448
+  ],
+  "shortcut_changes_final_outputs": 2627,
+  "files": {
+    "input.mem": {
+      "bits": 8,
+      "elements": 25088,
+      "sha256": "a5d31b00b4d92ece4a1eaf1e229bfc1972a1837d96cecfa4dea0ef48982b551d"
+    },
+    "weights.mem": {
+      "bits": 8,
+      "elements": 4718592,
+      "sha256": "8234da16ee567fb910b96b15fdd4fc5c0b78ea3924e47541fe2ab8474768db40"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 1024,
+      "sha256": "e284b45f32eec3934940868b31c217cb2f896afc309bbaf35a1efd59bb6a957e"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 1024,
+      "sha256": "d6a67f48b2ed2d001d3cd63d0c66e71e32bc3e43593f4076f26f20ab2acfd6d3"
+    },
+    "prefix.mem": {
+      "bits": 32,
+      "elements": 351232,
+      "sha256": "d7f4d5c11ef4641b16dcc61c5774b483a6e562f830b397cf4913fe1b9715a4c0"
+    },
+    "acc.mem": {
+      "bits": 32,
+      "elements": 50176,
+      "sha256": "d3a1758c87c6c3bdb213d01d928c5ef50112f5ae31b703dd988ed1f50db58b56"
+    },
+    "output.mem": {
+      "bits": 32,
+      "elements": 50176,
+      "sha256": "d881931278acc014eae8b480ea298d1228cfa672467e70fe1f2e29562562ec6a"
+    },
+    "tail.mem": {
+      "bits": 32,
+      "elements": 1024,
+      "sha256": "226bd0a0acb5c6bb9c2a86bef9d2265ac691a96570ca89c7f7557444039c658a"
+    }
+  },
+  "p7d_snapshots_sha256": "e07bdf1d6857a59aef355baad004c2119abade2a3fd912a7b1156f05bdc8a975",
+  "chain_generator_sha256": "1e238ee1b42faefb104fac256d3fc09659dfbd6c0c6735d3be7d6c28f854f1ae"
+}

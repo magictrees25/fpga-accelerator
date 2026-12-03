@@ -1,9 +1,10 @@
 `timescale 1ns / 1ps
 
-// Software vectors drive the block input and contain comparison data. The
-// conv2 activation and signed shortcut come from actual DUT readbacks.
+// The block accepts a standalone fixture or upstream DUT samples. Conv2
+// uses actual conv1 and signed shortcut readbacks.
 module tb_fpga_system_top_p7e_layer3_0_block #(
-    parameter bit SMOKE_ONLY=0
+    parameter bit SMOKE_ONLY=0,
+    parameter bit CHAIN_MODE=0
 );
     localparam int INPUT_SIDE=28, SIDE=14, INPUT_C=128, OUTPUT_C=256;
     localparam int TILE=4, POSITIONS=TILE*TILE, LANES=8, GROUPS=OUTPUT_C/LANES;
@@ -34,6 +35,8 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
 
     logic signed [7:0] input_q[0:INPUTS-1], mid_actual[0:OUTPUTS-1];
     logic signed [7:0] weight0[0:W0-1],weight1[0:W1-1],weight2[0:W2-1];
+    logic signed [7:0] chain_input[0:(CHAIN_MODE ? INPUTS : 1)-1];
+    logic signed [7:0] final_actual[0:(CHAIN_MODE ? OUTPUTS : 1)-1];
     logic signed [31:0] biases[0:3*OUTPUT_C-1], multipliers[0:3*OUTPUT_C-1], tail_post[0:3*OUTPUT_C-1];
     logic signed [31:0] prefix[0:5*OUTPUTS-1], accum[0:3*OUTPUTS-1], golden[0:3*OUTPUTS-1];
     logic signed [31:0] shortcut_actual[0:OUTPUTS-1];
@@ -43,7 +46,8 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
     int segments,reqs,feeds,act_loads,wgt_loads,acks,clears,raw_writes,post_writes,reads;
     int starts_seen,dones_seen,total_feeds,total_pad,total_tail_inputs,total_valid,total_tail_reads;
     int phase_valid[0:2],negative_shortcuts;
-    bit running,done_q;
+    bit running,done_q,chain_done,vectors_ready;
+    int chain_samples;
     string data_dir;
 
     function automatic bit exists(input string path);
@@ -51,6 +55,27 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
         fd=$fopen(path,"r");
         if(fd!=0) $fclose(fd);
         return fd!=0;
+    endfunction
+
+    task automatic accept_chain_sample(input int index, input logic signed [7:0] sample);
+        if (!CHAIN_MODE || !vectors_ready || index<0 || index>=INPUTS || index!=chain_samples)
+            $fatal(1,"P7-E unexpected handoff index=%0d received=%0d",index,chain_samples);
+        if ($isunknown(sample) || sample!==input_q[index])
+            $fatal(1,"P7-E actual input differs from reference at HWC index %0d",index);
+        chain_input[index]=sample;
+        chain_samples++;
+    endtask
+
+    function automatic logic signed [7:0] block_input(input int index);
+        return CHAIN_MODE ? chain_input[index] : input_q[index];
+    endfunction
+
+    function automatic logic signed [7:0] get_chain_sample(input int index);
+        if (!CHAIN_MODE || !chain_done || index<0 || index>=OUTPUTS)
+            $fatal(1,"P7-E layer3.0 DUT readback unavailable at index %0d",index);
+        if (!seen[2*OUTPUTS+index])
+            $fatal(1,"P7-E missing layer3.0 DUT readback at index %0d",index);
+        return final_actual[index];
     endfunction
 
     function automatic bit selected(input int which,ty,tx,ng);
@@ -83,7 +108,7 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
 
     function automatic logic signed [7:0] activation_at(input int idx);
         if(idx<0) return 8'sd0;
-        if(mode!=2) return input_q[idx];
+        if(mode!=2) return block_input(idx);
         if(!seen[OUTPUTS+idx]) $fatal(1,"P7-E conv2 reads missing conv1 result at %0d",idx);
         return mid_actual[idx];
     endfunction
@@ -246,6 +271,7 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
                         if(out_rd_data<0) negative_shortcuts++;
                     end
                     if(mode==1) mid_actual[idx]=out_rd_data[7:0];
+                    if(CHAIN_MODE && mode==2) final_actual[idx]=out_rd_data[7:0];
                     seen[phase_idx]=1;
                     total_valid++; phase_valid[mode]++;
                 end else total_tail_reads++;
@@ -287,7 +313,12 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
     endtask
 
     task automatic load_vectors;
-        if(!$value$plusargs("P7E_LAYER30_DATA_DIR=%s",data_dir)) begin
+        if (CHAIN_MODE) begin
+            if (!$value$plusargs("P7M_LAYER30_DATA_DIR=%s",data_dir)) begin
+                data_dir="../../../../../reference/p7m_layer3/layer3_0";
+                if (!exists({data_dir,"/input.mem"})) data_dir="reference/p7m_layer3/layer3_0";
+            end
+        end else if(!$value$plusargs("P7E_LAYER30_DATA_DIR=%s",data_dir)) begin
             data_dir="../../../../../reference/p7e_layer3_0";
             if(!exists({data_dir,"/input.mem"})) data_dir="reference/p7e_layer3_0";
         end
@@ -314,6 +345,7 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
         for(int i=0;i<3*OUTPUTS;i++)
             if($isunknown({accum[i],golden[i]}) || (i>=OUTPUTS && (golden[i]<0 || golden[i]>127)))
                 $fatal(1,"P7-E invalid reference outputs at %0d",i);
+        vectors_ready=1;
     endtask
 
     initial begin : stimulus
@@ -329,8 +361,13 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
         starts_seen=0; dones_seen=0; total_feeds=0; total_pad=0; total_tail_inputs=0;
         total_valid=0; total_tail_reads=0; negative_shortcuts=0;
         for(int i=0;i<3;i++) phase_valid[i]=0;
+        chain_samples=0; chain_done=0; vectors_ready=0;
+        if (CHAIN_MODE && SMOKE_ONLY) $fatal(1,"P7-M requires the full residual block");
         load_vectors();
-        $display("INFO: P7-E layer3.0 uses the verified P7-D boundary, smoke=%0b",SMOKE_ONLY);
+        if (CHAIN_MODE) begin
+            $display("INFO: P7-E layer3.0 waiting for %0d upstream samples",INPUTS);
+            wait (chain_samples==INPUTS);
+        end else $display("INFO: P7-E layer3.0 uses the verified P7-D boundary, smoke=%0b",SMOKE_ONLY);
         repeat(4) @(negedge clk); rst_n=1;
         for(mode=0;mode<3;mode++) begin
             k_len=mode==0?64:576; chunks=mode==2?4:2;
@@ -364,11 +401,18 @@ module tb_fpga_system_top_p7e_layer3_0_block #(
                    job,total_feeds,total_valid,total_tail_reads,total_pad,total_tail_inputs,negative_shortcuts);
         $display("INFO: P7-E %0d signed negative shortcuts, %0d checked and excluded tail readbacks",
                  negative_shortcuts,total_tail_reads);
-        if(SMOKE_ONLY)
+        if (CHAIN_MODE) begin
+            $display("INFO: P7-E layer3.0 ready, %0d valid outputs",phase_valid[2]);
+            chain_done=1;
+        end else if(SMOKE_ONLY)
             $display("PASS: P7-E layer3.0 smoke, %0d Tiles, 160/160 final INT8 outputs correct",job);
         else
             $display("PASS: P7-E layer3.0 full block, %0d Tiles, 50176/50176 final INT8 outputs correct",job);
-        $finish;
+        if (!CHAIN_MODE) $finish;
     end
-    initial begin #2_000_000_000; $fatal(1,"P7-E global simulation timeout"); end
+    initial begin
+        if (CHAIN_MODE) wait (chain_samples==INPUTS);
+        #2_000_000_000;
+        if (!chain_done) $fatal(1,"P7-E global simulation timeout");
+    end
 endmodule

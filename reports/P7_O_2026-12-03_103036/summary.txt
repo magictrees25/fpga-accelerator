@@ -1,0 +1,3 @@
+PASS: P7-O ResNet18 full chain, 10896 convolution tiles, 8 live handoffs, 1000/1000 logits, Top-1/Top-5 correct
+XSim console elapsed: 11:17:46
+Top-5 class IDs: 258, 279, 270, 259, 257

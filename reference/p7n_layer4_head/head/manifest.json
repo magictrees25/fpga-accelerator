@@ -1,0 +1,121 @@
+{
+  "input_source": "P7-N layer4.1 integer Golden plus the P7-I stress frame; replay uses frame 0",
+  "layer4_1_output_sha256": "d881931278acc014eae8b480ea298d1228cfa672467e70fe1f2e29562562ec6a",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "generator_sha256": "5a5cd297932885d931b976d49029b39c72386bc39c228f0e7d75754cf1d8c9dc",
+  "input_hwc": [
+    7,
+    7,
+    512
+  ],
+  "classes": 1000,
+  "frame_order": [
+    "P7-D compatible layer4.1",
+    "stress"
+  ],
+  "input_scale": 0.1643382245161402,
+  "logits_scale": 0.0004966398341526143,
+  "multiplier_shift": 24,
+  "tie_break": "lower class ID first",
+  "top5": [
+    [
+      {
+        "class_id": 258,
+        "label": "Samoyed",
+        "logit_int32": 32453
+      },
+      {
+        "class_id": 279,
+        "label": "Arctic fox",
+        "logit_int32": 26301
+      },
+      {
+        "class_id": 270,
+        "label": "white wolf",
+        "logit_int32": 26086
+      },
+      {
+        "class_id": 259,
+        "label": "Pomeranian",
+        "logit_int32": 22493
+      },
+      {
+        "class_id": 257,
+        "label": "Great Pyrenees",
+        "logit_int32": 21858
+      }
+    ],
+    [
+      {
+        "class_id": 472,
+        "label": "canoe",
+        "logit_int32": 84568
+      },
+      {
+        "class_id": 559,
+        "label": "folding chair",
+        "logit_int32": 81701
+      },
+      {
+        "class_id": 600,
+        "label": "hook",
+        "logit_int32": 77536
+      },
+      {
+        "class_id": 571,
+        "label": "gas pump",
+        "logit_int32": 77179
+      },
+      {
+        "class_id": 835,
+        "label": "sundial",
+        "logit_int32": 76269
+      }
+    ]
+  ],
+  "files": {
+    "fmap.mem": {
+      "bits": 8,
+      "elements": 50176,
+      "sha256": "ab45844c44d6b6a27ff8f648dc630de819a8e8e64fb5041f9643f49ba503dc66"
+    },
+    "pooled.mem": {
+      "bits": 8,
+      "elements": 1024,
+      "sha256": "436aa3ec4ccbd15707d9177062cc91254dbfdd63e7cda9ab4d5d27cfffe2a6d9"
+    },
+    "weights64.mem": {
+      "bits": 64,
+      "elements": 64000,
+      "sha256": "fb59e416a8717b53dd4ac1e9e66084b8cb35ae2fc0eb54451e8d4f1faee3bdca"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 1000,
+      "sha256": "2279232d36135a02159ec73f3119d856930010f4dba4e666a9b986c880fd650a"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 1000,
+      "sha256": "fbf362fed5e5b3c4204d958e171a2d05d300949282d0037a11c53ae623a62401"
+    },
+    "fc_acc.mem": {
+      "bits": 32,
+      "elements": 2000,
+      "sha256": "5a98363d079280c49cb24f6daa8461c9ac9fefeaf66ac2f195ebab3a10a912f7"
+    },
+    "logits.mem": {
+      "bits": 32,
+      "elements": 2000,
+      "sha256": "b1f344cf1bbdf4701115964a212e7208ac4b22d1eb0e395c13980f888e443bc2"
+    },
+    "top5.mem": {
+      "bits": 16,
+      "elements": 10,
+      "sha256": "2de3292aaeb42301891d8a16967f503be49cb6edad206d1cf63a4729f7a88674"
+    }
+  },
+  "p7d_snapshots_sha256": "e07bdf1d6857a59aef355baad004c2119abade2a3fd912a7b1156f05bdc8a975",
+  "chain_generator_sha256": "1e238ee1b42faefb104fac256d3fc09659dfbd6c0c6735d3be7d6c28f854f1ae"
+}

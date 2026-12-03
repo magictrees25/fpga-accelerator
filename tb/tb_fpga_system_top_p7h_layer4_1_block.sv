@@ -3,7 +3,8 @@
 // Both convolutions use mode 2 of the P7-G DUT. Conv1 uses a zero shortcut;
 // conv2 consumes actual conv1 readbacks and adds the original block input.
 module tb_fpga_system_top_p7h_layer4_1_block #(
-    parameter bit SMOKE_ONLY=0
+    parameter bit SMOKE_ONLY=0,
+    parameter bit CHAIN_MODE=0
 );
     localparam int SIDE=7, OUTPUT_C=512, K_LEN=576, C_CHUNKS=8;
     localparam int TILE=4, POSITIONS=TILE*TILE, LANES=8, GROUPS=OUTPUT_C/LANES;
@@ -38,6 +39,8 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
 
     logic signed [7:0] input_q[0:OUTPUTS-1], mid_actual[0:OUTPUTS-1];
     logic signed [7:0] weights[0:2*WEIGHTS-1];
+    logic signed [7:0] chain_input[0:(CHAIN_MODE ? OUTPUTS : 1)-1];
+    logic signed [7:0] final_actual[0:(CHAIN_MODE ? OUTPUTS : 1)-1];
     logic signed [31:0] biases[0:2*OUTPUT_C-1], multipliers[0:2*OUTPUT_C-1], tail_post[0:2*OUTPUT_C-1];
     logic signed [31:0] prefix[0:2*(C_CHUNKS-1)*OUTPUTS-1], accum[0:2*OUTPUTS-1], golden[0:2*OUTPUTS-1];
     bit seen[0:2*OUTPUTS-1];
@@ -46,7 +49,8 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
     int segments,reqs,feeds,act_loads,wgt_loads,acks,clears,raw_writes,post_writes,reads;
     int starts_seen,dones_seen,total_feeds,total_pad,total_tail_inputs,total_valid,total_tail_reads;
     int phase_valid[0:1],nonzero_shortcuts,total_segments,total_post_writes;
-    bit running,done_q;
+    bit running,done_q,chain_done,vectors_ready;
+    int chain_samples;
     string data_dir;
 
     function automatic bit exists(input string path);
@@ -54,6 +58,27 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
         fd=$fopen(path,"r");
         if(fd!=0) $fclose(fd);
         return fd!=0;
+    endfunction
+
+    task automatic accept_chain_sample(input int index, input logic signed [7:0] sample);
+        if (!CHAIN_MODE || !vectors_ready || index<0 || index>=OUTPUTS || index!=chain_samples)
+            $fatal(1,"P7-H unexpected handoff index=%0d received=%0d",index,chain_samples);
+        if ($isunknown(sample) || sample!==input_q[index])
+            $fatal(1,"P7-H actual input differs from reference at HWC index %0d",index);
+        chain_input[index]=sample;
+        chain_samples++;
+    endtask
+
+    function automatic logic signed [7:0] block_input(input int index);
+        return CHAIN_MODE ? chain_input[index] : input_q[index];
+    endfunction
+
+    function automatic logic signed [7:0] get_chain_sample(input int index);
+        if (!CHAIN_MODE || !chain_done || index<0 || index>=OUTPUTS)
+            $fatal(1,"P7-H layer4.1 DUT readback unavailable at index %0d",index);
+        if (!seen[1*OUTPUTS+index])
+            $fatal(1,"P7-H missing layer4.1 DUT readback at index %0d",index);
+        return final_actual[index];
     endfunction
 
     function automatic bit selected(input int which,ty,tx,ng);
@@ -83,7 +108,7 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
 
     function automatic logic signed [7:0] activation_at(input int idx);
         if(idx<0) return 8'sd0;
-        if(layer==0) return input_q[idx];
+        if(layer==0) return block_input(idx);
         if(!seen[idx]) $fatal(1,"P7-H conv2 reads missing conv1 result at %0d",idx);
         return mid_actual[idx];
     endfunction
@@ -96,7 +121,7 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
 
     function automatic logic signed [31:0] shortcut_at(input int m,n);
         if(layer==0 || !valid_m(m)) return 32'sd0;
-        return int'($signed(input_q[output_index(m,n)]));
+        return int'($signed(block_input(output_index(m,n))));
     endfunction
 
     function automatic logic signed [31:0] expected_acc(input int m,n,ct);
@@ -232,7 +257,10 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
                     idx=output_index(m,n); phase_idx=layer*OUTPUTS+idx;
                     if(seen[phase_idx]) $fatal(1,"P7-H duplicate readback layer=%0d index=%0d",layer,idx);
                     if(layer==0) mid_actual[idx]=out_rd_data[7:0];
-                    else if(input_q[idx]!=0) nonzero_shortcuts++;
+                    else begin
+                        if(block_input(idx)!=0) nonzero_shortcuts++;
+                        if(CHAIN_MODE) final_actual[idx]=out_rd_data[7:0];
+                    end
                     seen[phase_idx]=1;
                     total_valid++; phase_valid[layer]++;
                 end else total_tail_reads++;
@@ -276,7 +304,12 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
     endtask
 
     task automatic load_vectors;
-        if(!$value$plusargs("P7H_LAYER41_DATA_DIR=%s",data_dir)) begin
+        if (CHAIN_MODE) begin
+            if (!$value$plusargs("P7N_LAYER41_DATA_DIR=%s",data_dir)) begin
+                data_dir="../../../../../reference/p7n_layer4_head/layer4_1";
+                if (!exists({data_dir,"/input.mem"})) data_dir="reference/p7n_layer4_head/layer4_1";
+            end
+        end else if(!$value$plusargs("P7H_LAYER41_DATA_DIR=%s",data_dir)) begin
             data_dir="../../../../../reference/p7h_layer4_1";
             if(!exists({data_dir,"/input.mem"})) data_dir="reference/p7h_layer4_1";
         end
@@ -299,6 +332,7 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
         for(int i=0;i<2*OUTPUTS;i++)
             if($isunknown({accum[i],golden[i]}) || golden[i]<0 || golden[i]>127)
                 $fatal(1,"P7-H invalid reference outputs at %0d",i);
+        vectors_ready=1;
     endtask
 
     initial begin : stimulus
@@ -314,8 +348,13 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
         starts_seen=0; dones_seen=0; total_feeds=0; total_pad=0; total_tail_inputs=0;
         total_valid=0; total_tail_reads=0; nonzero_shortcuts=0; total_segments=0; total_post_writes=0;
         for(int i=0;i<2;i++) phase_valid[i]=0;
+        chain_samples=0; chain_done=0; vectors_ready=0;
+        if (CHAIN_MODE && SMOKE_ONLY) $fatal(1,"P7-N requires the full residual block");
         load_vectors();
-        $display("INFO: P7-H layer4.1 uses the verified P7-G boundary, smoke=%0b",SMOKE_ONLY);
+        if (CHAIN_MODE) begin
+            $display("INFO: P7-H layer4.1 waiting for %0d upstream samples",OUTPUTS);
+            wait (chain_samples==OUTPUTS);
+        end else $display("INFO: P7-H layer4.1 uses the verified P7-G boundary, smoke=%0b",SMOKE_ONLY);
         repeat(4) @(negedge clk); rst_n=1;
         for(layer=0;layer<2;layer++) begin
             phase_jobs=0;
@@ -351,13 +390,20 @@ module tb_fpga_system_top_p7h_layer4_1_block #(
                  job,total_segments,total_feeds,total_post_writes);
         $display("INFO: P7-H %0d nonzero identity inputs, %0d checked and excluded tail readbacks",
                  nonzero_shortcuts,total_tail_reads);
-        if(SMOKE_ONLY)
+        if (CHAIN_MODE) begin
+            $display("INFO: P7-H layer4.1 ready, %0d valid outputs",phase_valid[1]);
+            chain_done=1;
+        end else if(SMOKE_ONLY)
             $display("PASS: P7-H layer4.1 smoke, %0d Tiles, %0d/%0d final INT8 outputs correct",
                      job,phase_valid[1],FINAL_OUTPUTS);
         else
             $display("PASS: P7-H layer4.1 full block, %0d Tiles, %0d/%0d final INT8 outputs correct",
                      job,phase_valid[1],FINAL_OUTPUTS);
-        $finish;
+        if (!CHAIN_MODE) $finish;
     end
-    initial begin #2_000_000_000; $fatal(1,"P7-H global simulation timeout"); end
+    initial begin
+        if (CHAIN_MODE) wait (chain_samples==OUTPUTS);
+        #2_000_000_000;
+        if (!chain_done) $fatal(1,"P7-H global simulation timeout");
+    end
 endmodule

@@ -1,8 +1,9 @@
 `timescale 1ns / 1ps
 
-module tb_fpga_system_top_p7i_classification_head;
+module tb_fpga_system_top_p7i_classification_head #(parameter bit CHAIN_MODE=0);
     localparam int FRAMES=2, PIXELS=49, CHANNELS=512, CLASSES=1000, LANES=8;
     localparam int INPUTS=PIXELS*CHANNELS, GROUPS=CLASSES/LANES;
+    localparam int RUN_FRAMES=CHAIN_MODE ? 1 : FRAMES;
 
     logic clk=0;
     always #5 clk=~clk;
@@ -17,6 +18,8 @@ module tb_fpga_system_top_p7i_classification_head;
     fpga_system_top_p7i_classification_head dut (.*);
 
     logic [7:0] fmap_ref[0:FRAMES*INPUTS-1], pooled_ref[0:FRAMES*CHANNELS-1];
+    logic signed [7:0] chain_input[0:(CHAIN_MODE ? INPUTS : 1)-1];
+    logic signed [31:0] chain_logits[0:(CHAIN_MODE ? CLASSES : 1)-1];
     logic [63:0] weights[0:GROUPS*CHANNELS-1];
     logic signed [31:0] biases[0:CLASSES-1], multipliers[0:CLASSES-1];
     logic signed [31:0] raw_ref[0:FRAMES*CLASSES-1], logits_ref[0:FRAMES*CLASSES-1];
@@ -26,6 +29,8 @@ module tb_fpga_system_top_p7i_classification_head;
     int frame, fmap_count, pool_count, group_count, req_count, feed_count, raw_count;
     int req_total, feed_total, start_count, done_count, weights_count, param_count;
     int logits_checked, negative_scores, wide_scores;
+    int chain_samples;
+    bit vectors_ready, chain_done;
     string data_dir;
 
     function automatic bit exists(input string path);
@@ -35,8 +40,28 @@ module tb_fpga_system_top_p7i_classification_head;
         return fd!=0;
     endfunction
 
+    task automatic accept_chain_sample(input int index, input logic signed [7:0] sample);
+        if (!CHAIN_MODE || !vectors_ready || index<0 || index>=INPUTS || index!=chain_samples)
+            $fatal(1,"P7-I unexpected layer4.1 handoff index=%0d received=%0d",index,chain_samples);
+        if ($isunknown(sample) || sample!==fmap_ref[index])
+            $fatal(1,"P7-I actual layer4.1 differs from reference at HWC index %0d",index);
+        chain_input[index]=sample;
+        chain_samples++;
+    endtask
+
+    function automatic logic signed [31:0] get_chain_logit(input int class_id);
+        if (!CHAIN_MODE || !chain_done || class_id<0 || class_id>=CLASSES)
+            $fatal(1,"P7-I classification output unavailable for class %0d",class_id);
+        return chain_logits[class_id];
+    endfunction
+
     task automatic load_vectors;
-        if (!$value$plusargs("P7I_HEAD_DATA_DIR=%s",data_dir)) begin
+        if (CHAIN_MODE) begin
+            if (!$value$plusargs("P7N_HEAD_DATA_DIR=%s",data_dir)) begin
+                data_dir="../../../../../reference/p7n_layer4_head/head";
+                if (!exists({data_dir,"/fmap.mem"})) data_dir="reference/p7n_layer4_head/head";
+            end
+        end else if (!$value$plusargs("P7I_HEAD_DATA_DIR=%s",data_dir)) begin
             data_dir="../../../../../reference/p7i_classification_head";
             if (!exists({data_dir,"/fmap.mem"})) data_dir="reference/p7i_classification_head";
         end
@@ -53,6 +78,7 @@ module tb_fpga_system_top_p7i_classification_head;
         $readmemh({data_dir,"/fc_acc.mem"},raw_ref);
         $readmemh({data_dir,"/logits.mem"},logits_ref);
         $readmemh({data_dir,"/top5.mem"},top5_ref);
+        vectors_ready=1;
     endtask
 
     always @(posedge clk) if (rst_n) begin : monitor
@@ -123,7 +149,7 @@ module tb_fpga_system_top_p7i_classification_head;
                 fmap_valid=0;
                 @(negedge clk);
             end
-            fmap_data=fmap_ref[frame*INPUTS+i];
+            fmap_data=CHAIN_MODE ? chain_input[i] : fmap_ref[frame*INPUTS+i];
             if ($isunknown(fmap_data) || fmap_data[7]) $fatal(1,"P7-I invalid HWC byte %0d",i);
             fmap_valid=1;
             @(posedge clk);
@@ -188,6 +214,7 @@ module tb_fpga_system_top_p7i_classification_head;
             if ($isunknown(score) || score!==logits_ref[frame*CLASSES+class_id])
                 $fatal(1,"P7-I logit mismatch frame=%0d class=%0d got=%0d want=%0d",
                        frame,class_id,score,logits_ref[frame*CLASSES+class_id]);
+            if (CHAIN_MODE) chain_logits[class_id]=score;
             logits_checked++;
             if (score<0) negative_scores++;
             if (score< -32768 || score>32767) wide_scores++;
@@ -212,10 +239,15 @@ module tb_fpga_system_top_p7i_classification_head;
         rst_n=0; start=0; fmap_valid=0; params_valid=0; weight_valid=0; logits_ready=0;
         fmap_data='0; weight_data='0; group_bias='0; group_multiplier='0;
         frame=0; start_count=0; done_count=0;
+        chain_samples=0; vectors_ready=0; chain_done=0;
         load_vectors();
+        if (CHAIN_MODE) begin
+            $display("INFO: P7-I waiting for %0d actual layer4.1 samples",INPUTS);
+            wait (chain_samples==INPUTS);
+        end
         repeat (4) @(negedge clk);
         rst_n=1;
-        for (frame=0; frame<FRAMES; frame++) begin
+        for (frame=0; frame<RUN_FRAMES; frame++) begin
             fmap_count=0; pool_count=0; group_count=0; req_count=0; feed_count=0; raw_count=0;
             req_total=0; feed_total=0; weights_count=0; param_count=0;
             logits_checked=0; negative_scores=0; wide_scores=0;
@@ -246,11 +278,15 @@ module tb_fpga_system_top_p7i_classification_head;
             $display("FRAME PASS: P7-I frame=%0d %0d GAP, %0d FC groups, %0d pair FEED, %0d/%0d logits, Top-5 correct",
                      frame,pool_count,group_count,feed_total,logits_checked,CLASSES);
         end
-        $display("PASS: P7-I GAP + FC, 2/2 frames, 1024/1024 pooled values, 2000/2000 INT32 logits, Top-1/Top-5 correct");
-        $finish;
+        if (CHAIN_MODE) chain_done=1;
+        else begin
+            $display("PASS: P7-I GAP + FC, 2/2 frames, 1024/1024 pooled values, 2000/2000 INT32 logits, Top-1/Top-5 correct");
+            $finish;
+        end
     end
     initial begin
+        if (CHAIN_MODE) wait (chain_samples==INPUTS);
         #20_000_000;
-        $fatal(1,"P7-I simulation timeout frame=%0d group=%0d",frame,group_count);
+        if (!chain_done) $fatal(1,"P7-I simulation timeout frame=%0d group=%0d",frame,group_count);
     end
 endmodule

@@ -1,0 +1,66 @@
+{
+  "block": "layer3.1",
+  "shape_hwc": [
+    14,
+    14,
+    256
+  ],
+  "input_source": "P7-M layer3.0 integer Golden; replay supplies actual DUT values",
+  "layer3_0_output_sha256": "aaefed50c648f715be01b7dfb862f2e822d85dbd32ca603928dca30e29604f05",
+  "image_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+  "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "generator_sha256": "0d04f97899c7787da408a568ff927eb3867b11739cbefe846455902c59b87ab9",
+  "block_io_scale": 0.030107051368773452,
+  "conv1_output_scale": 0.01814757557365838,
+  "multiplier_shift": 24,
+  "prefix_channels_per_layer": [
+    64,
+    128,
+    192
+  ],
+  "shortcut_changes_final_outputs": 13737,
+  "files": {
+    "input.mem": {
+      "bits": 8,
+      "elements": 50176,
+      "sha256": "ff9131c448d24c03161ba65dc1691eacd22a346d43c5e29e4be3b6b3f9958d41"
+    },
+    "weights.mem": {
+      "bits": 8,
+      "elements": 1179648,
+      "sha256": "0103efe97c933f20923c067a092bae5cb19fa85e35ab3fde451742b8b567d7a9"
+    },
+    "biases.mem": {
+      "bits": 32,
+      "elements": 512,
+      "sha256": "d3f2f6e3c2f33e969acecdd85ac8853df2578379ed7895281f538cfa3711eaf1"
+    },
+    "multipliers.mem": {
+      "bits": 32,
+      "elements": 512,
+      "sha256": "ba3739012e9aea6925afd13cdf05d12175fb23cc70b791744526bde19fedb812"
+    },
+    "prefix.mem": {
+      "bits": 32,
+      "elements": 301056,
+      "sha256": "b1ef5ac5a93abb13b4a33207cbabf0c5e1e3461cda7a50d29aefb505b03c87ca"
+    },
+    "acc.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "b1495fd0127f0fc35af5bf5ffef5f1848350a7326eda40a3f68c970164a96358"
+    },
+    "output.mem": {
+      "bits": 32,
+      "elements": 100352,
+      "sha256": "9f878e334f066811a6b2f7a91e65f43bd4b90b0d3c200d665ad68b1a5b86dc02"
+    },
+    "tail.mem": {
+      "bits": 32,
+      "elements": 512,
+      "sha256": "7bfc7fdb9e73c8e4dcdd7f9c611e644857bca8e1cf7af26d3644f546c75376c7"
+    }
+  },
+  "p7d_snapshots_sha256": "e07bdf1d6857a59aef355baad004c2119abade2a3fd912a7b1156f05bdc8a975",
+  "chain_generator_sha256": "b29e0a1b5354dfc3794600ea3d5ee3128c64af737a15018f0dac9e4c84e95e41"
+}
