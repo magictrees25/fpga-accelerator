@@ -4,7 +4,8 @@
 // uses actual conv1 and signed shortcut readbacks.
 module tb_fpga_system_top_p7g_layer4_0_block #(
     parameter bit SMOKE_ONLY=0,
-    parameter bit CHAIN_MODE=0
+    parameter bit CHAIN_MODE=0,
+    parameter bit PIPELINED_POST=0
 );
     localparam int INPUT_SIDE=14, SIDE=7, INPUT_C=256, OUTPUT_C=512;
     localparam int TILE=4, POSITIONS=TILE*TILE, LANES=8, GROUPS=OUTPUT_C/LANES;
@@ -34,7 +35,7 @@ module tb_fpga_system_top_p7g_layer4_0_block #(
     logic [2:0] out_rd_lane_sel;
     logic signed [31:0] out_rd_data;
     logic out_rd_valid,out_rd_lane_valid,busy,done,any_overflow;
-    fpga_system_top_p7g_layer4_0_tile dut (.*);
+    fpga_system_top_p7g_layer4_0_tile #(.PIPELINED_POST(PIPELINED_POST)) dut (.*);
 
     logic signed [7:0] input_q[0:INPUTS-1], mid_actual[0:OUTPUTS-1];
     logic signed [7:0] weight0[0:W0-1],weight1[0:W1-1],weight2[0:W2-1];

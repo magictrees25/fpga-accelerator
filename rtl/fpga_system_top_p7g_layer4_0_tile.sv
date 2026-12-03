@@ -5,7 +5,9 @@
 // Mode 2: conv2, Cin512 in 8 x K576 chunks, signed shortcut add and ReLU.
 // Each load request supplies one flat M/C window for 8 output channels.
 // Coordinates and output validity at the image boundary are handled by Host.
-module fpga_system_top_p7g_layer4_0_tile (
+module fpga_system_top_p7g_layer4_0_tile #(
+    parameter bit PIPELINED_POST=0
+) (
     input logic clk,rst_n,start,
     input logic [1:0] cfg_mode,
     input logic [255:0] channel_bias,channel_multiplier,
@@ -122,7 +124,18 @@ module fpga_system_top_p7g_layer4_0_tile (
         .wr_en(weight_wr_en && load_req),.wr_addr(weight_wr_addr),.wr_data(weight_wr_data),
         .wgt_pair_packed(wgt_pair_packed),.wgt_rsp_valid(wgt_rsp_valid)
     );
-    for(genvar lane=0;lane<8;lane++) begin : gen_post
+    if (PIPELINED_POST) begin : gen_pipelined_post
+        for(genvar lane=0;lane<8;lane++) begin : gen_lane
+            requant_branch_p8b u_post (
+                .clk(clk),.rst_n(rst_n),.in_valid(raw_valid),
+                .in_acc($signed(k_result_packed[lane*32+:32])),
+                .in_bias($signed(bias_q[lane*32+:32])),.in_multiplier($signed(mult_q[lane*32+:32])),
+                .in_skip($signed(skip_mem[m_idx][lane*32+:32])),
+                .in_residual_en(mode_q==MODE_CONV2),.in_relu_en(mode_q!=MODE_PROJECTION),
+                .out_valid(post_valid[lane]),.out_overflow(post_overflow[lane]),.out_data(post_data[lane*32+:32])
+            );
+        end
+    end else for(genvar lane=0;lane<8;lane++) begin : gen_post
         requant_branch_p7b u_post (
             .clk(clk),.rst_n(rst_n),.in_valid(raw_valid),
             .in_acc($signed(k_result_packed[lane*32+:32])),
