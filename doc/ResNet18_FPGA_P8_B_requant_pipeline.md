@@ -1,5 +1,17 @@
 # P8-B　重定标与残差后处理流水化
 
+## 当前进度（2026-12-03）
+
+P7-O 已完成一张 `224×224×3` INT8 图像的 ResNet-18 整网 RTL 仿真。10,896 个卷积 Tile 依次运行，各阶段完成 8 次实际数据交接，**1,000/1,000 个 INT32 类别分数**与整数参考一致。Top-1 类别编号为 258，Top-5 为 258、279、270、259、257。 [P7-O 整网仿真纪要](../reports/P7_O_2026-12-03_103036/summary.txt)
+
+P8-B 五级后处理流水线已完成 `layer4.0` **完整残差块功能验证**，同一 Tile 在 Artix-7 上完成布局布线并通过 **100 MHz 内部时序检查**。整网功能结果来自 P7-O，P8-B 的实测范围是 `layer4.0`。
+
+- 卷积硬件的基线是 P=1 的 8×8 PE 版本。P=2、共享存储和跨输入通道分块累加已在后续阶段验证。本页的后处理对照以 P8-A 的 `layer4.0` Tile 为基线。
+- MaxPool 的窗口取最大值由 RTL 完成，窗口由 Testbench 组织。GAP 与全连接也由 RTL 完成，输出 1,000 个有符号 INT32 类别分数。Top-1 / Top-5 排名和整网层间数据交接目前由 Testbench 完成。
+- PS 软件与板级集成属于部署阶段。采用 Zynq PS+PL 部署时，PS 软件负责准备输入和权重、启动加速器、协调层间搬运并读回类别分数。目前的验证以 RTL 仿真和 Tile 级独立实现为准。
+
+## 流水线设计
+
 P8-A 的 `layer4` Tile 在 `xc7a100tcsg324-1`、100 MHz、OOC 布线后 WNS 为 −4.132 ns。最差建立路径落在 `requant_branch_p7b`，从乘积计算后的寄存器一侧到溢出结果寄存器，共 42 级逻辑，延迟 14.127 ns。
 
 P8-B 将后处理拆成五级。
@@ -18,7 +30,22 @@ P8-B 将后处理拆成五级。
 
 ## 功能验证
 
-关闭当前仿真后，在 Vivado Tcl Console 添加文件并先运行后处理测试：
+- **短测** `tb_fpga_system_top_p8b_layer4_0_smoke` 已通过。260 个 Tile 完成，200/200 个最终 INT8 输出正确。
+- **完整残差块** `tb_fpga_system_top_p8b_layer4_0_full` 已通过。投影分支和主分支的两层卷积各运行 256 个 Tile，合计 768 个 Tile。最终 **25,088/25,088** 个 INT8 输出正确，XSim 实际耗时 **14 分 03 秒**。日志起始行确认启用了五级流水线。 [完整残差块仿真日志](../reports/P8B_layer4_full_20261203_115334_22692/simulate.log)
+
+交付前还通过了新旧入口的静态展开。软件位精确检查覆盖 120,668 个直接测试值，以及两套各 75,264 个 `layer4.0` 输出。
+
+### 复跑完整残差块
+
+在仓库根目录的 Windows PowerShell 运行下面这条命令。脚本会显式编译完整块 Testbench，运行 XSim，并把日志保存到 `reports/P8B_layer4_full_*`。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File './verification/run_p8b_layer4_0_full.ps1'
+```
+
+### 复跑后处理单元和短测
+
+关闭当前仿真后，在 Vivado Tcl Console 添加文件并选择后处理单元测试。
 
 ```tcl
 set p8b_root {D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main}
@@ -31,7 +58,7 @@ launch_simulation
 
 加载后执行 `run all`。预期通过 2,072 个数据项，覆盖五级时序、正负半值、饱和、溢出、连续输入、气泡和复位清空。
 
-然后在 Tcl Console 切换到 Tile 短测：
+然后在 Tcl Console 切换到 Tile 短测。
 
 ```tcl
 close_sim
@@ -39,17 +66,32 @@ set_property top tb_fpga_system_top_p8b_layer4_0_smoke [get_filesets sim_1]
 launch_simulation
 ```
 
-加载后执行 `run all`。日志开头会显示启用 P8-B 流水线，后面的 P7-G 检查应通过 260 个 Tile、200 个最终 INT8 输出。
+加载后执行 `run all`。日志开头会显示已启用 P8-B 流水线，随后沿用 P7-G 检查的输出格式。
 
-## OOC 复测
+## 布线后时序与资源
 
-在工程终端 PowerShell 执行：
+两版都使用 `xc7a100tcsg324-1`、同一个 `layer4.0` Tile 顶层和 10 ns 时钟约束做独立实现（OOC）。
+
+| 指标 | P8-A | P8-B |
+| --- | ---: | ---: |
+| 建立时序余量 WNS | −4.132 ns | **+0.625 ns** |
+| 建立时序总负余量 TNS | −3,752.028 ns | **0 ns** |
+| 建立时序违例端点 | 2,846 | **0** |
+| 保持时序余量 WHS | +0.091 ns | +0.094 ns |
+| 最慢路径的数据延迟 | 14.127 ns | 9.353 ns |
+| LUT | 9,610 | 7,995 |
+| FF | 6,552 | 7,304 |
+| DSP | 96 | 96 |
+| BRAM Tile | 7 | 7 |
+
+WNS 改善 **4.757 ns**。P8-B 布线后的 LUT 减少约 16.8%，FF 增加约 11.5%，新的最慢路径在重定标乘法级。 [P8-A 时序](../reports/P8A_layer4_ooc_20261203_105256_14320/routed_timing.rpt) · [P8-A 资源](../reports/P8A_layer4_ooc_20261203_105256_14320/routed_utilization.rpt) · [P8-B 时序](../reports/P8B_layer4_ooc_20261203_113635_21544/routed_timing.rpt) · [P8-B 资源](../reports/P8B_layer4_ooc_20261203_113635_21544/routed_utilization.rpt) · [P8-B 关键路径](../reports/P8B_layer4_ooc_20261203_113635_21544/setup_paths.rpt)
+
+### 复跑布局布线
+
+在仓库根目录的 Windows PowerShell 执行。
 
 ```powershell
-Set-Location 'D:/resnetcnn/experiments/p8b_post_pipeline'
-& 'D:/Xilinx/Vivado/2023.2/bin/vivado.bat' -mode batch -source 'D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/verification/p8b_layer4_tile_ooc.tcl'
+& 'D:/Xilinx/Vivado/2023.2/bin/vivado.bat' -mode batch -source './verification/p8b_layer4_tile_ooc.tcl'
 ```
 
 脚本使用与 P8-A 相同的器件、时钟约束和实现步骤，并在综合时指定 `PIPELINED_POST=1`。结果写入 `reports/P8B_layer4_ooc_*` 新目录。用 `routed_timing.rpt` 核对 WNS、TNS、保持时序，用 `setup_paths.rpt` 查看当前瓶颈，用 `routed_utilization.rpt` 对照 LUT、FF、BRAM 和 DSP。
-
-交付前已通过新旧入口的静态展开。软件位精确检查覆盖 120,668 个直接测试值和两套各 75,264 个完整 `layer4.0` 输出。Vivado 仿真和布局布线待运行。
