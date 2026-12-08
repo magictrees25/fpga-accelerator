@@ -1,0 +1,196 @@
+`timescale 1ns / 1ps
+
+// One layer4.0.conv2 tile, 16 positions x 8 output lanes. For each row of
+// four positions, load one 3x3x64 weight chunk and visit the four windows.
+// The host supplies a flat, zero-padded 576-byte window on every load_req.
+// On load_weight_req it also supplies 576 eight-lane weight words. Pulse
+// load_done with both write enables low after the last write has clocked in.
+module fpga_system_top_p8c_layer4_0_conv2_reuse4 (
+    input  logic clk, rst_n, start,
+    input  logic [255:0] channel_bias, channel_multiplier,
+    output logic load_req, load_weight_req,
+    output logic [3:0] load_m_addr,
+    output logic [2:0] load_c_tile,
+    input  logic load_done,
+    input  logic fmap_wr_en,
+    input  logic [15:0] fmap_wr_addr,
+    input  logic [7:0] fmap_wr_data,
+    input  logic weight_wr_en,
+    input  logic [15:0] weight_wr_addr,
+    input  logic [63:0] weight_wr_data,
+    input  logic skip_wr_en,
+    input  logic [3:0] skip_wr_addr,
+    input  logic [255:0] skip_wr_data,
+    input  logic out_rd_en,
+    input  logic [15:0] out_rd_addr,
+    input  logic [2:0] out_rd_lane_sel,
+    output logic signed [31:0] out_rd_data,
+    output logic out_rd_valid, out_rd_lane_valid, busy, done, any_overflow
+);
+    localparam logic [15:0] CHUNK_K = 16'd576;
+    typedef enum logic [2:0] {
+        IDLE, LOAD, START_K, WAIT_K, SEND_POST, WAIT_POST, FINISH
+    } state_t;
+    state_t state;
+
+    logic [1:0] group_idx, slot_idx;
+    logic [2:0] chunk_idx, rd_lane_q;
+    logic [3:0] m_idx;
+    logic [255:0] bias_q, mult_q;
+    logic k_done, pair_req_en, feed_valid, array_enable;
+    logic clear_acc, clear_pipe, valid_reset, data_valid_in, act_valid;
+    logic [15:0] fetch_k_base, k_base, act_pair_packed;
+    logic [1:0] wgt_rsp_valid;
+    logic [63:0] act_in_packed;
+    logic [127:0] wgt_pair_packed, wgt_pair_in_packed;
+    logic [255:0] acc_out_packed, chunk_result;
+    logic array_overflow, sum_wr_en, raw_valid;
+    logic [255:0] partial_sum [0:3];
+    logic [255:0] selected_sum, next_sum, post_data, rd_data;
+    logic [7:0] post_valid, post_overflow, rd_mask;
+    (* ram_style = "distributed" *) logic [255:0] skip_mem [0:15];
+
+    assign m_idx = {group_idx, slot_idx};
+    assign load_m_addr = m_idx;
+    assign load_c_tile = chunk_idx;
+    assign load_req = (state == LOAD);
+    assign load_weight_req = load_req && (slot_idx == 2'd0);
+    assign busy = (state != IDLE && state != FINISH);
+    assign done = (state == FINISH);
+    assign sum_wr_en = (state == WAIT_K) && k_done;
+    assign selected_sum = partial_sum[slot_idx];
+    assign raw_valid = (state == SEND_POST);
+    assign any_overflow = array_overflow || (|(post_overflow & post_valid));
+
+    always_ff @(posedge clk) begin
+        if (skip_wr_en && state == IDLE)
+            skip_mem[skip_wr_addr] <= skip_wr_data;
+        // Chunk zero overwrites each slot before its first use in every group.
+        if (sum_wr_en)
+            partial_sum[slot_idx] <= next_sum;
+    end
+
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            state <= IDLE;
+            group_idx <= '0;
+            slot_idx <= '0;
+            chunk_idx <= '0;
+            bias_q <= '0;
+            mult_q <= '0;
+            rd_lane_q <= '0;
+        end else begin
+            if (out_rd_en) rd_lane_q <= out_rd_lane_sel;
+            case (state)
+                IDLE: if (start) begin
+                    bias_q <= channel_bias;
+                    mult_q <= channel_multiplier;
+                    group_idx <= '0;
+                    slot_idx <= '0;
+                    chunk_idx <= '0;
+                    state <= LOAD;
+                end
+                LOAD: if (load_done && !fmap_wr_en && !weight_wr_en)
+                    state <= START_K;
+                START_K: state <= WAIT_K;
+                WAIT_K: if (k_done) begin
+                    // The two-bit slot wraps to zero for the next chunk or post.
+                    slot_idx <= slot_idx + 2'd1;
+                    if (slot_idx == 2'd3 && chunk_idx == 3'd7) begin
+                        state <= SEND_POST;
+                    end else begin
+                        if (slot_idx == 2'd3) chunk_idx <= chunk_idx + 3'd1;
+                        state <= LOAD;
+                    end
+                end
+                SEND_POST: state <= WAIT_POST;
+                // Hold the slot (including the skip and output addresses)
+                // until the P8-B result is written, as in the baseline.
+                WAIT_POST: if (post_valid[0]) begin
+                    slot_idx <= slot_idx + 2'd1;
+                    if (slot_idx != 2'd3) state <= SEND_POST;
+                    else if (group_idx == 2'd3) state <= FINISH;
+                    else begin
+                        group_idx <= group_idx + 2'd1;
+                        chunk_idx <= '0;
+                        state <= LOAD;
+                    end
+                end
+                FINISH: state <= IDLE;
+                default: state <= IDLE;
+            endcase
+        end
+    end
+
+    // Every invocation produces one independent chunk dot product. Position
+    // history lives in the four slots, so PE state is cleared on every start.
+    k_tile_controller_p2 #(.K_ADDR_WIDTH(16), .USE_K_TILE_BASE(1'b0)) u_kctrl (
+        .clk(clk), .rst_n(rst_n), .start(state == START_K),
+        .clear_acc_on_start(1'b1), .k_len(CHUNK_K), .k_tile_base(16'd0),
+        .act_pair_packed(act_pair_packed), .act_rsp_valid({2{act_valid}}),
+        .wgt_pair_packed(wgt_pair_packed), .wgt_rsp_valid(wgt_rsp_valid),
+        .pair_req_en(pair_req_en), .fetch_k_base(fetch_k_base), .k_base(k_base),
+        .array_enable(array_enable), .feed_valid(feed_valid), .clear_acc(clear_acc),
+        .clear_pipe(clear_pipe), .valid_reset(valid_reset), .data_valid_in(data_valid_in),
+        .act_in_packed(act_in_packed), .wgt_pair_in_packed(wgt_pair_in_packed),
+        .acc_out_packed(acc_out_packed), .busy(), .done(k_done), .result_packed(chunk_result)
+    );
+    systolic_array_p2 u_array (
+        .clk(clk), .rst_n(rst_n), .enable(array_enable), .clear_acc(clear_acc),
+        .clear_pipe(clear_pipe), .valid_reset(valid_reset), .act_in_packed(act_in_packed),
+        .wgt_pair_in_packed(wgt_pair_in_packed), .data_valid_in(data_valid_in),
+        .data_valid_out(), .acc_out_packed(acc_out_packed), .any_overflow(array_overflow)
+    );
+    conv_activation_bram_shared_p5 #(.ADDR_WIDTH(16), .MAX_BYTES(576)) u_activation (
+        .clk(clk), .rst_n(rst_n), .wr_en(fmap_wr_en && load_req),
+        .wr_addr(fmap_wr_addr), .wr_data(fmap_wr_data), .rd_en(pair_req_en),
+        .rd_addr(fetch_k_base >> 1), .rd_data(act_pair_packed), .rd_valid(act_valid)
+    );
+    conv_weight_bram_reader_p5_shared #(.ADDR_WIDTH(16), .K_MAX(576)) u_weight (
+        .clk(clk), .rst_n(rst_n), .n_base(16'd0), .k_len(CHUNK_K),
+        .pair_req_en(pair_req_en), .fetch_k_base(fetch_k_base),
+        .wr_en(weight_wr_en && load_weight_req), .wr_addr(weight_wr_addr), .wr_data(weight_wr_data),
+        .wgt_pair_packed(wgt_pair_packed), .wgt_rsp_valid(wgt_rsp_valid)
+    );
+
+    for (genvar lane = 0; lane < 8; lane++) begin : gen_lane
+        logic signed [31:0] chunk_lane, saved_lane;
+        assign chunk_lane = $signed(chunk_result[lane*32 +: 32]);
+        assign saved_lane = $signed(selected_sum[lane*32 +: 32]);
+        assign next_sum[lane*32 +: 32] = (chunk_idx == 3'd0) ? chunk_lane : saved_lane + chunk_lane;
+
+        requant_branch_p8b u_post (
+            .clk(clk), .rst_n(rst_n), .in_valid(raw_valid), .in_acc(saved_lane),
+            .in_bias($signed(bias_q[lane*32 +: 32])), .in_multiplier($signed(mult_q[lane*32 +: 32])),
+            .in_skip($signed(skip_mem[m_idx][lane*32 +: 32])), .in_residual_en(1'b1), .in_relu_en(1'b1),
+            .out_valid(post_valid[lane]), .out_overflow(post_overflow[lane]), .out_data(post_data[lane*32 +: 32])
+        );
+    end
+
+    output_bram #(.ADDR_WIDTH(16), .DATA_WIDTH(32), .LANES(8), .DEPTH(16)) u_output (
+        .clk(clk), .rst_n(rst_n), .wr_en(post_valid[0]), .wr_addr({12'd0, m_idx}),
+        .wr_data(post_data), .wr_mask(8'hff), .rd_en(out_rd_en), .rd_addr(out_rd_addr),
+        .rd_data(rd_data), .rd_mask(rd_mask), .rd_valid(out_rd_valid)
+    );
+    assign out_rd_data = $signed(rd_data[rd_lane_q*32 +: 32]);
+    assign out_rd_lane_valid = out_rd_valid && rd_mask[rd_lane_q];
+
+    // synthesis translate_off
+    always @(posedge clk) if (rst_n) begin
+        if (start && (state != IDLE || skip_wr_en))
+            $fatal(1, "reuse4 start requires idle after skip preload");
+        if ((fmap_wr_en || weight_wr_en || load_done) && !load_req)
+            $fatal(1, "reuse4 host write/ack outside load request");
+        if ((fmap_wr_en && weight_wr_en) || (load_done && (fmap_wr_en || weight_wr_en)))
+            $fatal(1, "reuse4 overlapping host transfers");
+        if (weight_wr_en && !load_weight_req)
+            $fatal(1, "reuse4 attempted to replace resident weights at M=%0d C=%0d", m_idx, chunk_idx);
+        if (skip_wr_en && (state != IDLE || $isunknown(skip_wr_addr)))
+            $fatal(1, "reuse4 invalid skip preload");
+        if (out_rd_en && (busy || $isunknown({out_rd_addr, out_rd_lane_sel}) || out_rd_addr >= 16))
+            $fatal(1, "reuse4 invalid output read");
+        if (post_valid !== 8'h00 && (post_valid !== 8'hff || state != WAIT_POST))
+            $fatal(1, "reuse4 invalid postprocess write");
+    end
+    // synthesis translate_on
+endmodule

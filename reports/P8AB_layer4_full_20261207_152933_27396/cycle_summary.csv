@@ -1,0 +1,6 @@
+﻿"metric","p8_a_cycles","p8_b_cycles","delta_cycles"
+"projection_tile_cycles_sum","2928896","2941184","12288"
+"conv1_tile_cycles_sum","23900416","23912704","12288"
+"conv2_tile_cycles_sum","47788288","47800576","12288"
+"all_tile_cycles_sum","74617600","74654464","36864"
+"block_elapsed_cycles","74732011","74768875","36864"

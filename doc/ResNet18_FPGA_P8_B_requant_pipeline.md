@@ -1,10 +1,10 @@
 # P8-B　重定标与残差后处理流水化
 
-## 当前进度（2026-12-03）
+## 当前进度（2026-12-07）
 
 P7-O 已完成一张 `224×224×3` INT8 图像的 ResNet-18 整网 RTL 仿真。10,896 个卷积 Tile 依次运行，各阶段完成 8 次实际数据交接，**1,000/1,000 个 INT32 类别分数**与整数参考一致。Top-1 类别编号为 258，Top-5 为 258、279、270、259、257。 [P7-O 整网仿真纪要](../reports/P7_O_2026-12-03_103036/summary.txt)
 
-P8-B 五级后处理流水线已完成 `layer4.0` **完整残差块功能验证**，同一 Tile 在 Artix-7 上完成布局布线并通过 **100 MHz 内部时序检查**。整网功能结果来自 P7-O，P8-B 的实测范围是 `layer4.0`。
+P8-B 五级后处理流水线已完成 `layer4.0` **完整残差块功能与周期对照**，同一 Tile 在 Artix-7 上完成布局布线并通过 **100 MHz 内部时序检查**。P8-A 和 P8-B 的 25,088 个最终输出均正确。P8-B 整块多 36,864 拍，较 P8-A 增加约 0.0493%。整网功能结果来自 P7-O，P8-B 的验证范围是 `layer4.0`。
 
 - 卷积硬件的基线是 P=1 的 8×8 PE 版本。P=2、共享存储和跨输入通道分块累加已在后续阶段验证。本页的后处理对照以 P8-A 的 `layer4.0` Tile 为基线。
 - MaxPool 的窗口取最大值由 RTL 完成，窗口由 Testbench 组织。GAP 与全连接也由 RTL 完成，输出 1,000 个有符号 INT32 类别分数。Top-1 / Top-5 排名和整网层间数据交接目前由 Testbench 完成。
@@ -42,6 +42,32 @@ P8-B 将后处理拆成五级。
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File './verification/run_p8b_layer4_0_full.ps1'
 ```
+
+### 周期对照实验
+
+在仓库根目录的 Windows PowerShell 运行以下命令。脚本用同一组输入、权重、参考输出和 Tile 调度，依次运行 P8-A（`PIPELINED_POST=0`）与 P8-B（`PIPELINED_POST=1`）。两版均需通过原有的 25,088 个最终 INT8 输出检查。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File './verification/run_p8b_layer4_0_full.ps1' -Compare
+```
+
+记录目录为 `reports/P8AB_layer4_full_*`。`tiles_a.csv` 与 `tiles_b.csv` 保存各版原始周期，`tile_cycle_comparison.csv` 按相同 Tile 坐标逐项对照，`cycle_summary.csv` 汇总投影分支、两层卷积及整块周期。单个 Tile 从接受 `start` 的时钟沿计到 `done` 拉高的时钟沿，包含当前 Testbench 的加载等待。整块从首个 `start` 计到末个 Tile 最后一次输出读回对应的时钟沿，包含相邻 Tile 之间的准备和读回开销。
+
+对照的验收值由 RTL 推导。每个 Tile 有 16 个输出位置，每个位置的后处理多 3 拍，预期每 Tile 多 **48 拍**，768 个 Tile 共多 **36,864 拍**。脚本会用仿真周期验证这两个差值。该实验的周期和本页的独立布线时序分别对应各自的测量条件。
+
+#### 2026-12-07 仿真结果
+
+两版均完成 768 个 Tile，最终 INT8 输出均为 **25,088/25,088** 正确。按坐标逐一对照，768 个 Tile 的周期差全部为 +48 拍。
+
+| 周期指标（拍） | P8-A | P8-B | B − A |
+| --- | ---: | ---: | ---: |
+| 投影分支 256 个 Tile 周期之和 | 2,928,896 | 2,941,184 | +12,288 |
+| 第一层卷积 256 个 Tile 周期之和 | 23,900,416 | 23,912,704 | +12,288 |
+| 第二层卷积 256 个 Tile 周期之和 | 47,788,288 | 47,800,576 | +12,288 |
+| 全部 768 个 Tile 周期之和 | 74,617,600 | 74,654,464 | +36,864 |
+| 整块首启到末次读回 | 74,732,011 | 74,768,875 | +36,864 |
+
+整块仿真周期增加 **0.0493%**。在 10 ns 仿真时钟下，新增周期对应 **0.36864 ms**。100 MHz 的布线后时序通过结果来自 P8-B 的 Tile 独立实现。 [周期汇总 CSV](../reports/P8AB_layer4_full_20261207_152933_27396/cycle_summary.csv) · [逐 Tile CSV](../reports/P8AB_layer4_full_20261207_152933_27396/tile_cycle_comparison.csv) · [P8-A 仿真日志](../reports/P8AB_layer4_full_20261207_152933_27396/simulate_a.log) · [P8-B 仿真日志](../reports/P8AB_layer4_full_20261207_152933_27396/simulate_b.log)
 
 ### 复跑后处理单元和短测
 
