@@ -1,0 +1,418 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Tue Dec  8 14:28:22 2026
+| Host         : DESKTOP-HIL0EI7 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type min -max_paths 10 -file D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reports/P8BC_conv2_ooc_20261208_142552_15216/p8b_conv2/hold_paths.rpt
+| Design       : p8b_layer4_0_conv2_ooc_top
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.070ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[29]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_3/DIBDI[5]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.247ns  (logic 0.141ns (57.072%)  route 0.106ns (42.928%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[7].u_post/clk
+    SLICE_X9Y59          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[29]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y59          FDCE (Prop_fdce_C_Q)         0.141     0.551 r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[29]/Q
+                         net (fo=1, routed)           0.106     0.657    u_tile/u_output/wr_data[253]
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/DIBDI[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y11         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[5])
+                                                      0.155     0.587    u_tile/u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.657    
+  -------------------------------------------------------------------
+                         slack                                  0.070    
+
+Slack (MET) :             0.071ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[27]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_2/DIBDI[11]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.248ns  (logic 0.141ns (56.898%)  route 0.107ns (43.102%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[5].u_post/clk
+    SLICE_X9Y49          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[27]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y49          FDCE (Prop_fdce_C_Q)         0.141     0.551 r  u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[27]/Q
+                         net (fo=1, routed)           0.107     0.658    u_tile/u_output/wr_data[187]
+    RAMB36_X0Y9          RAMB36E1                                     r  u_tile/u_output/mem_reg_2/DIBDI[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y9          RAMB36E1                                     r  u_tile/u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y9          RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[11])
+                                                      0.155     0.587    u_tile/u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.658    
+  -------------------------------------------------------------------
+                         slack                                  0.071    
+
+Slack (MET) :             0.071ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[29]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_2/DIBDI[13]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.248ns  (logic 0.141ns (56.898%)  route 0.107ns (43.102%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[5].u_post/clk
+    SLICE_X9Y49          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[29]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y49          FDCE (Prop_fdce_C_Q)         0.141     0.551 r  u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[29]/Q
+                         net (fo=1, routed)           0.107     0.658    u_tile/u_output/wr_data[189]
+    RAMB36_X0Y9          RAMB36E1                                     r  u_tile/u_output/mem_reg_2/DIBDI[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y9          RAMB36E1                                     r  u_tile/u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y9          RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[13])
+                                                      0.155     0.587    u_tile/u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.658    
+  -------------------------------------------------------------------
+                         slack                                  0.071    
+
+Slack (MET) :             0.072ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[11]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_2/DIADI[27]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.249ns  (logic 0.141ns (56.669%)  route 0.108ns (43.331%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[5].u_post/clk
+    SLICE_X9Y49          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y49          FDCE (Prop_fdce_C_Q)         0.141     0.551 r  u_tile/gen_pipelined_post.gen_lane[5].u_post/out_data_reg[11]/Q
+                         net (fo=1, routed)           0.108     0.659    u_tile/u_output/wr_data[171]
+    RAMB36_X0Y9          RAMB36E1                                     r  u_tile/u_output/mem_reg_2/DIADI[27]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y9          RAMB36E1                                     r  u_tile/u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y9          RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIADI[27])
+                                                      0.155     0.587    u_tile/u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.659    
+  -------------------------------------------------------------------
+                         slack                                  0.072    
+
+Slack (MET) :             0.094ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[13]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_3/DIADI[21]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.271ns  (logic 0.164ns (60.558%)  route 0.107ns (39.442%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[7].u_post/clk
+    SLICE_X8Y58          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y58          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[13]/Q
+                         net (fo=1, routed)           0.107     0.681    u_tile/u_output/wr_data[237]
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/DIADI[21]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y11         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIADI[21])
+                                                      0.155     0.587    u_tile/u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.681    
+  -------------------------------------------------------------------
+                         slack                                  0.094    
+
+Slack (MET) :             0.116ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[3]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_3/DIADI[11]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.239ns  (logic 0.128ns (53.511%)  route 0.111ns (46.489%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[7].u_post/clk
+    SLICE_X9Y59          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y59          FDCE (Prop_fdce_C_Q)         0.128     0.538 r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[3]/Q
+                         net (fo=1, routed)           0.111     0.649    u_tile/u_output/wr_data[227]
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/DIADI[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y11         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIADI[11])
+                                                      0.102     0.534    u_tile/u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.534    
+                         arrival time                           0.649    
+  -------------------------------------------------------------------
+                         slack                                  0.116    
+
+Slack (MET) :             0.116ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[5]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_3/DIADI[13]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.239ns  (logic 0.128ns (53.511%)  route 0.111ns (46.489%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[7].u_post/clk
+    SLICE_X9Y59          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y59          FDCE (Prop_fdce_C_Q)         0.128     0.538 r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[5]/Q
+                         net (fo=1, routed)           0.111     0.649    u_tile/u_output/wr_data[229]
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/DIADI[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y11         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIADI[13])
+                                                      0.102     0.534    u_tile/u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.534    
+                         arrival time                           0.649    
+  -------------------------------------------------------------------
+                         slack                                  0.116    
+
+Slack (MET) :             0.124ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[31]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_3/DIBDI[7]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.301ns  (logic 0.141ns (46.852%)  route 0.160ns (53.148%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[7].u_post/clk
+    SLICE_X9Y60          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y60          FDCE (Prop_fdce_C_Q)         0.141     0.551 r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[31]/Q
+                         net (fo=1, routed)           0.160     0.711    u_tile/u_output/wr_data[255]
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/DIBDI[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y11         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[7])
+                                                      0.155     0.587    u_tile/u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.711    
+  -------------------------------------------------------------------
+                         slack                                  0.124    
+
+Slack (MET) :             0.131ns  (arrival time - required time)
+  Source:                 u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_output/mem_reg_3/DIADI[8]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.307ns  (logic 0.141ns (45.902%)  route 0.166ns (54.098%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/gen_pipelined_post.gen_lane[7].u_post/clk
+    SLICE_X9Y59          FDCE                                         r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y59          FDCE (Prop_fdce_C_Q)         0.141     0.551 r  u_tile/gen_pipelined_post.gen_lane[7].u_post/out_data_reg[0]/Q
+                         net (fo=1, routed)           0.166     0.717    u_tile/u_output/wr_data[224]
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/DIADI[8]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_output/clk
+    RAMB36_X0Y11         RAMB36E1                                     r  u_tile/u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y11         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIADI[8])
+                                                      0.155     0.587    u_tile/u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.717    
+  -------------------------------------------------------------------
+                         slack                                  0.131    
+
+Slack (MET) :             0.132ns  (arrival time - required time)
+  Source:                 u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[1][2]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[2][2]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.273ns  (logic 0.186ns (68.106%)  route 0.087ns (31.894%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.410     0.410    u_tile/u_array/clk
+    SLICE_X47Y33         FDCE                                         r  u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[1][2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y33         FDCE (Prop_fdce_C_Q)         0.141     0.551 r  u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[1][2]/Q
+                         net (fo=1, routed)           0.087     0.638    u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[1]_141[2]
+    SLICE_X46Y33         LUT2 (Prop_lut2_I0_O)        0.045     0.683 r  u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew[2][2]_i_1/O
+                         net (fo=1, routed)           0.000     0.683    u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew[2][2]_i_1_n_0
+    SLICE_X46Y33         FDCE                                         r  u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[2][2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7694, unset)         0.432     0.432    u_tile/u_array/clk
+    SLICE_X46Y33         FDCE                                         r  u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[2][2]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X46Y33         FDCE (Hold_fdce_C_D)         0.120     0.552    u_tile/u_array/gen_stream[1].gen_column[6].gen_delayed.skew_reg[2][2]
+  -------------------------------------------------------------------
+                         required time                         -0.552    
+                         arrival time                           0.683    
+  -------------------------------------------------------------------
+                         slack                                  0.132    
+
+
+
+

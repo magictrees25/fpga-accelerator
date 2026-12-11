@@ -1,0 +1,11 @@
+metric,p8b_block,p8c_block,delta_p8c_minus_p8b
+result,PASS,PASS,
+fully_routed,1,1,
+WNS_ns,0.625,0.410,-0.215
+TNS_ns,0.000,0.000,0.000
+WHS_ns,0.094,0.094,0.000
+THS_ns,0.000,0.000,0.000
+LUT,7995,8604,609
+FF,7304,7345,41
+DSP,96,96,0
+BRAM_tiles,7,7,0

@@ -1,0 +1,11 @@
+metric,p8b_conv2,reuse4,delta_reuse4_minus_p8b
+result,PASS,PASS,
+fully_routed,1,1,
+WNS_ns,0.259,0.158,-0.101
+TNS_ns,0.000,0.000,0.000
+WHS_ns,0.070,0.133,0.063
+THS_ns,0.000,0.000,0.000
+LUT,7991,8449,458
+FF,7303,7095,-208
+DSP,96,96,0
+BRAM_tiles,7,7,0

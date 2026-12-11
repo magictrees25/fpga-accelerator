@@ -44,7 +44,8 @@
     <Option Name="SimulatorGccVersionRiviera" Val="9.3.0"/>
     <Option Name="SimulatorGccVersionActiveHdl" Val="9.3.0"/>
     <Option Name="BoardPart" Val=""/>
-    <Option Name="ActiveSimSet" Val="sim_p8c_full"/>
+    <Option Name="SourceMgmtMode" Val="None"/>
+    <Option Name="ActiveSimSet" Val="sim_p8bc_p7n"/>
     <Option Name="DefaultLib" Val="xil_defaultlib"/>
     <Option Name="ProjectType" Val="Default"/>
     <Option Name="IPOutputRepo" Val="$PCACHEDIR/ip"/>
@@ -59,7 +60,7 @@
     <Option Name="IPStaticSourceDir" Val="$PIPUSERFILESDIR/ipstatic"/>
     <Option Name="EnableBDX" Val="FALSE"/>
     <Option Name="FeatureSet" Val="FeatureSet_Classic"/>
-    <Option Name="WTXSimLaunchSim" Val="192"/>
+    <Option Name="WTXSimLaunchSim" Val="194"/>
     <Option Name="WTModelSimLaunchSim" Val="0"/>
     <Option Name="WTQuestaLaunchSim" Val="0"/>
     <Option Name="WTIesLaunchSim" Val="0"/>
@@ -160,6 +161,13 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PPRDIR/../rtl/fpga_system_top_p8c_layer4_0_block_tile.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p8c_layer4_0_conv2_reuse4.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -169,7 +177,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/requant_branch_p7b.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -177,7 +184,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p7g_layer4_0_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -185,7 +191,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p7e_layer3_0_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -193,7 +198,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p7b_downsample_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -201,7 +205,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -209,7 +212,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top_outmem.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -217,7 +219,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_addr_gen.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -225,7 +226,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_bram_reader.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -233,7 +233,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_weight_bram_reader.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -241,7 +240,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -249,7 +247,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_conv1_7x7_tile_p1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -257,7 +254,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/gemm_mn_controller_mem.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -265,7 +261,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/k_tile_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -273,7 +268,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/requant_residual_p7.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -281,7 +275,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/systolic_array.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -289,7 +282,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p7j_stem_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -297,7 +289,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top_p5_multimode.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -305,7 +296,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_activation_line_buffer_p3.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -313,7 +303,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_bram_reader_p3.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -321,7 +310,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_bram_reader_p4_1x1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -329,7 +317,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_bram_reader_p4_3x3s2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -337,7 +324,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/gemm_mn_controller_mem_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -345,7 +331,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p7_residual_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -353,7 +338,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p6_3x3s2_c256_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -361,7 +345,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p6_1x1_c128_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -369,7 +352,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p6_1x1_c256_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -377,7 +359,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p5_multimode.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -385,7 +366,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_weight_bram_reader_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -393,7 +373,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_weight_bram_reader_p4_1x1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -401,7 +380,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top_p4_3x3s2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -409,7 +387,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_layer2_conv1_tile_p4.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -417,7 +394,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top_p4_1x1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -425,7 +401,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_layer2_downsample_tile_p4.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -433,7 +408,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top_p3.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -441,7 +415,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_layer1_tile_p3.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -449,7 +422,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer1_p3_common.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -457,7 +429,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -465,7 +436,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_bram_reader_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -473,7 +443,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_layer1_tile_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -481,7 +450,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_weight_bram_reader_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -489,7 +457,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_accelerator_top_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -497,7 +464,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/conv_bram_reader_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -505,7 +471,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_layer1_tile_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -513,7 +478,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_layer2_downsample_tile_p1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -521,7 +485,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_layer1_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -529,7 +492,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/axi_stream_input.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -537,7 +499,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/axi_stream_output.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -545,7 +506,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/layer_ctrl_fsm.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -553,7 +513,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/quantize_unit.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -561,7 +520,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/sram_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -569,7 +527,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/inference_accelerator_top.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -577,7 +534,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/gemm_m_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -585,7 +541,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/gemm_mn_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -593,7 +548,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_m9_n16_k72.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -601,7 +555,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p6_3x3s2_c128_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -609,7 +562,6 @@
       </File>
       <File Path="$PPRDIR/../rtl/fpga_system_top_p7i_classification_head.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -617,7 +569,7 @@
       </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
-        <Option Name="TopModule" Val="fpga_system_top_p8c_layer4_0_conv2_reuse4"/>
+        <Option Name="TopModule" Val="fpga_system_top_p8c_layer4_0_block_tile"/>
       </Config>
     </FileSet>
     <FileSet Name="constrs_1" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
@@ -643,7 +595,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7g_layer4_0_block.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -651,7 +602,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8b_layer4_0_full.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -659,7 +609,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8b_layer4_0_smoke.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -667,7 +616,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p8b_requant_pipeline.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -675,7 +623,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7b_layer2_block.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -683,7 +630,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7c_layer1_chain.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -691,7 +637,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7d_layer2_1_block.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -699,7 +644,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7e_layer3_0_block.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -707,7 +651,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7f_layer3_1_block.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -715,7 +658,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7h_layer4_1_block.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -723,7 +665,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7i_classification_head.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -731,7 +672,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7j_stem.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -739,7 +679,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7o_full_network.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -747,7 +686,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7n_layer4_head_replay.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -755,7 +693,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7m_layer3_replay.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -763,7 +700,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7l_layer2_replay.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -771,7 +707,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7k_stem_layer1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -779,7 +714,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7j_stem_smoke.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -787,7 +721,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7h_layer4_1_smoke.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -795,7 +728,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv1_7x7_p1_common.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -803,7 +735,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv3x3_mn_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -811,7 +742,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv3x3_mn_controller_addrgen.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -819,7 +749,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv3x3_mn_controller_dualbram.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -827,7 +756,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv3x3_mn_controller_syncbram.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -835,7 +763,6 @@
       </File>
       <File Path="$PSRCDIR/sim_1/new/tb_conv5x5_c8_n16_k72_dualntile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -843,7 +770,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_accelerator_top.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -851,7 +777,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_accelerator_top_outmem.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -859,7 +784,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_activation_bram_shared_p5.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -867,7 +791,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_activation_line_buffer_p3.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -875,7 +798,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_addr_gen.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -883,7 +805,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_addr_gen_optimized.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -891,7 +812,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_bram_reader_p3.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -899,7 +819,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_bram_reader_p3_shared.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -907,7 +826,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_bram_reader_p4_1x1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -915,7 +833,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_bram_reader_p4_1x1_shared.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -923,7 +840,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_bram_reader_p4_3x3s2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -931,7 +847,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_bram_reader_p4_3x3s2_shared.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -939,7 +854,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_readers_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -947,7 +861,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_readers_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -955,7 +868,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_conv_weight_bram_reader_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -963,7 +875,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -971,7 +882,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_conv1_7x7_1568tiles_p1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -979,7 +889,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_conv1_7x7_tile_p1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -987,7 +896,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_conv1x1_s2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -995,7 +903,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_392tiles.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1003,7 +910,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_392tiles_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1011,7 +917,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_392tiles_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1019,7 +924,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_8tiles.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1027,7 +931,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_8tiles_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1035,7 +938,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_8tiles_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1043,7 +945,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_baseline_perf.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1051,7 +952,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_p2_opt_perf.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1059,7 +959,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_p2_perf.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1067,7 +966,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_tile_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1075,7 +973,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer1_tile_p2_opt.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1083,7 +980,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer2_downsample_784tiles_p1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1091,7 +987,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_layer2_downsample_tile_p1.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1099,7 +994,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_m9_n16_k72.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1107,7 +1001,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_1x1_c128_full_layer.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1115,7 +1008,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_1x1_c128_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1123,7 +1015,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_1x1_c256_full_layer.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1131,7 +1022,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_1x1_c256_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1139,7 +1029,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_3x3s2_c128_full_layer.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1147,7 +1036,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_3x3s2_c128_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1155,7 +1043,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_3x3s2_c256_full_layer.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1163,7 +1050,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p6_3x3s2_c256_tile.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1171,7 +1057,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7_layer1_block.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1179,7 +1064,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7c_layer2_chain.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1187,7 +1071,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7d_layer2_1_smoke.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1195,7 +1078,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7e_layer3_0_smoke.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1203,7 +1085,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7f_layer3_1_smoke.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1211,7 +1092,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7g_layer4_0_smoke.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1219,7 +1099,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_padding_stride.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1227,7 +1106,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_gemm_m_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1235,7 +1113,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_gemm_mn_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1243,7 +1120,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_gemm_mn_controller_mem_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1251,7 +1127,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_inference_accelerator.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1259,7 +1134,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_k_tile_controller.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1267,7 +1141,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_k_tile_controller_k27.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1275,7 +1148,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer1_p2_common.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1283,7 +1155,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer1_p2_opt_common.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1291,7 +1162,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer1_p3_392tiles.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1299,7 +1169,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer1_p3_8mtiles.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1307,7 +1176,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer1_p3_8tiles.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1315,7 +1183,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer1_p3_perf.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1323,7 +1190,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer2_conv1_784tiles_p4.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1331,7 +1197,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer2_conv1_tile_p4.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1339,7 +1204,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer2_downsample_784tiles_p4.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1347,7 +1211,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer2_downsample_p1_common.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1355,7 +1218,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_layer2_downsample_tile_p4.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1363,7 +1225,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p5_multimode_6runs.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1371,7 +1232,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p6_1x1_c256_common.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1379,7 +1239,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p6a_cross_ktile_accum.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1387,7 +1246,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p6b2_gemm_ktile_scheduler.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1395,7 +1253,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p6b2_kctrl_global_k.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1403,7 +1260,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p6b2_reader_global_k.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1411,7 +1267,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p6b2_real_bram_gemm.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1419,7 +1274,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p6b_multi_ktile_accum.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1427,7 +1281,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p7_requant_residual.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1435,7 +1288,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_p7b_requant_branch.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1443,7 +1295,6 @@
       </File>
       <File Path="$PSRCDIR/sim_1/new/tb_systolic_array.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1451,7 +1302,6 @@
       </File>
       <File Path="$PSRCDIR/sim_1/new/tb_systolic_array_k9.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1459,7 +1309,6 @@
       </File>
       <File Path="$PSRCDIR/sim_1/new/tb_systolic_array_m2_n8_k9.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1467,7 +1316,6 @@
       </File>
       <File Path="$PSRCDIR/sim_1/new/tb_systolic_array_n16_k9.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1475,7 +1323,6 @@
       </File>
       <File Path="$PSRCDIR/sim_1/new/tb_systolic_array_n8_k9.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1483,7 +1330,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_systolic_array_p2.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1526,6 +1372,7 @@
       </Config>
     </FileSet>
     <FileSet Name="sim_p8c_reuse4" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_p8c_reuse4" RelGenDir="$PGENDIR/sim_p8c_reuse4">
+      <Filter Type="Srcs"/>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8c_layer4_0_conv2_reuse4_8tiles.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -1535,7 +1382,6 @@
       </File>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8c_layer4_0_conv2_reuse4.sv">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -1557,6 +1403,7 @@
       </Config>
     </FileSet>
     <FileSet Name="sim_p8c_8tiles" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_p8c_8tiles" RelGenDir="$PGENDIR/sim_p8c_8tiles">
+      <Filter Type="Srcs"/>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8c_layer4_0_conv2_reuse4_8tiles.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -1579,6 +1426,7 @@
       </Config>
     </FileSet>
     <FileSet Name="sim_p8c_full" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_p8c_full" RelGenDir="$PGENDIR/sim_p8c_full">
+      <Filter Type="Srcs"/>
       <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8c_layer4_0_conv2_reuse4_full.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -1598,6 +1446,79 @@
         <Option Name="PamPseudoTop" Val="pseudo_tb"/>
         <Option Name="SrcSet" Val="sources_1"/>
         <Option Name="xsim.simulate.xsim.more_options" Val="-testplusarg &quot;P7G_LAYER40_DATA_DIR=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reference/p7g_layer4_0&quot; -testplusarg &quot;P8B_TILES_CSV=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reports/P8AB_layer4_full_20261207_152933_27396/tiles_b.csv&quot;"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="sim_p8c_block" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_p8c_block" RelGenDir="$PGENDIR/sim_p8c_block">
+      <Filter Type="Srcs"/>
+      <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8c_layer4_0_block.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <Config>
+        <Option Name="DesignMode" Val="RTL"/>
+        <Option Name="TopModule" Val="tb_fpga_system_top_p8c_layer4_0_block"/>
+        <Option Name="TransportPathDelay" Val="0"/>
+        <Option Name="TransportIntDelay" Val="0"/>
+        <Option Name="SelectedSimModel" Val="rtl"/>
+        <Option Name="PamDesignTestbench" Val=""/>
+        <Option Name="PamDutBypassFile" Val="xil_dut_bypass"/>
+        <Option Name="PamSignalDriverFile" Val="xil_bypass_driver"/>
+        <Option Name="PamPseudoTop" Val="pseudo_tb"/>
+        <Option Name="SrcSet" Val="sources_1"/>
+        <Option Name="xsim.simulate.xsim.more_options" Val="-testplusarg &quot;P7G_LAYER40_DATA_DIR=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reference/p7g_layer4_0&quot; -testplusarg &quot;P8B_TILES_CSV=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reports/P8AB_layer4_full_20261207_152933_27396/tiles_b.csv&quot;"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="sim_p8bc_p7n" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_p8bc_p7n" RelGenDir="$PGENDIR/sim_p8bc_p7n">
+      <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7g_layer4_0_block.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7h_layer4_1_block.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../tb/tb_fpga_system_top_p7i_classification_head.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8c_layer4_0_block.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <Config>
+        <Option Name="DesignMode" Val="RTL"/>
+        <Option Name="TopModule" Val="tb_fpga_system_top_p8bc_p7n_layer4_head"/>
+        <Option Name="TransportPathDelay" Val="0"/>
+        <Option Name="TransportIntDelay" Val="0"/>
+        <Option Name="SelectedSimModel" Val="rtl"/>
+        <Option Name="PamDesignTestbench" Val=""/>
+        <Option Name="PamDutBypassFile" Val="xil_dut_bypass"/>
+        <Option Name="PamSignalDriverFile" Val="xil_bypass_driver"/>
+        <Option Name="PamPseudoTop" Val="pseudo_tb"/>
+        <Option Name="SrcSet" Val="sources_1"/>
+        <Option Name="xsim.simulate.xsim.more_options" Val="-testplusarg &quot;P7M_LAYER3_CAPTURE=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/fpga_ai_accelerator/p7m_layer3_1_dut.txt&quot; -testplusarg &quot;P7N_LAYER40_DATA_DIR=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reference/p7n_layer4_head/layer4_0&quot; -testplusarg &quot;P7N_LAYER41_DATA_DIR=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reference/p7n_layer4_head/layer4_1&quot; -testplusarg &quot;P7N_HEAD_DATA_DIR=D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reference/p7n_layer4_head/head&quot;"/>
       </Config>
     </FileSet>
   </FileSets>

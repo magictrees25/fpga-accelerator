@@ -1,0 +1,418 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Tue Dec  8 16:42:58 2026
+| Host         : DESKTOP-HIL0EI7 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type min -max_paths 10 -file D:/2026PRJ/fpga-ai-accelerator-main/fpga-ai-accelerator-main/reports/P8BC_layer4_0_block_ooc_20261208_163819_4164/p8c_block/hold_paths.rpt
+| Design       : fpga_system_top_p8c_layer4_0_block_tile
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.094ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[12]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_2/DIBDI[28]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.271ns  (logic 0.164ns (60.558%)  route 0.107ns (39.442%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X8Y62          FDCE                                         r  gen_lane[6].u_post/out_data_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y62          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  gen_lane[6].u_post/out_data_reg[12]/Q
+                         net (fo=1, routed)           0.107     0.681    u_output/masked_word[204]
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/DIBDI[28]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y12         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[28])
+                                                      0.155     0.587    u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.681    
+  -------------------------------------------------------------------
+                         slack                                  0.094    
+
+Slack (MET) :             0.094ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[14]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_2/DIBDI[30]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.271ns  (logic 0.164ns (60.558%)  route 0.107ns (39.442%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X8Y62          FDCE                                         r  gen_lane[6].u_post/out_data_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y62          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  gen_lane[6].u_post/out_data_reg[14]/Q
+                         net (fo=1, routed)           0.107     0.681    u_output/masked_word[206]
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/DIBDI[30]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y12         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[30])
+                                                      0.155     0.587    u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.681    
+  -------------------------------------------------------------------
+                         slack                                  0.094    
+
+Slack (MET) :             0.095ns  (arrival time - required time)
+  Source:                 gen_lane[7].u_post/out_data_reg[20]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_3/DIADI[28]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.272ns  (logic 0.164ns (60.336%)  route 0.108ns (39.664%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[7].u_post/clk
+    SLICE_X8Y66          FDCE                                         r  gen_lane[7].u_post/out_data_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y66          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  gen_lane[7].u_post/out_data_reg[20]/Q
+                         net (fo=1, routed)           0.108     0.682    u_output/masked_word[244]
+    RAMB36_X0Y13         RAMB36E1                                     r  u_output/mem_reg_3/DIADI[28]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y13         RAMB36E1                                     r  u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y13         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIADI[28])
+                                                      0.155     0.587    u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.682    
+  -------------------------------------------------------------------
+                         slack                                  0.095    
+
+Slack (MET) :             0.126ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[17]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_2/DIPADIP[1]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.303ns  (logic 0.164ns (54.151%)  route 0.139ns (45.849%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X8Y63          FDCE                                         r  gen_lane[6].u_post/out_data_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y63          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  gen_lane[6].u_post/out_data_reg[17]/Q
+                         net (fo=1, routed)           0.139     0.713    u_output/masked_word[209]
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/DIPADIP[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y12         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIPADIP[1])
+                                                      0.155     0.587    u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.713    
+  -------------------------------------------------------------------
+                         slack                                  0.126    
+
+Slack (MET) :             0.127ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[16]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_2/DIPADIP[0]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.304ns  (logic 0.164ns (54.016%)  route 0.140ns (45.984%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X8Y62          FDCE                                         r  gen_lane[6].u_post/out_data_reg[16]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y62          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  gen_lane[6].u_post/out_data_reg[16]/Q
+                         net (fo=1, routed)           0.140     0.714    u_output/masked_word[208]
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/DIPADIP[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y12         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIPADIP[0])
+                                                      0.155     0.587    u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.714    
+  -------------------------------------------------------------------
+                         slack                                  0.127    
+
+Slack (MET) :             0.128ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[19]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_2/DIPADIP[3]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.305ns  (logic 0.164ns (53.838%)  route 0.141ns (46.162%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X8Y63          FDCE                                         r  gen_lane[6].u_post/out_data_reg[19]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y63          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  gen_lane[6].u_post/out_data_reg[19]/Q
+                         net (fo=1, routed)           0.141     0.715    u_output/masked_word[211]
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/DIPADIP[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y12         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIPADIP[3])
+                                                      0.155     0.587    u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.715    
+  -------------------------------------------------------------------
+                         slack                                  0.128    
+
+Slack (MET) :             0.131ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[24]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_3/DIADI[0]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.308ns  (logic 0.164ns (53.265%)  route 0.144ns (46.735%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X8Y65          FDCE                                         r  gen_lane[6].u_post/out_data_reg[24]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X8Y65          FDCE (Prop_fdce_C_Q)         0.164     0.574 r  gen_lane[6].u_post/out_data_reg[24]/Q
+                         net (fo=1, routed)           0.144     0.718    u_output/masked_word[216]
+    RAMB36_X0Y13         RAMB36E1                                     r  u_output/mem_reg_3/DIADI[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y13         RAMB36E1                                     r  u_output/mem_reg_3/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y13         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIADI[0])
+                                                      0.155     0.587    u_output/mem_reg_3
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.718    
+  -------------------------------------------------------------------
+                         slack                                  0.131    
+
+Slack (MET) :             0.131ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_2/DIBDI[16]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.308ns  (logic 0.141ns (45.782%)  route 0.167ns (54.218%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X11Y59         FDCE                                         r  gen_lane[6].u_post/out_data_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X11Y59         FDCE (Prop_fdce_C_Q)         0.141     0.551 r  gen_lane[6].u_post/out_data_reg[0]/Q
+                         net (fo=1, routed)           0.167     0.718    u_output/masked_word[192]
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/DIBDI[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y12         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[16])
+                                                      0.155     0.587    u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.718    
+  -------------------------------------------------------------------
+                         slack                                  0.131    
+
+Slack (MET) :             0.131ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/out_data_reg[2]/C
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            u_output/mem_reg_2/DIBDI[18]
+                            (rising edge-triggered cell RAMB36E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.308ns  (logic 0.141ns (45.782%)  route 0.167ns (54.218%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X11Y59         FDCE                                         r  gen_lane[6].u_post/out_data_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X11Y59         FDCE (Prop_fdce_C_Q)         0.141     0.551 r  gen_lane[6].u_post/out_data_reg[2]/Q
+                         net (fo=1, routed)           0.167     0.718    u_output/masked_word[194]
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/DIBDI[18]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    u_output/clk
+    RAMB36_X0Y12         RAMB36E1                                     r  u_output/mem_reg_2/CLKBWRCLK
+                         clock pessimism              0.000     0.432    
+    RAMB36_X0Y12         RAMB36E1 (Hold_ramb36e1_CLKBWRCLK_DIBDI[18])
+                                                      0.155     0.587    u_output/mem_reg_2
+  -------------------------------------------------------------------
+                         required time                         -0.587    
+                         arrival time                           0.718    
+  -------------------------------------------------------------------
+                         slack                                  0.131    
+
+Slack (MET) :             0.132ns  (arrival time - required time)
+  Source:                 gen_lane[6].u_post/combined_q_reg[24]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[6].u_post/out_data_reg[24]/D
+                            (rising edge-triggered cell FDCE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (sys_clk rise@0.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        0.273ns  (logic 0.186ns (68.106%)  route 0.087ns (31.894%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.410     0.410    gen_lane[6].u_post/clk
+    SLICE_X9Y65          FDRE                                         r  gen_lane[6].u_post/combined_q_reg[24]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y65          FDRE (Prop_fdre_C_Q)         0.141     0.551 r  gen_lane[6].u_post/combined_q_reg[24]/Q
+                         net (fo=2, routed)           0.087     0.638    gen_lane[6].u_post/combined_q_reg_n_0_[24]
+    SLICE_X8Y65          LUT2 (Prop_lut2_I0_O)        0.045     0.683 r  gen_lane[6].u_post/out_data[24]_i_1__5/O
+                         net (fo=1, routed)           0.000     0.683    gen_lane[6].u_post/out_data[24]_i_1__5_n_0
+    SLICE_X8Y65          FDCE                                         r  gen_lane[6].u_post/out_data_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7992, unset)         0.432     0.432    gen_lane[6].u_post/clk
+    SLICE_X8Y65          FDCE                                         r  gen_lane[6].u_post/out_data_reg[24]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X8Y65          FDCE (Hold_fdce_C_D)         0.120     0.552    gen_lane[6].u_post/out_data_reg[24]
+  -------------------------------------------------------------------
+                         required time                         -0.552    
+                         arrival time                           0.683    
+  -------------------------------------------------------------------
+                         slack                                  0.132    
+
+
+
+
