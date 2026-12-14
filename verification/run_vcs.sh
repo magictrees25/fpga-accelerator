@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# Run from a Linux shell with VCS on PATH.
+set -euo pipefail
+
+usage() {
+    echo "Usage: bash verification/run_vcs.sh [smoke|p8bc-p7n|p8bc-p7o]"
+}
+if (( $# > 1 )); then
+    usage >&2
+    exit 2
+fi
+
+repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+rtl="$repo/rtl"
+tb="$repo/tb"
+sources=(
+    "$rtl/pkg_accelerator.sv"
+    "$rtl/sync_fmap_bram.sv"
+    "$rtl/sync_weight_bram.sv"
+    "$rtl/conv_activation_bram_shared_p5.sv"
+    "$rtl/conv_weight_bram_reader_p5_shared.sv"
+    "$rtl/mac_unit.sv"
+    "$rtl/systolic_array_p2.sv"
+    "$rtl/k_tile_controller_p2.sv"
+    "$rtl/output_bram.sv"
+    "$rtl/requant_branch_p8b.sv"
+)
+
+test_name=${1:-smoke}
+case "$test_name" in
+    smoke)
+        top=tb_fpga_system_top_p8c_layer4_0_conv2_reuse4
+        sources+=("$rtl/fpga_system_top_p8c_layer4_0_conv2_reuse4.sv")
+        inputs=("+P7G_LAYER40_DATA_DIR=$repo/reference/p7g_layer4_0")
+        pass_marker="PASS: reuse4 layer4.0.conv2 single tile:"
+        ;;
+    p8bc-p7n|p8bc-p7o)
+        sources+=(
+            "$rtl/requant_branch_p7b.sv"
+            "$rtl/fpga_system_top_p7g_layer4_0_tile.sv"
+            "$rtl/fpga_system_top_p8c_layer4_0_block_tile.sv"
+            "$rtl/fpga_system_top_p7i_classification_head.sv"
+            "$tb/tb_fpga_system_top_p7g_layer4_0_block.sv"
+            "$tb/tb_fpga_system_top_p8c_layer4_0_block.sv"
+            "$tb/tb_fpga_system_top_p7h_layer4_1_block.sv"
+            "$tb/tb_fpga_system_top_p7i_classification_head.sv"
+        )
+        vectors="$repo/reference/p7n_layer4_head"
+        inputs=(
+            "+P7N_LAYER40_DATA_DIR=$vectors/layer4_0"
+            "+P7N_LAYER41_DATA_DIR=$vectors/layer4_1"
+            "+P7N_HEAD_DATA_DIR=$vectors/head"
+        )
+        if [[ $test_name == p8bc-p7n ]]; then
+            top=tb_fpga_system_top_p8bc_p7n_layer4_head
+            inputs+=("+P7M_LAYER3_CAPTURE=$repo/fpga_ai_accelerator/p7m_layer3_1_dut.txt")
+            pass_marker="PASS: P8-B/P8-C P7-N layer4.0 -> layer4.1 -> GAP/FC:"
+        else
+            top=tb_fpga_system_top_p8bc_p7o_full_network
+            # Stem uses the P=1 core. Layer1 uses the multi-mode P=2 core.
+            sources+=(
+                "$rtl/conv_addr_gen.sv"
+                "$rtl/conv_bram_reader.sv"
+                "$rtl/conv_weight_bram_reader.sv"
+                "$rtl/k_tile_controller.sv"
+                "$rtl/systolic_array.sv"
+                "$rtl/gemm_mn_controller_mem.sv"
+                "$rtl/conv_accelerator_top.sv"
+                "$rtl/conv_accelerator_top_outmem.sv"
+                "$rtl/fpga_system_top.sv"
+                "$rtl/fpga_system_top_conv1_7x7_tile_p1.sv"
+                "$rtl/requant_residual_p7.sv"
+                "$rtl/fpga_system_top_p7j_stem_tile.sv"
+                "$rtl/conv_activation_line_buffer_p3.sv"
+                "$rtl/conv_bram_reader_p3.sv"
+                "$rtl/conv_bram_reader_p4_1x1.sv"
+                "$rtl/conv_bram_reader_p4_3x3s2.sv"
+                "$rtl/gemm_mn_controller_mem_p2.sv"
+                "$rtl/conv_accelerator_top_p5_multimode.sv"
+                "$rtl/fpga_system_top_p7_residual_tile.sv"
+                "$rtl/fpga_system_top_p7b_downsample_tile.sv"
+                "$rtl/fpga_system_top_p7e_layer3_0_tile.sv"
+                "$tb/tb_fpga_system_top_p7j_stem.sv"
+                "$tb/tb_fpga_system_top_p7c_layer1_chain.sv"
+                "$tb/tb_fpga_system_top_p7b_layer2_block.sv"
+                "$tb/tb_fpga_system_top_p7d_layer2_1_block.sv"
+                "$tb/tb_fpga_system_top_p7e_layer3_0_block.sv"
+                "$tb/tb_fpga_system_top_p7f_layer3_1_block.sv"
+                "$tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv"
+            )
+            inputs+=(
+                "+P7J_STEM_DATA_DIR=$repo/reference/p7j_stem"
+                "+P7K_LAYER1_DATA_DIR=$repo/reference/p7k_stem_layer1"
+                "+P7L_LAYER20_DATA_DIR=$repo/reference/p7l_layer2/layer2_0"
+                "+P7L_LAYER21_DATA_DIR=$repo/reference/p7l_layer2/layer2_1"
+                "+P7M_LAYER30_DATA_DIR=$repo/reference/p7m_layer3/layer3_0"
+                "+P7M_LAYER31_DATA_DIR=$repo/reference/p7m_layer3/layer3_1"
+            )
+            pass_marker="PASS: P8-B/P8-C P7-O full network:"
+        fi
+        ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+if ! command -v vcs >/dev/null; then
+    echo "Load your server's VCS environment first (vcs is missing from PATH)." >&2
+    exit 127
+fi
+mkdir -p "$repo/verification_results/vcs"
+run_dir=$(mktemp -d "$repo/verification_results/vcs/$test_name.XXXXXX")
+cd -- "$run_dir"
+echo "Run directory: $run_dir"
+
+vcs -full64 -sverilog -top "$top" -o simv -l compile.log "${sources[@]}" "$tb/$top.sv"
+TIMEFORMAT='Simulation wall time: %3R s'
+time ./simv -l sim.log "${inputs[@]}"
+if ! grep -Fq -- "$pass_marker" sim.log; then
+    echo "Missing final PASS from $top. See $run_dir/sim.log" >&2
+    exit 1
+fi

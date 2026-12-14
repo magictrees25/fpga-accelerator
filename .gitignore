@@ -1,4 +1,4 @@
-# Vivado generated build, simulation and device state (keep .xpr/.srcs).
+# Generated Vivado and VCS files (keep .xpr/.srcs).
 .Xil/
 *.cache/
 *.runs/
@@ -8,6 +8,7 @@
 *.gen/
 *.ip_cache/
 xsim.dir/
+/verification_results/vcs/
 
 # Waveforms, checkpoints, implementation products and tool logs.
 *.wdb

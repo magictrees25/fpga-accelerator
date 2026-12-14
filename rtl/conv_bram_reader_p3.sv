@@ -84,6 +84,8 @@ module conv_bram_reader_p3 #(
 
     logic [7:0] bank_q [0:1];
 
+    logic prefetch_issue;
+    logic [11:0] prefetch_bram_addr;
     logic [15:0] prefetch_pair_data;
     logic        prefetch_data_valid;
 
@@ -279,12 +281,10 @@ module conv_bram_reader_p3 #(
     logic [8:0] prefetch_index;
 
     logic [11:0] prefetch_bram_row_base;
-    logic [11:0] prefetch_bram_addr;
 
     logic [10:0] prefetch_lb_row_base;
     logic [10:0] prefetch_lb_addr_now;
 
-    logic prefetch_issue;
     logic prefetch_busy;
     logic prefetch_trigger;
 
