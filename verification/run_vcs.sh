@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/run_vcs.sh [smoke|p8bc-p7n|p8bc-p7o]"
+    echo "Usage: bash verification/run_vcs.sh [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -33,6 +33,16 @@ case "$test_name" in
         sources+=("$rtl/fpga_system_top_p8c_layer4_0_conv2_reuse4.sv")
         inputs=("+P7G_LAYER40_DATA_DIR=$repo/reference/p7g_layer4_0")
         pass_marker="PASS: reuse4 layer4.0.conv2 single tile:"
+        ;;
+    p8d-layer41)
+        top=tb_fpga_system_top_p8d_layer4_1_tile_perf
+        sources+=(
+            "$rtl/requant_branch_p7b.sv"
+            "$rtl/fpga_system_top_p7g_layer4_0_tile.sv"
+            "$rtl/fpga_system_top_p8c_layer4_0_block_tile.sv"
+        )
+        inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
+        pass_marker="PASS: P8-D layer4.1 tile comparison:"
         ;;
     p8bc-p7n|p8bc-p7o)
         sources+=(
