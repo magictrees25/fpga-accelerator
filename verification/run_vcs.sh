@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -44,7 +44,7 @@ case "$test_name" in
         inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
         pass_marker="PASS: P8-D layer4.1 tile comparison:"
         ;;
-    p8bc-p7n|p8bc-p7o|p8cd-p7n)
+    p8bc-p7n|p8bc-p7o|p8cd-p7n|p8cd-p7o)
         sources+=(
             "$rtl/requant_branch_p7b.sv"
             "$rtl/fpga_system_top_p7g_layer4_0_tile.sv"
@@ -75,17 +75,7 @@ case "$test_name" in
             inputs+=("+P7M_LAYER3_CAPTURE=$capture")
             pass_marker="PASS: P8-C/P8-D P7-N layer4.0 -> layer4.1 -> GAP/FC:"
 
-            for path in "$capture" "$tb/$top.sv" "${sources[@]}" \
-                "$vectors/layer4_0/"{input,weight0,weight1,weight2,biases,multipliers,prefix,acc,output,tail}.mem \
-                "$vectors/layer4_1/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem \
-                "$vectors/head/"{fmap,pooled,weights64,biases,multipliers,fc_acc,logits,top5}.mem; do
-                if [[ ! -s "$path" ]]; then
-                    echo "Missing or empty P8-C/P8-D P7-N input: $path" >&2
-                    exit 2
-                fi
-            done
         else
-            top=tb_fpga_system_top_p8bc_p7o_full_network
             # Stem uses the P=1 core. Layer1 uses the multi-mode P=2 core.
             sources+=(
                 "$rtl/conv_addr_gen.sv"
@@ -125,7 +115,44 @@ case "$test_name" in
                 "+P7M_LAYER30_DATA_DIR=$repo/reference/p7m_layer3/layer3_0"
                 "+P7M_LAYER31_DATA_DIR=$repo/reference/p7m_layer3/layer3_1"
             )
-            pass_marker="PASS: P8-B/P8-C P7-O full network:"
+            if [[ $test_name == p8cd-p7o ]]; then
+                top=tb_fpga_system_top_p8cd_p7o_full_network
+                sources+=(
+                    "$tb/tb_fpga_system_top_p8d_layer4_1_block.sv"
+                    "$tb/tb_fpga_system_top_p8cd_p7n_layer4_head.sv"
+                )
+                pass_marker="PASS: P8-C/P8-D P7-O full network:"
+            else
+                top=tb_fpga_system_top_p8bc_p7o_full_network
+                pass_marker="PASS: P8-B/P8-C P7-O full network:"
+            fi
+        fi
+
+        if [[ $test_name == p8cd-* ]]; then
+            required_inputs=(
+                "$vectors/layer4_0/"{input,weight0,weight1,weight2,biases,multipliers,prefix,acc,output,tail}.mem
+                "$vectors/layer4_1/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem
+                "$vectors/head/"{fmap,pooled,weights64,biases,multipliers,fc_acc,logits,top5}.mem
+            )
+            if [[ $test_name == p8cd-p7o ]]; then
+                ref="$repo/reference"
+                required_inputs+=(
+                    "$ref/p7j_stem/"{rgb,weights,biases,multipliers,raw,relu,pool,bridge_weights,bridge_biases,bridge_multipliers,bridge_raw,bridge_relu}.mem
+                    "$ref/p7k_stem_layer1/"{input,weights,biases,multipliers,acc,output}.mem
+                    "$ref/p7l_layer2/layer2_0/"{input,prefix2,weight0,weight1,weight2,bias0,bias1,bias2,mult0,mult1,mult2,acc0,acc1,acc2,output0,output1,output2}.mem
+                    "$ref/p7l_layer2/layer2_1/"{input,weights,biases,multipliers,prefix,acc,output}.mem
+                    "$ref/p7m_layer3/layer3_0/"{input,weight0,weight1,weight2,biases,multipliers,prefix,acc,output,tail}.mem
+                    "$ref/p7m_layer3/layer3_1/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem
+                )
+            else
+                required_inputs+=("$capture")
+            fi
+            for path in "$tb/$top.sv" "${sources[@]}" "${required_inputs[@]}"; do
+                if [[ ! -s "$path" ]]; then
+                    echo "Missing or empty P8-C/P8-D input ($test_name): $path" >&2
+                    exit 2
+                fi
+            done
         fi
         ;;
     -h|--help) usage; exit 0 ;;
