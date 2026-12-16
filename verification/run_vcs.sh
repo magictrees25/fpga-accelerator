@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/run_vcs.sh [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -44,7 +44,7 @@ case "$test_name" in
         inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
         pass_marker="PASS: P8-D layer4.1 tile comparison:"
         ;;
-    p8bc-p7n|p8bc-p7o)
+    p8bc-p7n|p8bc-p7o|p8cd-p7n)
         sources+=(
             "$rtl/requant_branch_p7b.sv"
             "$rtl/fpga_system_top_p7g_layer4_0_tile.sv"
@@ -65,6 +65,25 @@ case "$test_name" in
             top=tb_fpga_system_top_p8bc_p7n_layer4_head
             inputs+=("+P7M_LAYER3_CAPTURE=$repo/fpga_ai_accelerator/p7m_layer3_1_dut.txt")
             pass_marker="PASS: P8-B/P8-C P7-N layer4.0 -> layer4.1 -> GAP/FC:"
+        elif [[ $test_name == p8cd-p7n ]]; then
+            top=tb_fpga_system_top_p8cd_p7n_layer4_head
+            sources+=(
+                "$tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv"
+                "$tb/tb_fpga_system_top_p8d_layer4_1_block.sv"
+            )
+            capture="$repo/fpga_ai_accelerator/p7m_layer3_1_dut.txt"
+            inputs+=("+P7M_LAYER3_CAPTURE=$capture")
+            pass_marker="PASS: P8-C/P8-D P7-N layer4.0 -> layer4.1 -> GAP/FC:"
+
+            for path in "$capture" "$tb/$top.sv" "${sources[@]}" \
+                "$vectors/layer4_0/"{input,weight0,weight1,weight2,biases,multipliers,prefix,acc,output,tail}.mem \
+                "$vectors/layer4_1/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem \
+                "$vectors/head/"{fmap,pooled,weights64,biases,multipliers,fc_acc,logits,top5}.mem; do
+                if [[ ! -s "$path" ]]; then
+                    echo "Missing or empty P8-C/P8-D P7-N input: $path" >&2
+                    exit 2
+                fi
+            done
         else
             top=tb_fpga_system_top_p8bc_p7o_full_network
             # Stem uses the P=1 core. Layer1 uses the multi-mode P=2 core.
