@@ -1,0 +1,4 @@
+variant,conv,origin_y,origin_x,oc_base,pipelined_post,start_to_done,load_acks,act_loads,weight_loads,weight_writes64,activation_writes8,pad_write8,pair_req,pair_FEED,pad_feed8,prefix_int32,final_int32,post_values,sync_int8_reads,errors,empty_acks,load_cycles,start_k_cycles,wait_k_cycles,send_post_cycles,wait_post_cycles
+position,1,0,0,0,1,186721,128,128,128,73728,73728,11776,36864,36864,11776,896,128,128,128,0,0,147713,128,38784,16,80
+reuse4,1,0,0,0,1,131425,128,128,32,18432,73728,11776,36864,36864,11776,896,128,128,128,0,0,92417,128,38784,16,80
+window_reuse4,1,0,0,0,1,94561,128,32,32,18432,36864,8704,36864,36864,11776,896,128,128,128,0,96,55553,128,38784,16,80
