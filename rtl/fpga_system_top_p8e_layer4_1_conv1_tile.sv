@@ -3,9 +3,12 @@
 // P8-E Tile for layer4.1.conv1, derived from the P8-C block Tile.
 // Mode 2 shares one 3x6x64 activation window across each row's four positions.
 // The host still acknowledges every load_req, even when neither buffer is written.
-module fpga_system_top_p8e_layer4_1_conv1_tile (
+module fpga_system_top_p8e_layer4_1_conv1_tile #(
+    parameter bit MASK_TAIL_CENTERS = 1'b0
+) (
     input  logic clk, rst_n, start,
     input  logic [1:0] cfg_mode,
+    input  logic [15:0] cfg_valid_positions,
     input  logic [255:0] channel_bias, channel_multiplier,
     output logic load_req, load_act_req, load_weight_req,
     output logic [3:0] load_m_addr,
@@ -41,7 +44,7 @@ module fpga_system_top_p8e_layer4_1_conv1_tile (
     logic [255:0] bias_q, mult_q;
     logic k_done, pair_req_en, feed_valid, array_enable;
     logic clear_acc, clear_pipe, valid_reset, data_valid_in, act_valid;
-    logic [15:0] fetch_k_base, k_base, act_pair_packed, act_rd_pair;
+    logic [15:0] fetch_k_base, k_base, act_pair_packed, act_pair_mem, act_rd_pair;
     logic [4:0] kernel_pixel, row_gap, window_pixel;
     logic [1:0] wgt_rsp_valid;
     logic [63:0] act_in_packed;
@@ -160,8 +163,28 @@ module fpga_system_top_p8e_layer4_1_conv1_tile (
     conv_activation_bram_shared_p5 #(.ADDR_WIDTH(16), .MAX_BYTES(int'(WINDOW_BYTES))) u_activation (
         .clk(clk), .rst_n(rst_n), .wr_en(fmap_wr_en && load_act_req),
         .wr_addr(fmap_wr_addr), .wr_data(fmap_wr_data), .rd_en(pair_req_en),
-        .rd_addr(act_rd_pair), .rd_data(act_pair_packed), .rd_valid(act_valid)
+        .rd_addr(act_rd_pair), .rd_data(act_pair_mem), .rd_valid(act_valid)
     );
+    if (MASK_TAIL_CENTERS) begin : gen_tail_mask
+        logic [15:0] valid_positions_q;
+        logic valid_center_q;
+
+        // Capture the Tile mask at start and select the center before issuing
+        // the segment's first BRAM read. Keep all request and FEED cycles.
+        always_ff @(posedge clk or negedge rst_n) begin
+            if (!rst_n) begin
+                valid_positions_q <= '0;
+                valid_center_q <= 1'b0;
+            end else begin
+                if (state == IDLE && start) valid_positions_q <= cfg_valid_positions;
+                if (state == START_K) valid_center_q <= valid_positions_q[m_idx];
+            end
+        end
+        assign act_pair_packed = valid_center_q ? act_pair_mem : 16'd0;
+    end else begin : gen_all_centers
+        assign act_pair_packed = act_pair_mem;
+    end
+
     conv_weight_bram_reader_p5_shared #(.ADDR_WIDTH(16), .K_MAX(576)) u_weight (
         .clk(clk), .rst_n(rst_n), .n_base(16'd0), .k_len(k_len),
         .pair_req_en(pair_req_en), .fetch_k_base(fetch_k_base),
@@ -196,6 +219,8 @@ module fpga_system_top_p8e_layer4_1_conv1_tile (
     always @(posedge clk) if (rst_n) begin
         if (start && (state != IDLE || skip_wr_en || $isunknown(cfg_mode) || cfg_mode == 3))
             $fatal(1, "P8-E Tile: illegal Tile start or mode");
+        if (start && MASK_TAIL_CENTERS && $isunknown(cfg_valid_positions))
+            $fatal(1, "P8-E Tile: unknown valid-position mask");
         if ((fmap_wr_en || weight_wr_en || load_done) && !load_req)
             $fatal(1, "P8-E Tile: host write or ack outside load request");
         if ((fmap_wr_en && weight_wr_en) || (load_done && (fmap_wr_en || weight_wr_en)))

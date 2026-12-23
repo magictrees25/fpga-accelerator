@@ -43,7 +43,7 @@ module p8e_layer41_tile_case #(
     wire [255:0] sum_data;
 
     if (ACT_REUSE) begin : g_tile
-        fpga_system_top_p8e_layer4_1_conv1_tile dut (.*);
+        fpga_system_top_p8e_layer4_1_conv1_tile dut (.cfg_valid_positions(16'hffff), .*);
         assign sum_valid = dut.sum_wr_en;
         assign sum_data = dut.next_sum;
     end else if (REUSE4) begin : g_tile
