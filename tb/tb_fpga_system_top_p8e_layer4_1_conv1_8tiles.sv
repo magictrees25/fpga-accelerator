@@ -1,7 +1,8 @@
 `timescale 1ns / 1ps
 
 module p8e_layer41_conv1_window_case #(
-    parameter int TILE_COUNT = p8d_layer41_conv1_8tiles_fixture::TILES
+    parameter int TILE_COUNT = p8d_layer41_conv1_8tiles_fixture::TILES,
+    parameter bit CAPTURE_HWC = 0
 ) (input logic clk, rst_n);
     import p8d_layer41_conv1_8tiles_fixture::*;
 
@@ -41,6 +42,7 @@ module p8e_layer41_conv1_window_case #(
     wire [7:0] post_valid = dut.post_valid;
 
     bit seen [0:PLANE-1];
+    logic signed [7:0] conv1_hwc [0:PLANE-1];
     bit active = 0, prev_req;
     tile_t current_tile;
     window_stats_t count, results [0:TILE_COUNT-1];
@@ -265,6 +267,7 @@ module p8e_layer41_conv1_window_case #(
                     idx = output_idx(current_tile,m,lane);
                     if (seen[idx]) $fatal(1,"%s duplicate HWC index %0d",tile_label(),idx);
                     seen[idx] = 1;
+                    if (CAPTURE_HWC) conv1_hwc[idx] = out_rd_data[7:0];
                     count.core.valid_reads++;
                 end else count.core.tail_reads++;
                 previous = out_rd_data;

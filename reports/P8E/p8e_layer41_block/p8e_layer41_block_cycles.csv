@@ -1,0 +1,7 @@
+metric,p8d_cycles,p8e_cycles,cycles_saved,reduction_pct
+conv1_sum_start_to_done,33644800,24207616,9437184,28.049458
+conv1_first_start_to_last_readback,33682923,24245739,9437184,28.017711
+conv1_to_conv2_gap,21,21,0,0.000000
+conv2_sum_start_to_done,47788288,47788288,0,0.000000
+conv2_first_start_to_last_readback,47826411,47826411,0,0.000000
+conv1_first_start_to_conv2_last_readback,81509355,72072171,9437184,11.578038

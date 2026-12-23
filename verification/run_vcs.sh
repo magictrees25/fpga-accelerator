@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -44,20 +44,26 @@ case "$test_name" in
         inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
         pass_marker="PASS: P8-D layer4.1 tile comparison:"
         ;;
-    p8e-layer41-full)
-        top=tb_fpga_system_top_p8e_layer4_1_conv1_full
+    p8e-layer41-full|p8e-layer41-block)
         sources+=(
             "$rtl/requant_branch_p7b.sv"
             "$rtl/fpga_system_top_p7g_layer4_0_tile.sv"
             "$rtl/fpga_system_top_p8c_layer4_0_block_tile.sv"
             "$rtl/fpga_system_top_p8e_layer4_1_conv1_tile.sv"
             "$tb/tb_fpga_system_top_p8d_layer4_1_conv1_8tiles.sv"
-            "$tb/tb_fpga_system_top_p8d_layer4_1_conv1_full.sv"
             "$tb/tb_fpga_system_top_p8e_layer4_1_conv1_8tiles.sv"
         )
+        if [[ $test_name == p8e-layer41-block ]]; then
+            top=tb_fpga_system_top_p8e_layer4_1_block
+            sources+=("$tb/tb_fpga_system_top_p8d_layer4_1_block.sv")
+            pass_marker="PASS: P8-D/P8-E layer4.1 residual block 512-tile comparison"
+        else
+            top=tb_fpga_system_top_p8e_layer4_1_conv1_full
+            sources+=("$tb/tb_fpga_system_top_p8d_layer4_1_conv1_full.sv")
+            pass_marker="PASS: P8-D/P8-E layer4.1.conv1 full 256-tile comparison"
+        fi
         vectors="$repo/reference/p7h_layer4_1"
         inputs=("+P7H_LAYER41_DATA_DIR=$vectors")
-        pass_marker="PASS: P8-D/P8-E layer4.1.conv1 full 256-tile comparison"
         for path in "$tb/$top.sv" "${sources[@]}" "$vectors/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem; do
             if [[ ! -s "$path" ]]; then
                 echo "Missing or empty P8-E input ($test_name): $path" >&2
