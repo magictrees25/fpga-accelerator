@@ -1,0 +1,12 @@
+metric,p8d_cycles,p8e_cycles,cycles_saved,reduction_pct
+layer4_0_start_to_last_read,60613099,60613099,0,0.000000
+layer4_0_last_read_to_layer4_1_start,25,25,0,0.000000
+layer4_1_conv1_start_to_last_read,33682923,24245739,9437184,28.017711
+layer4_1_conv1_last_read_to_conv2_start,21,21,0,0.000000
+layer4_1_conv2_start_to_last_read,47826411,47826411,0,0.000000
+layer4_1_start_to_last_read,81509355,72072171,9437184,11.578038
+layer4_1_last_read_to_head_start,7,7,0,0.000000
+head_start_to_last_gap_write,25188,25188,0,0.000000
+last_gap_write_to_last_logit,99873,99873,0,0.000000
+head_start_to_last_logit,125061,125061,0,0.000000
+layer4_0_start_to_last_logit,142247547,132810363,9437184,6.634339

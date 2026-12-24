@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -71,7 +71,7 @@ case "$test_name" in
             fi
         done
         ;;
-    p8bc-p7n|p8bc-p7o|p8cd-p7n|p8cd-p7o)
+    p8bc-p7n|p8bc-p7o|p8cd-p7n|p8cd-p7o|p8de-p7n)
         sources+=(
             "$rtl/requant_branch_p7b.sv"
             "$rtl/fpga_system_top_p7g_layer4_0_tile.sv"
@@ -92,16 +92,27 @@ case "$test_name" in
             top=tb_fpga_system_top_p8bc_p7n_layer4_head
             inputs+=("+P7M_LAYER3_CAPTURE=$repo/fpga_ai_accelerator/p7m_layer3_1_dut.txt")
             pass_marker="PASS: P8-B/P8-C P7-N layer4.0 -> layer4.1 -> GAP/FC:"
-        elif [[ $test_name == p8cd-p7n ]]; then
-            top=tb_fpga_system_top_p8cd_p7n_layer4_head
+        elif [[ $test_name == p8cd-p7n || $test_name == p8de-p7n ]]; then
             sources+=(
                 "$tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv"
                 "$tb/tb_fpga_system_top_p8d_layer4_1_block.sv"
             )
             capture="$repo/fpga_ai_accelerator/p7m_layer3_1_dut.txt"
             inputs+=("+P7M_LAYER3_CAPTURE=$capture")
-            pass_marker="PASS: P8-C/P8-D P7-N layer4.0 -> layer4.1 -> GAP/FC:"
-
+            if [[ $test_name == p8de-p7n ]]; then
+                top=tb_fpga_system_top_p8de_p7n_layer4_head
+                sources+=(
+                    "$rtl/fpga_system_top_p8e_layer4_1_conv1_tile.sv"
+                    "$tb/tb_fpga_system_top_p8d_layer4_1_conv1_8tiles.sv"
+                    "$tb/tb_fpga_system_top_p8e_layer4_1_conv1_8tiles.sv"
+                    "$tb/tb_fpga_system_top_p8e_layer4_1_block.sv"
+                    "$tb/tb_fpga_system_top_p8cd_p7n_layer4_head.sv"
+                )
+                pass_marker="PASS: P8-D/P8-E P7-N layer4.0 -> layer4.1 -> GAP/FC:"
+            else
+                top=tb_fpga_system_top_p8cd_p7n_layer4_head
+                pass_marker="PASS: P8-C/P8-D P7-N layer4.0 -> layer4.1 -> GAP/FC:"
+            fi
         else
             # Stem uses the P=1 core. Layer1 uses the multi-mode P=2 core.
             sources+=(
@@ -155,7 +166,7 @@ case "$test_name" in
             fi
         fi
 
-        if [[ $test_name == p8cd-* ]]; then
+        if [[ $test_name == p8cd-* || $test_name == p8de-p7n ]]; then
             required_inputs=(
                 "$vectors/layer4_0/"{input,weight0,weight1,weight2,biases,multipliers,prefix,acc,output,tail}.mem
                 "$vectors/layer4_1/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem
@@ -176,7 +187,7 @@ case "$test_name" in
             fi
             for path in "$tb/$top.sv" "${sources[@]}" "${required_inputs[@]}"; do
                 if [[ ! -s "$path" ]]; then
-                    echo "Missing or empty P8-C/P8-D input ($test_name): $path" >&2
+                    echo "Missing or empty regression input ($test_name): $path" >&2
                     exit 2
                 fi
             done
