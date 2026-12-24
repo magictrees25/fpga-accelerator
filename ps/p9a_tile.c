@@ -5,6 +5,9 @@ enum {
     REG_CONTROL = 0x000,
     REG_STATUS = 0x004,
     REG_MODE = 0x008,
+    REG_ORIGIN_Y = 0x00c,
+    REG_ORIGIN_X = 0x010,
+    REG_CHANNEL_BASE = 0x014,
     REG_BIAS = 0x020,
     REG_MULTIPLIER = 0x040,
     REG_OUTPUT = 0x100,
@@ -19,16 +22,20 @@ static int write_reg(const struct p9a_register_io *io, uint32_t offset, uint32_t
     return io->transfer(io->context, 1, offset, &value);
 }
 
-enum p9a_result p9a_run_conv2(const struct p9a_register_io *io,
-                             const struct p9a_conv2_config *config,
-                             unsigned int poll_limit,
-                             int8_t output[P9A_OUTPUT_COUNT])
+static enum p9a_result run_tile(const struct p9a_register_io *io,
+                                const struct p9a_tile_origin *origin,
+                                const struct p9a_conv2_config *config,
+                                unsigned int poll_limit,
+                                int8_t output[P9A_OUTPUT_COUNT])
 {
     uint32_t status = 0;
 
     if (poll_limit == 0)
         return P9A_TIMEOUT;
-    if (write_reg(io, REG_MODE, MODE_CONV2))
+    if (write_reg(io, REG_MODE, MODE_CONV2) ||
+        write_reg(io, REG_ORIGIN_Y, origin->y) ||
+        write_reg(io, REG_ORIGIN_X, origin->x) ||
+        write_reg(io, REG_CHANNEL_BASE, origin->channel_base))
         return P9A_REGISTER_ERROR;
 
     for (unsigned int lane = 0; lane < P9A_LANES; ++lane) {
@@ -60,6 +67,31 @@ enum p9a_result p9a_run_conv2(const struct p9a_register_io *io,
             output[index] = (int8_t)(-1 - (int32_t)(UINT32_MAX - word));
         else
             return P9A_RESULT_RANGE;
+    }
+    return P9A_OK;
+}
+
+enum p9a_result p9a_run_conv2(const struct p9a_register_io *io,
+                             const struct p9a_conv2_config *config,
+                             unsigned int poll_limit,
+                             int8_t output[P9A_OUTPUT_COUNT])
+{
+    const struct p9a_tile_origin top_left = {0, 0, 0};
+    return run_tile(io, &top_left, config, poll_limit, output);
+}
+
+enum p9a_result p9a_run_conv2_tiles(const struct p9a_register_io *io,
+                                   struct p9a_conv2_job jobs[],
+                                   unsigned int count, unsigned int *completed)
+{
+    *completed = 0;
+    for (unsigned int index = 0; index < count; ++index) {
+        struct p9a_conv2_job *job = &jobs[index];
+        enum p9a_result result = run_tile(io, &job->origin, &job->config,
+                                          job->poll_limit, job->output);
+        if (result != P9A_OK)
+            return result;
+        *completed = index + 1;
     }
     return P9A_OK;
 }

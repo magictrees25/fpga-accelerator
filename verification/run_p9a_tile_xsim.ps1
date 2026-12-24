@@ -1,6 +1,7 @@
 param(
     [string]$VivadoBin = 'D:/Xilinx/Vivado/2023.2/bin',
-    [string]$OutputRoot = [System.IO.Path]::GetTempPath()
+    [string]$OutputRoot = [System.IO.Path]::GetTempPath(),
+    [switch]$EightTiles
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,11 +33,24 @@ $project = foreach ($source in $sources) {
 }
 $fixtures = Join-Path $repo 'reference/p7g_layer4_0'
 $fixtureFiles = @('weight2.mem', 'biases.mem', 'multipliers.mem', 'output.mem')
+$stage = 'P9A'
+$simArgs = @()
+$stallArg = 'P9A_STALL_LOAD'
+$normalPass = 'PASS: P9A C scheduler started 1 Tile; 128/128 INT8 outputs match'
+$timeoutPass = 'PASS: P9A C scheduler timed out after 32 status polls; 0 result reads'
+if ($EightTiles) {
+    $stage = 'P9B'
+    $fixtureFiles += 'tail.mem'
+    $simArgs = @('-testplusarg', 'P9B_8_TILES')
+    $stallArg = 'P9B_STALL_SECOND'
+    $normalPass = 'PASS: P9B starts=8 dones=8 reads=1024 valid_INT8=784 tail_INT8=240'
+    $timeoutPass = 'PASS: P9B Tile 2 timed out after 32 status polls; 128 result reads from Tile 1 only'
+}
 $scheduler = Join-Path $repo 'ps/p9a_tile.c'
 $bridge = Join-Path $repo 'verification/p9a_xsim_bridge.c'
 $stamp = Get-Date -Format 'yyyyMMdd_HHmmss_fff'
-$run = New-Item -ItemType Directory -Path (Join-Path $OutputRoot ("p9a_tile_{0}_{1}" -f $stamp, $PID))
-Write-Host "P9A run directory: $($run.FullName)"
+$run = New-Item -ItemType Directory -Path (Join-Path $OutputRoot ("{0}_tile_{1}_{2}" -f $stage.ToLowerInvariant(), $stamp, $PID))
+Write-Host "$stage run directory: $($run.FullName)"
 Push-Location -LiteralPath $run.FullName
 try {
     $localFixtures = New-Item -ItemType Directory -Path 'reference/p7g_layer4_0'
@@ -53,16 +67,16 @@ try {
     & $xelab -relax "work.$top" -s $snapshot -sv_lib dpi -dpiheader p9a_dpi.h -log elaborate.log
     if ($LASTEXITCODE -ne 0) { throw 'xelab failed. See elaborate.log' }
 
-    & $xsim $snapshot -runall -log simulate.log
+    & $xsim $snapshot -runall @simArgs -log simulate.log
     if ($LASTEXITCODE -ne 0 -or
-        -not (Select-String -LiteralPath 'simulate.log' -SimpleMatch -Quiet -Pattern 'PASS: P9A C scheduler started 1 Tile; 128/128 INT8 outputs match')) {
-        throw 'P9A output comparison failed. See simulate.log'
+        -not (Select-String -LiteralPath 'simulate.log' -SimpleMatch -Quiet -Pattern $normalPass)) {
+        throw "$stage output comparison failed. See simulate.log"
     }
 
-    & $xsim $snapshot -runall -testplusarg P9A_STALL_LOAD -log timeout.log
+    & $xsim $snapshot -runall @simArgs -testplusarg $stallArg -log timeout.log
     if ($LASTEXITCODE -ne 0 -or
-        -not (Select-String -LiteralPath 'timeout.log' -SimpleMatch -Quiet -Pattern 'PASS: P9A C scheduler timed out after 32 status polls; 0 result reads')) {
-        throw 'P9A timeout verification failed. See timeout.log'
+        -not (Select-String -LiteralPath 'timeout.log' -SimpleMatch -Quiet -Pattern $timeoutPass)) {
+        throw "$stage timeout verification failed. See timeout.log"
     }
 } finally {
     Pop-Location

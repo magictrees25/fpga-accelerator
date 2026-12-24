@@ -12,6 +12,8 @@ module p9a_tile_regs (
 
     output logic tile_start,
     output logic [1:0] tile_mode,
+    output logic [2:0] tile_origin_y, tile_origin_x,
+    output logic [8:0] tile_channel_base,
     output logic [255:0] tile_bias, tile_multiplier,
     input  logic tile_done, tile_overflow,
     output logic tile_rd_en,
@@ -21,6 +23,7 @@ module p9a_tile_regs (
     input  logic [31:0] tile_rd_data
 );
     localparam logic [9:0] CONTROL = 10'h000, STATUS = 10'h004, MODE = 10'h008;
+    localparam logic [9:0] ORIGIN_Y = 10'h00c, ORIGIN_X = 10'h010, CHANNEL_BASE = 10'h014;
     localparam logic [9:0] BIAS = 10'h020, MULTIPLIER = 10'h040, PARAM_END = 10'h060;
     localparam logic [9:0] RESULT_BASE = 10'h100, RESULT_END = 10'h300;
     localparam logic [31:0] START = 32'd1, CONV2 = 32'd2;
@@ -40,6 +43,9 @@ module p9a_tile_regs (
             reg_rdata <= '0;
             tile_start <= 1'b0;
             tile_mode <= '0;
+            tile_origin_y <= '0;
+            tile_origin_x <= '0;
+            tile_channel_base <= '0;
             tile_bias <= '0;
             tile_multiplier <= '0;
             tile_rd_en <= 1'b0;
@@ -79,6 +85,12 @@ module p9a_tile_regs (
                         overflow_sticky <= 1'b0;
                     end else if (reg_addr == MODE && reg_wdata == CONV2) begin
                         tile_mode <= reg_wdata[1:0];
+                    end else if (reg_addr == ORIGIN_Y && reg_wdata < 7) begin
+                        tile_origin_y <= reg_wdata[2:0];
+                    end else if (reg_addr == ORIGIN_X && reg_wdata < 7) begin
+                        tile_origin_x <= reg_wdata[2:0];
+                    end else if (reg_addr == CHANNEL_BASE && reg_wdata <= 504 && reg_wdata[2:0] == 0) begin
+                        tile_channel_base <= reg_wdata[8:0];
                     end else if (reg_addr >= BIAS && reg_addr < MULTIPLIER) begin
                         tile_bias[reg_addr[4:2]*32 +: 32] <= reg_wdata;
                     end else if (reg_addr >= MULTIPLIER && reg_addr < PARAM_END) begin
