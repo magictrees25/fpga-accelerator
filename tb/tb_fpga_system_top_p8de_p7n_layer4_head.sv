@@ -78,10 +78,13 @@ module p8de_p7n_p8e_block;
 endmodule
 
 
-module tb_fpga_system_top_p8de_p7n_layer4_head;
+module tb_fpga_system_top_p8de_p7n_layer4_head #(
+    parameter bit EXTERNAL_LAYER31 = 0
+);
     localparam int INPUTS = 14*14*256, FMAP = 7*7*512, CLASSES = 1000;
     localparam int CONV_TILES = 256, BLOCK40_TILES = 3*CONV_TILES, READS_PER_TILE = 16*8;
     localparam time CLOCK_PERIOD = 10ns;
+    localparam string SUITE_NAME = EXTERNAL_LAYER31 ? "P7-O" : "P7-N";
     localparam string LOGITS_CSV = "p8de_p7n_logits.csv", CYCLES_CSV = "p8de_p7n_cycles.csv";
 
     tb_fpga_system_top_p8c_layer4_0_block #(.CHAIN_MODE(1)) layer40();
@@ -95,6 +98,15 @@ module tb_fpga_system_top_p8de_p7n_layer4_head;
         .busy(layer40.busy), .done(layer40.done), .out_rd_en(layer40.out_rd_en),
         .out_rd_addr(layer40.out_rd_addr), .out_rd_lane_sel(layer40.out_rd_lane_sel)
     );
+
+    wire vectors_ready = layer40.vectors_ready && layer41_d.vectors_ready && layer41_e.vectors_ready &&
+                         head_d.head.vectors_ready && head_e.head.vectors_ready;
+
+    task automatic accept_layer31_sample(input int index, input logic signed [7:0] sample);
+        if (!EXTERNAL_LAYER31 || !vectors_ready)
+            $fatal(1,"P7-O unexpected external layer3.1 input index=%0d",index);
+        layer40.accept_chain_sample(index,sample);
+    endtask
 
     task automatic replay_capture;
         string path, tag;
@@ -123,9 +135,8 @@ module tb_fpga_system_top_p8de_p7n_layer4_head;
 
     initial begin : drive_common_block
         logic signed [7:0] sample;
-        wait (layer40.vectors_ready && layer41_d.vectors_ready && layer41_e.vectors_ready &&
-              head_d.head.vectors_ready && head_e.head.vectors_ready);
-        replay_capture();
+        wait (vectors_ready);
+        if (!EXTERNAL_LAYER31) replay_capture();
         wait (layer40.chain_done);
         if (layer40.chain_samples != INPUTS || t40.starts != BLOCK40_TILES ||
             t40.reads != BLOCK40_TILES*READS_PER_TILE)
@@ -136,21 +147,21 @@ module tb_fpga_system_top_p8de_p7n_layer4_head;
             layer41_d.accept_chain_sample(i,sample);
             layer41_e.accept_chain_sample(i,sample);
         end
-        $display("HANDOFF P8-D/P8-E P7-N shared layer4.0 -> layer4.1: %0d live HWC bytes each",FMAP);
+        $display("HANDOFF P8-D/P8-E %s shared layer4.0 -> layer4.1: %0d live HWC bytes each",SUITE_NAME,FMAP);
     end
 
     initial begin : drive_p8d_head
         wait (layer41_d.chain_done);
         for (int i = 0; i < FMAP; i++)
             head_d.head.accept_chain_sample(i,layer41_d.get_chain_sample(i));
-        $display("HANDOFF P8-D P7-N layer4.1 -> GAP/FC: %0d live HWC bytes",head_d.head.chain_samples);
+        $display("HANDOFF P8-D %s layer4.1 -> GAP/FC: %0d live HWC bytes",SUITE_NAME,head_d.head.chain_samples);
     end
 
     initial begin : drive_p8e_head
         wait (layer41_e.chain_done);
         for (int i = 0; i < FMAP; i++)
             head_e.head.accept_chain_sample(i,layer41_e.get_chain_sample(i));
-        $display("HANDOFF P8-E P7-N layer4.1 -> GAP/FC: %0d live HWC bytes",head_e.head.chain_samples);
+        $display("HANDOFF P8-E %s layer4.1 -> GAP/FC: %0d live HWC bytes",SUITE_NAME,head_e.head.chain_samples);
     end
 
     function automatic longint cycles(input time first_edge, last_edge);
@@ -163,22 +174,15 @@ module tb_fpga_system_top_p8de_p7n_layer4_head;
         longint d, e;
         d = cycles(d0,d1);
         e = cycles(e0,e1);
-        $fdisplay(fd,"%s,%0d,%0d,%0d,%0.6f",name,d,e,d-e,100.0*(d-e)/d);
-        $display("PERF P8-D/P8-E P7-N %s P8D=%0d P8E=%0d cycles_saved=%0d reduction_pct=%0.4f",
-                 name,d,e,d-e,100.0*(d-e)/d);
+        $fwrite(fd,"%s,%0d,%0d,%0d,%0.6f",name,d,e,d-e,100.0*(d-e)/d);
+        if (EXTERNAL_LAYER31) $fwrite(fd,",%0.6f",real'(d)/real'(e));
+        $fdisplay(fd,"");
+        $display("PERF P8-D/P8-E %s %s P8D=%0d P8E=%0d cycles_saved=%0d reduction_pct=%0.4f",
+                 SUITE_NAME,name,d,e,d-e,100.0*(d-e)/d);
     endtask
 
-    initial begin : compare_paths
-        int logits_fd, cycles_fd;
+    task automatic check_scores(input int logits_fd);
         logic signed [31:0] expected, d, e;
-        time d1s, d1r, d2s, d2r, e1s, e1r, e2s, e2r;
-        longint saved_conv1, saved_total;
-        logits_fd = $fopen(LOGITS_CSV,"w");
-        cycles_fd = $fopen(CYCLES_CSV,"w");
-        if (!logits_fd || !cycles_fd) $fatal(1,"Cannot open P8-D/P8-E P7-N CSVs");
-        $fdisplay(logits_fd,"class_id,reference_int32,p8d_int32,p8e_int32");
-        $fdisplay(cycles_fd,"metric,p8d_cycles,p8e_cycles,cycles_saved,reduction_pct");
-
         wait (head_d.head.chain_done && head_e.head.chain_done);
         head_d.check_complete();
         head_e.check_complete();
@@ -202,7 +206,11 @@ module tb_fpga_system_top_p8de_p7n_layer4_head;
             $display("TOP%0d P8-D/P8-E class=%0d logit=%0d",rank+1,
                      head_d.head.best_class[rank],head_d.head.best_score[rank]);
         end
+    endtask
 
+    task automatic report_tail_cycles(input int cycles_fd);
+        time d1s, d1r, d2s, d2r, e1s, e1r, e2s, e2r;
+        longint saved_conv1, saved_total;
         d1s = layer41_d.block41.conv1.first_start_edge;
         d1r = layer41_d.block41.conv1.last_readback_edge;
         d2s = layer41_d.block41.conv2.first_start_edge;
@@ -225,8 +233,6 @@ module tb_fpga_system_top_p8de_p7n_layer4_head;
         metric(cycles_fd,"head_start_to_last_logit",head_d.first_start,head_d.last_logit,
                head_e.first_start,head_e.last_logit);
         metric(cycles_fd,"layer4_0_start_to_last_logit",t40.first_start,head_d.last_logit,t40.first_start,head_e.last_logit);
-        $fclose(logits_fd);
-        $fclose(cycles_fd);
         saved_conv1 = cycles(d1s,d1r)-cycles(e1s,e1r);
         saved_total = cycles(t40.first_start,head_d.last_logit)-cycles(t40.first_start,head_e.last_logit);
         if (saved_conv1 != 9_437_184 || saved_total != saved_conv1 ||
@@ -235,16 +241,31 @@ module tb_fpga_system_top_p8de_p7n_layer4_head;
             cycles(d2r,head_d.first_start) != cycles(e2r,head_e.first_start) ||
             cycles(head_d.first_start,head_d.last_gap_write) != cycles(head_e.first_start,head_e.last_gap_write) ||
             cycles(head_d.last_gap_write,head_d.last_logit) != cycles(head_e.last_gap_write,head_e.last_logit))
-            $fatal(1,"P8-D/P8-E P7-N timing mismatch conv1_saved=%0d total_saved=%0d",saved_conv1,saved_total);
-        $display("PASS: P8-D/P8-E P7-N layer4.0 -> layer4.1 -> GAP/FC: 1000/1000 signed INT32 logits and Top-5 match");
-        $finish;
-    end
+            $fatal(1,"P8-D/P8-E %s timing mismatch conv1_saved=%0d total_saved=%0d",SUITE_NAME,saved_conv1,saved_total);
+    endtask
 
-    initial begin
-        #(64'd2500000000); // 250 million 10 ns clocks.
-        $fatal(1,"P8-D/P8-E P7-N timeout layer4.0 starts=%0d D tiles=%0d/%0d E tiles=%0d/%0d groups=%0d/%0d",
-               t40.starts,layer41_d.block41.conv1.completed_tiles,layer41_d.block41.conv2.completed_tiles,
-               layer41_e.block41.conv1.completed_tiles,layer41_e.block41.conv2.completed_tiles,
-               head_d.groups_accepted,head_e.groups_accepted);
+    if (!EXTERNAL_LAYER31) begin : g_standalone
+        initial begin : compare_paths
+            int logits_fd, cycles_fd;
+            logits_fd = $fopen(LOGITS_CSV,"w");
+            cycles_fd = $fopen(CYCLES_CSV,"w");
+            if (!logits_fd || !cycles_fd) $fatal(1,"Cannot open P8-D/P8-E P7-N CSVs");
+            $fdisplay(logits_fd,"class_id,reference_int32,p8d_int32,p8e_int32");
+            $fdisplay(cycles_fd,"metric,p8d_cycles,p8e_cycles,cycles_saved,reduction_pct");
+            check_scores(logits_fd);
+            report_tail_cycles(cycles_fd);
+            $fclose(logits_fd);
+            $fclose(cycles_fd);
+            $display("PASS: P8-D/P8-E P7-N layer4.0 -> layer4.1 -> GAP/FC: 1000/1000 signed INT32 logits and Top-5 match");
+            $finish;
+        end
+
+        initial begin
+            #(64'd2500000000); // 250 million 10 ns clocks.
+            $fatal(1,"P8-D/P8-E P7-N timeout layer4.0 starts=%0d D tiles=%0d/%0d E tiles=%0d/%0d groups=%0d/%0d",
+                   t40.starts,layer41_d.block41.conv1.completed_tiles,layer41_d.block41.conv2.completed_tiles,
+                   layer41_e.block41.conv1.completed_tiles,layer41_e.block41.conv2.completed_tiles,
+                   head_d.groups_accepted,head_e.groups_accepted);
+        end
     end
 endmodule
