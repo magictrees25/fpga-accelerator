@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 // One outstanding transaction. AXI write address and data can arrive in either order.
-module p9b_axi_tile #(parameter integer DDR_INPUT = 0) (
+module p9b_axi_tile #(parameter integer DDR_INPUT = 0, FULL_LAYER = 0) (
     (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET aresetn" *)
     input logic aclk,
     (* X_INTERFACE_PARAMETER = "POLARITY ACTIVE_LOW" *)
@@ -28,8 +28,10 @@ module p9b_axi_tile #(parameter integer DDR_INPUT = 0) (
     input logic s_axi_rready
 );
     logic have_aw, have_w, waiting, writing;
-    logic [7:0] stall_at, starts, completions;
-    logic [15:0] result_reads;
+    logic [7:0] stall_at;
+    logic [15:0] starts, completions, result_reads;
+    localparam logic [31:0] IMAGE_ID = FULL_LAYER ? 32'h50394431 :
+                                        DDR_INPUT ? 32'h50394331 : 32'h50394231;
     wire stall = stall_at != 0 && starts == stall_at;
     logic [15:0] address;
     logic [31:0] data;
@@ -48,9 +50,12 @@ module p9b_axi_tile #(parameter integer DDR_INPUT = 0) (
     // 0x01c identifies the image and 0x060 reports the actual core transactions.
     // P9C writes a packed Tile at 0x064. Reading it returns the accepted word count.
     wire stream = DDR_INPUT && address == 16'h064;
-    wire diagnostic = address == 16'h018 || address == 16'h01c || address == 16'h060 || stream;
+    // Keep the original 0x060 layout for P9B/C. P9D reads wide counters at 0x068.
+    wire wide_counts = FULL_LAYER && address == 16'h068;
+    wire diagnostic = address == 16'h018 || address == 16'h01c ||
+                      address == 16'h060 || wide_counts || stream;
     wire unsupported = (address == 16'h00c || address == 16'h010) ? (data != 0 && data != 4) :
-                       (address == 16'h014 && data != 0 && data != 504);
+                       (address == 16'h014 && !FULL_LAYER && data != 0 && data != 504);
     wire stream_error = stream && (busy || start_pending || input_ready);
     wire missing_input = DDR_INPUT && address == 16'h000 && !input_ready;
     wire invalid = address[15:10] != 0 ||
@@ -106,10 +111,11 @@ module p9b_axi_tile #(parameter integer DDR_INPUT = 0) (
                 end else begin
                     s_axi_rvalid <= 1;
                     s_axi_rresp <= (invalid || (!diagnostic && reg_error)) ? 2'b10 : 2'b00;
-                    if (address == 16'h01c) s_axi_rdata <= DDR_INPUT ? 32'h50394331 : 32'h50394231;
+                    if (address == 16'h01c) s_axi_rdata <= IMAGE_ID;
+                    else if (wide_counts) s_axi_rdata <= {completions, starts};
                     else if (stream) s_axi_rdata <= {17'd0, input_count};
                     else if (address == 16'h018) s_axi_rdata <= {24'd0, stall_at};
-                    else if (address == 16'h060) s_axi_rdata <= {result_reads, completions, starts};
+                    else if (address == 16'h060) s_axi_rdata <= {result_reads, completions[7:0], starts[7:0]};
                     else s_axi_rdata <= reg_rdata;
                 end
             end

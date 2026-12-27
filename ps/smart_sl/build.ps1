@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('p9b', 'p9c')][string]$Stage = 'p9b',
+    [ValidateSet('p9b', 'p9c', 'p9d')][string]$Stage = 'p9b',
     [string]$OutputDir,
     [string]$Vivado = 'D:/Xilinx/Vivado/2023.2',
     [string]$Python = 'python'
@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $Stage = $Stage.ToLowerInvariant()
 if (!$OutputDir) { $OutputDir = "D:/resnetcnn/output/$($Stage.ToUpperInvariant())_SmartSL" }
-$app = if ($Stage -eq 'p9c') { "$PSScriptRoot/p9c" } else { $PSScriptRoot }
+$app = if ($Stage -eq 'p9b') { $PSScriptRoot } else { "$PSScriptRoot/$Stage" }
 $repo = (Resolve-Path -LiteralPath "$PSScriptRoot/../..").Path.Replace('\', '/')
 $vivadoBatch = (Get-Item -LiteralPath "$Vivado/bin/vivado.bat").FullName
 $build = New-Item -ItemType Directory -Path $OutputDir

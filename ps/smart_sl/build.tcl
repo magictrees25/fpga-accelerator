@@ -1,10 +1,11 @@
-# Smart ZYNQ SL v1.2. Both ARM images run from OCM.
+# Smart ZYNQ SL v1.2. The ARM images run from OCM.
 set root [file normalize [lindex $argv 0]]
 set build [pwd]
 set stage [lindex $argv 1]
 if {$stage eq ""} {set stage p9b}
-if {$stage ni {p9b p9c}} {error "Unknown stage $stage"}
-set use_ddr [expr {$stage eq "p9c"}]
+if {$stage ni {p9b p9c p9d}} {error "Unknown stage $stage"}
+set use_ddr [expr {$stage ne "p9b"}]
+set full_layer [expr {$stage eq "p9d"}]
 set part xc7z020clg484-1
 create_project $stage [file join $build vivado] -part $part
 set_property target_language Verilog [current_project]
@@ -47,6 +48,7 @@ foreach {name value} {high 1 low 0} {
 }
 create_bd_cell -type module -reference p9b_axi_bridge tile
 if {$use_ddr} {set_property CONFIG.DDR_INPUT 1 [get_bd_cells tile]}
+if {$full_layer} {set_property CONFIG.FULL_LAYER 1 [get_bd_cells tile]}
 connect_bd_intf_net [get_bd_intf_pins ps7/M_AXI_GP0] [get_bd_intf_pins axi/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins axi/M00_AXI] [get_bd_intf_pins tile/S_AXI]
 connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ps7/M_AXI_GP0_ACLK] \
@@ -82,6 +84,7 @@ if {$use_ddr} {
         if {[get_property CONFIG.$key [get_bd_cells ps7]] ne $expected} {error "Unexpected $key"}
     }
     if {[get_property CONFIG.DDR_INPUT [get_bd_cells tile]] != 1} {error "DDR input disabled"}
+    if {[get_property CONFIG.FULL_LAYER [get_bd_cells tile]] != $full_layer} {error "Wrong layer mode"}
 }
 puts "$stage: PS7 OCM, FCLK0=[get_property CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ [get_bd_cells ps7]] MHz"
 launch_runs impl_1 -to_step write_bitstream -jobs 4

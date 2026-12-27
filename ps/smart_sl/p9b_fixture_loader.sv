@@ -22,9 +22,10 @@ module p9b_fixture_loader #(parameter integer DDR_INPUT = 0) (
     output logic skip_ready
 );
     localparam int K = 576;
-    // The board wrapper accepts only origins 0/4 and channel bases 0/504.
-    wire [1:0] spatial = {tile_origin_y[2], tile_origin_x[2]};
-    wire group_sel = tile_channel_base[8];
+    // P9B ROMs contain several Tiles. In DDR mode the PS has already
+    // selected the origin and channels, so the buffer starts at zero.
+    wire [1:0] spatial = DDR_INPUT ? 2'b00 : {tile_origin_y[2], tile_origin_x[2]};
+    wire group_sel = !DDR_INPUT && tile_channel_base[8];
     // Prepare all 16 signed shortcut words for every accepted control write.
     assign skip_wr_en = !skip_ready;
     always_ff @(posedge clk or negedge rst_n) begin
@@ -46,7 +47,7 @@ module p9b_fixture_loader #(parameter integer DDR_INPUT = 0) (
     logic [18:0] act_address;
     logic [13:0] weight_address;
 
-    // Synchronous ROM read. The delayed enables and address refer to the
+    // Synchronous memory read. The delayed enables and address refer to the
     // same word as the data registered on this edge.
     if (DDR_INPUT) begin : ps_data
         p9c_input_buffer buffer (

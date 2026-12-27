@@ -1,12 +1,12 @@
 param(
-    [ValidateSet('p9b', 'p9c')][string]$Stage = 'p9b',
+    [ValidateSet('p9b', 'p9c', 'p9d')][string]$Stage = 'p9b',
     [string]$BuildDir = '.',
     [string]$Vivado = 'D:/Xilinx/Vivado/2023.2'
 )
 $ErrorActionPreference = 'Stop'
 $bin = Join-Path $Vivado 'tps/mingw/9.3.0/win64.o/nt/bin'
 $src = $PSScriptRoot
-$app = if ($Stage -eq 'p9c') { 'p9c/main.c' } else { 'main.c' }
+$app = if ($Stage -eq 'p9b') { 'main.c' } else { "$Stage/main.c" }
 Push-Location -LiteralPath $BuildDir
 try {
     $flags = @('-target', 'arm-none-eabi', '-mcpu=cortex-a9', '-marm', '-mfloat-abi=soft',
