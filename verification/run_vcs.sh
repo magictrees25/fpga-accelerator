@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n|p8f-layer31-full|p8f-layer31-block]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n|p8f-layer31-full|p8f-layer31-block|p8f-layer31-conv2-8tiles|p8f-layer31-conv2-block]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -44,10 +44,16 @@ case "$test_name" in
         inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
         pass_marker="PASS: P8-D layer4.1 tile comparison:"
         ;;
-    p8f-layer31-full|p8f-layer31-block)
+    p8f-layer31-full|p8f-layer31-block|p8f-layer31-conv2-8tiles|p8f-layer31-conv2-block)
         if [[ $test_name == p8f-layer31-block ]]; then
             top=tb_p8f_layer31_block
             pass_marker="PASS: P8-F layer3.1 residual block 1024-tile A/B/C comparison"
+        elif [[ $test_name == p8f-layer31-conv2-block ]]; then
+            top=tb_p8f_layer31_conv2_block
+            pass_marker="PASS: P8-F layer3.1 residual block 1024-tile C/A C/B C/C comparison"
+        elif [[ $test_name == p8f-layer31-conv2-8tiles ]]; then
+            top=tb_p8f_layer31_conv2_8tiles
+            pass_marker="PASS: P8-F layer3.1.conv2 8-tile A/B/C comparison"
         else
             top=tb_p8f_layer31_conv1_full
             pass_marker="PASS: P8-F layer3.1.conv1 full 512-tile A/B/C comparison"
@@ -247,11 +253,82 @@ if [[ $test_name == p8f-layer31-full ]]; then
         echo "Incomplete P8-F CSV output in $run_dir" >&2
         exit 1
     fi
-elif [[ $test_name == p8f-layer31-block ]]; then
-    tiles=p8f_layer31_block.csv
-    cycles=p8f_layer31_block_cycles.csv
-    # Reconstruct every summary metric from the group-relative Tile timestamps.
+elif [[ $test_name == p8f-layer31-conv2-8tiles ]]; then
+    tiles=p8f_layer31_conv2_8tiles.csv
+    cycles=p8f_layer31_conv2_8tiles_cycles.csv
     if [[ ! -s $tiles || ! -s $cycles ]] || ! awk -F, '
+        function abs(x) { return x < 0 ? -x : x }
+        NR == FNR {
+            if (NF != 35 || FNR > 9) exit 1
+            if (FNR == 1) {
+                if ($1 != "tile" || $5 != "a_cycles" || $33 != "c_last_readback" ||
+                    $34 != "nonzero_skip" || $35 != "shortcut_changes") exit 1
+                next
+            }
+            t = FNR-2
+            y = int(t/4)*12
+            x = int(t/2)%2*12
+            if ($1 != t || $2 != y || $3 != x || $4 != t%2*248) exit 1
+            for (i=1; i<=35; i++) if ($i !~ /^-?[0-9]+$/) exit 1
+            valid = (y ? 2 : 4)*(x ? 2 : 4)*8
+            pad = (144-(y ? 5 : 11)*(x ? 5 : 11))*256
+            joint_pad = (72-(y ? 6 : 11)*(x ? 3 : 5))*256
+            if ($8 != $5-$6 || $9 != $6-$7 || $10 != $5-$7 ||
+                $11 != 36864 || $12 != 9216 || $13 != 9216 ||
+                $14 != 36864 || $15 != 36864 || $16 != 18432 ||
+                $17 != pad || $18 != pad || $19 != joint_pad || $20 != pad ||
+                $21 != 18432 || $22 != 48 || ($23 > 0) != (valid < 128) ||
+                $24 != valid || $25 != 128-valid || $26 != 384 || $27 != 128 ||
+                $34 > valid || $35 <= 0 || $35 > $34) exit 1
+            for (g=1; g<=3; g++) {
+                start = $(26+2*g)
+                finish = $(27+2*g)
+                duration = $(4+g)
+                if (duration <= 0 || finish <= start+duration ||
+                    (t == 0 ? start != 0 : start <= last[g])) exit 1
+                sum[g] += duration
+                last[g] = finish
+            }
+            skips += $34
+            changes += $35
+            masked += $23
+            rows++
+            next
+        }
+        FNR == 1 {
+            if (rows != 8 || skips != 282 || changes != 184 || masked != 5184 ||
+                NF != 13 || $1 != "metric" || $13 != "speedup_ac") exit 1
+            next
+        }
+        {
+            if (NF != 13 || FNR > 3 ||
+                $1 != (FNR == 2 ? "sum_start_to_done" : "first_start_to_last_readback")) exit 1
+            for (g=1; g<=3; g++) if ($(g+1) != (FNR == 2 ? sum[g] : last[g])) exit 1
+            for (i=1; i<=3; i++) {
+                a = i == 2 ? $3 : $2
+                b = i == 1 ? $3 : $4
+                if ($(4+i) != a-b || abs($(7+i)-100*(a-b)/a) > 0.000051 ||
+                    abs($(10+i)-a/b) > 0.000051) exit 1
+            }
+        }
+        END { if (FNR != 3) exit 1 }
+    ' "$tiles" "$cycles"; then
+        echo "Incomplete or inconsistent P8-F conv2 CSV output in $run_dir" >&2
+        exit 1
+    fi
+    echo "P8-F conv2 CSV verified (8 Tiles, 2 cycle metrics)"
+elif [[ $test_name == p8f-layer31-block || $test_name == p8f-layer31-conv2-block ]]; then
+    if [[ $test_name == p8f-layer31-conv2-block ]]; then
+        conv2_block=1
+        tiles=p8f_layer31_conv2_block.csv
+        cycles=p8f_layer31_conv2_block_cycles.csv
+    else
+        conv2_block=0
+        tiles=p8f_layer31_block.csv
+        cycles=p8f_layer31_block_cycles.csv
+    fi
+    # Reconstruct every summary metric from the group-relative Tile timestamps.
+    if [[ ! -s $tiles || ! -s $cycles ]] || ! awk -F, -v conv2="$conv2_block" '
         function fail(reason) {
             print FILENAME ":" FNR ": " reason > "/dev/stderr"
             exit 1
@@ -262,33 +339,51 @@ elif [[ $test_name == p8f-layer31-block ]]; then
         }
         NR == FNR {
             if (FNR == 1) {
-                if ($0 != "group,layer,tile,origin_y,origin_x,oc_base,start_cycle,start_to_done,last_readback_cycle,weight_writes64,activation_writes8,pad_write8,pad_feed8,pair_FEED,empty_acks,masked_nonzero8,prefix_int32,final_int32,sync_reads,valid_reads,tail_reads")
-                    fail("invalid Tile header")
+                header = "group,layer,tile,origin_y,origin_x,oc_base,start_cycle,start_to_done,last_readback_cycle,weight_writes64,activation_writes8,pad_write8,pad_feed8,pair_FEED,empty_acks,masked_nonzero8,prefix_int32,final_int32,sync_reads,valid_reads,tail_reads"
+                if (conv2) header = header ",nonzero_skip,shortcut_changes"
+                if ($0 != header) fail("invalid Tile header")
                 next
             }
-            if (NF != 21 || FNR > 3073) fail("invalid Tile row")
-            for (i=3; i<=21; i++) if ($i !~ /^[0-9]+$/) fail("invalid Tile field")
+            if (NF != (conv2 ? 23 : 21) || FNR > 3073) fail("invalid Tile row")
+            for (i=3; i<=NF; i++) if ($i !~ /^[0-9]+$/) fail("invalid Tile field")
             n = FNR-2
             g = int(n/1024)+1
             l = int(n/512)%2+1
             t = n%512
             y = int(t/128)*4
             x = int(t/32)%4*4
-            if ($1 != substr("ABC",g,1) || $2 != "conv" l || $3 != t ||
+            group = (conv2 ? "C/" : "") substr("ABC",g,1)
+            if ($1 != group || $2 != "conv" l || $3 != t ||
                 $4 != y || $5 != x || $6 != t%32*8) fail("Tile order or coordinates")
             valid = (y == 12 ? 2 : 4)*(x == 12 ? 2 : 4)*8
-            joint = l == 1 && g == 3
+            # In the new comparison conv1 is fixed at C. In the original conv2 is fixed at A.
+            variant = conv2 ? (l == 1 ? 3 : g) : (l == 1 ? g : 1)
+            joint = variant == 3
             # In-image 3x3 taps per axis for origins 0, 4, 8, 12.
             taps_y = y == 12 ? 5 : (y == 0 ? 11 : 12)
             taps_x = x == 12 ? 5 : (x == 0 ? 11 : 12)
             pad_feed = (144-taps_y*taps_x)*256
             # C loads a shared 3x6 window, including overlap at invalid centers.
             pad_write = joint ? (72-(taps_y+(y==12))*(x==12 ? 3 : (x==0 ? 5 : 6)))*256 : pad_feed
-            if ($10 != (l == 1 && g > 1 ? 9216 : 36864) || $11 != (joint ? 18432 : 36864) ||
+            if ($10 != (variant > 1 ? 9216 : 36864) || $11 != (joint ? 18432 : 36864) ||
                 $12 != pad_write || $13 != pad_feed || $14 != 18432 || $15 != (joint ? 48 : 0) ||
                 $16 > $13 || ($16 > 0) != (joint && valid < 128) ||
                 $17 != 384 || $18 != 128 || $19 != 128 ||
                 $20 != valid || $21 != 128-valid) fail("Tile coverage")
+            if (conv2) {
+                if (l == 1 && ($22 != 0 || $23 != 0)) fail("conv1 shortcut must be zero")
+                if (l == 2) {
+                    if ($23 == 0 || $23 > $22 || $22 > valid) fail("conv2 shortcut coverage")
+                    skips[g] += $22
+                    changes[g] += $23
+                    masked[g] += $16
+                    if (g == 1) {
+                        skip_by_tile[t] = $22
+                        change_by_tile[t] = $23
+                    } else if ($22 != skip_by_tile[t] || $23 != change_by_tile[t])
+                        fail("conv2 shortcut counts differ across groups")
+                }
+            }
             if ($8 == 0 || $9 <= $7+$8 || (n%1024 == 0 ? $7 != 0 : $7 <= last[g]))
                 fail("Tile timing")
             if (t == 0) {
@@ -298,24 +393,32 @@ elif [[ $test_name == p8f-layer31-block ]]; then
             last[g] = $9
             value[2*l-1,g] += $8
             value[2*l,g] = $9-first[g,l]
-            if (l == 2) {
+            if (l == (conv2 ? 1 : 2)) {
                 if (g == 1) {
                     duration[t] = $8
                     span[t] = $9-$7
-                } else if (duration[t] != $8 || span[t] != $9-$7) fail("conv2 timing mismatch")
+                } else if (duration[t] != $8 || span[t] != $9-$7) fail("fixed layer timing mismatch")
             }
             if (t == 511 && l == 2) {
                 value[6,g] = value[1,g]+value[3,g]
                 value[7,g] = $9
-                if (value[3,g] != value[3,1] || value[4,g] != value[4,1]) fail("conv2 totals mismatch")
+                fixed = conv2 ? 1 : 3
+                if (value[fixed,g] != value[fixed,1] || value[fixed+1,g] != value[fixed+1,1])
+                    fail("fixed layer totals mismatch")
+                if (conv2 && (skips[g] != 22182 || changes[g] != 13728 || masked[g] != (g == 3 ? 187040 : 0)))
+                    fail("conv2 shortcut or mask totals mismatch")
+                if (conv2 && g == 1 && (value[1,g] != 24232448 || value[2,g] != 24309227 ||
+                    value[3,g] != 47825408 || value[4,g] != 47902187 || value[5,g] != 25 || value[7,g] != 72211439))
+                    fail("C/A regression against 51015dc")
             }
             rows++
             next
         }
         FNR == 1 {
             if (rows != 3072) fail("expected 3072 Tile rows")
-            if ($0 != "metric,a_cycles,b_cycles,c_cycles,saved_ab,saved_bc,saved_ac,reduction_ab_pct,reduction_bc_pct,reduction_ac_pct,speedup_ab,speedup_bc,speedup_ac")
-                fail("invalid cycle header")
+            header = "metric,a_cycles,b_cycles,c_cycles,saved_ab,saved_bc,saved_ac,reduction_ab_pct,reduction_bc_pct,reduction_ac_pct,speedup_ab,speedup_bc,speedup_ac"
+            if (conv2) header = "metric,ca_cycles,cb_cycles,cc_cycles,saved_ca_cb,saved_cb_cc,saved_ca_cc,reduction_ca_cb_pct,reduction_cb_cc_pct,reduction_ca_cc_pct,speedup_ca_cb,speedup_cb_cc,speedup_ca_cc"
+            if ($0 != header) fail("invalid cycle header")
             next
         }
         {
@@ -336,10 +439,15 @@ elif [[ $test_name == p8f-layer31-block ]]; then
         echo "Incomplete or inconsistent P8-F block CSV output in $run_dir" >&2
         exit 1
     fi
-    echo "P8-F block CSV verified (3072 Tiles, 7 cycle metrics)"
+    if (( conv2_block )); then
+        echo "P8-F conv2 block CSV verified (3072 Tiles, 7 cycle metrics)"
+    else
+        echo "P8-F block CSV verified (3072 Tiles, 7 cycle metrics)"
+    fi
 fi
 
-if [[ $test_name == p8f-layer31-full || $test_name == p8f-layer31-block ]]; then
+if [[ $test_name == p8f-layer31-full || $test_name == p8f-layer31-block ||
+      $test_name == p8f-layer31-conv2-8tiles || $test_name == p8f-layer31-conv2-block ]]; then
     echo "Tile report: $run_dir/$tiles"
     echo "Cycle report: $run_dir/$cycles"
 fi

@@ -1,0 +1,878 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Sun Dec 27 20:46:29 2026
+| Host         : DESKTOP-HIL0EI7 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 10 -file D:/resnetcnn/experiments/p8f_tile/P8F/reports/p8f_layer31_ooc_xc7z020_100mhz/B/setup_paths.rpt
+| Design       : fpga_system_top_p8f_layer3_1_reuse4_tile
+| Device       : 7z020-clg484
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.760ns  (required time - arrival time)
+  Source:                 gen_lane[0].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[0].u_post/product_q_reg[64]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.218ns  (logic 7.875ns (85.433%)  route 1.343ns (14.567%))
+  Logic Levels:           15  (CARRY4=13 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[0].u_post/clk
+    DSP48_X3Y22          DSP48E1                                      r  gen_lane[0].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X3Y22          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[0].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[0].u_post/product_q0__1_n_106
+    DSP48_X3Y23          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518     6.699 r  gen_lane[0].u_post/product_q0__2/P[0]
+                         net (fo=2, routed)           1.340     8.039    gen_lane[0].u_post/product_q0__2_n_105
+    SLICE_X93Y47         LUT2 (Prop_lut2_I0_O)        0.124     8.163 r  gen_lane[0].u_post/product_q[19]_i_4/O
+                         net (fo=1, routed)           0.000     8.163    gen_lane[0].u_post/product_q[19]_i_4_n_0
+    SLICE_X93Y47         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.713 r  gen_lane[0].u_post/product_q_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.713    gen_lane[0].u_post/product_q_reg[19]_i_1_n_0
+    SLICE_X93Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.827 r  gen_lane[0].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.827    gen_lane[0].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X93Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.941 r  gen_lane[0].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     8.942    gen_lane[0].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X93Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.056 r  gen_lane[0].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.056    gen_lane[0].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X93Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.170 r  gen_lane[0].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.170    gen_lane[0].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X93Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.284 r  gen_lane[0].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.284    gen_lane[0].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X93Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.398 r  gen_lane[0].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.398    gen_lane[0].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X93Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.512 r  gen_lane[0].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.512    gen_lane[0].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X93Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.626 r  gen_lane[0].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.626    gen_lane[0].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X93Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.740 r  gen_lane[0].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.740    gen_lane[0].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X93Y57         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.854 r  gen_lane[0].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.854    gen_lane[0].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X93Y58         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.968 r  gen_lane[0].u_post/product_q_reg[63]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.968    gen_lane[0].u_post/product_q_reg[63]_i_1_n_0
+    SLICE_X93Y59         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    10.191 r  gen_lane[0].u_post/product_q_reg[64]_i_1/O[0]
+                         net (fo=1, routed)           0.000    10.191    gen_lane[0].u_post/product_q0__3[64]
+    SLICE_X93Y59         FDRE                                         r  gen_lane[0].u_post/product_q_reg[64]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[0].u_post/clk
+    SLICE_X93Y59         FDRE                                         r  gen_lane[0].u_post/product_q_reg[64]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X93Y59         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[0].u_post/product_q_reg[64]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.191    
+  -------------------------------------------------------------------
+                         slack                                  0.760    
+
+Slack (MET) :             0.763ns  (required time - arrival time)
+  Source:                 gen_lane[0].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[0].u_post/product_q_reg[61]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.215ns  (logic 7.872ns (85.429%)  route 1.343ns (14.571%))
+  Logic Levels:           14  (CARRY4=12 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[0].u_post/clk
+    DSP48_X3Y22          DSP48E1                                      r  gen_lane[0].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X3Y22          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[0].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[0].u_post/product_q0__1_n_106
+    DSP48_X3Y23          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518     6.699 r  gen_lane[0].u_post/product_q0__2/P[0]
+                         net (fo=2, routed)           1.340     8.039    gen_lane[0].u_post/product_q0__2_n_105
+    SLICE_X93Y47         LUT2 (Prop_lut2_I0_O)        0.124     8.163 r  gen_lane[0].u_post/product_q[19]_i_4/O
+                         net (fo=1, routed)           0.000     8.163    gen_lane[0].u_post/product_q[19]_i_4_n_0
+    SLICE_X93Y47         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.713 r  gen_lane[0].u_post/product_q_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.713    gen_lane[0].u_post/product_q_reg[19]_i_1_n_0
+    SLICE_X93Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.827 r  gen_lane[0].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.827    gen_lane[0].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X93Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.941 r  gen_lane[0].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     8.942    gen_lane[0].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X93Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.056 r  gen_lane[0].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.056    gen_lane[0].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X93Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.170 r  gen_lane[0].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.170    gen_lane[0].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X93Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.284 r  gen_lane[0].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.284    gen_lane[0].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X93Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.398 r  gen_lane[0].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.398    gen_lane[0].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X93Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.512 r  gen_lane[0].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.512    gen_lane[0].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X93Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.626 r  gen_lane[0].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.626    gen_lane[0].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X93Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.740 r  gen_lane[0].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.740    gen_lane[0].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X93Y57         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.854 r  gen_lane[0].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.854    gen_lane[0].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X93Y58         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    10.188 r  gen_lane[0].u_post/product_q_reg[63]_i_1/O[1]
+                         net (fo=1, routed)           0.000    10.188    gen_lane[0].u_post/product_q0__3[61]
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[0].u_post/clk
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[61]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X93Y58         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[0].u_post/product_q_reg[61]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.188    
+  -------------------------------------------------------------------
+                         slack                                  0.763    
+
+Slack (MET) :             0.784ns  (required time - arrival time)
+  Source:                 gen_lane[0].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[0].u_post/product_q_reg[63]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.194ns  (logic 7.851ns (85.395%)  route 1.343ns (14.605%))
+  Logic Levels:           14  (CARRY4=12 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[0].u_post/clk
+    DSP48_X3Y22          DSP48E1                                      r  gen_lane[0].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X3Y22          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[0].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[0].u_post/product_q0__1_n_106
+    DSP48_X3Y23          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518     6.699 r  gen_lane[0].u_post/product_q0__2/P[0]
+                         net (fo=2, routed)           1.340     8.039    gen_lane[0].u_post/product_q0__2_n_105
+    SLICE_X93Y47         LUT2 (Prop_lut2_I0_O)        0.124     8.163 r  gen_lane[0].u_post/product_q[19]_i_4/O
+                         net (fo=1, routed)           0.000     8.163    gen_lane[0].u_post/product_q[19]_i_4_n_0
+    SLICE_X93Y47         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.713 r  gen_lane[0].u_post/product_q_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.713    gen_lane[0].u_post/product_q_reg[19]_i_1_n_0
+    SLICE_X93Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.827 r  gen_lane[0].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.827    gen_lane[0].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X93Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.941 r  gen_lane[0].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     8.942    gen_lane[0].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X93Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.056 r  gen_lane[0].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.056    gen_lane[0].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X93Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.170 r  gen_lane[0].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.170    gen_lane[0].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X93Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.284 r  gen_lane[0].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.284    gen_lane[0].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X93Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.398 r  gen_lane[0].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.398    gen_lane[0].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X93Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.512 r  gen_lane[0].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.512    gen_lane[0].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X93Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.626 r  gen_lane[0].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.626    gen_lane[0].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X93Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.740 r  gen_lane[0].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.740    gen_lane[0].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X93Y57         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.854 r  gen_lane[0].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.854    gen_lane[0].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X93Y58         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    10.167 r  gen_lane[0].u_post/product_q_reg[63]_i_1/O[3]
+                         net (fo=1, routed)           0.000    10.167    gen_lane[0].u_post/product_q0__3[63]
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[63]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[0].u_post/clk
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[63]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X93Y58         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[0].u_post/product_q_reg[63]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.167    
+  -------------------------------------------------------------------
+                         slack                                  0.784    
+
+Slack (MET) :             0.858ns  (required time - arrival time)
+  Source:                 gen_lane[0].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[0].u_post/product_q_reg[62]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.120ns  (logic 7.777ns (85.277%)  route 1.343ns (14.723%))
+  Logic Levels:           14  (CARRY4=12 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[0].u_post/clk
+    DSP48_X3Y22          DSP48E1                                      r  gen_lane[0].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X3Y22          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[0].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[0].u_post/product_q0__1_n_106
+    DSP48_X3Y23          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518     6.699 r  gen_lane[0].u_post/product_q0__2/P[0]
+                         net (fo=2, routed)           1.340     8.039    gen_lane[0].u_post/product_q0__2_n_105
+    SLICE_X93Y47         LUT2 (Prop_lut2_I0_O)        0.124     8.163 r  gen_lane[0].u_post/product_q[19]_i_4/O
+                         net (fo=1, routed)           0.000     8.163    gen_lane[0].u_post/product_q[19]_i_4_n_0
+    SLICE_X93Y47         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.713 r  gen_lane[0].u_post/product_q_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.713    gen_lane[0].u_post/product_q_reg[19]_i_1_n_0
+    SLICE_X93Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.827 r  gen_lane[0].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.827    gen_lane[0].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X93Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.941 r  gen_lane[0].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     8.942    gen_lane[0].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X93Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.056 r  gen_lane[0].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.056    gen_lane[0].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X93Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.170 r  gen_lane[0].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.170    gen_lane[0].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X93Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.284 r  gen_lane[0].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.284    gen_lane[0].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X93Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.398 r  gen_lane[0].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.398    gen_lane[0].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X93Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.512 r  gen_lane[0].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.512    gen_lane[0].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X93Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.626 r  gen_lane[0].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.626    gen_lane[0].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X93Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.740 r  gen_lane[0].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.740    gen_lane[0].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X93Y57         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.854 r  gen_lane[0].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.854    gen_lane[0].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X93Y58         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    10.093 r  gen_lane[0].u_post/product_q_reg[63]_i_1/O[2]
+                         net (fo=1, routed)           0.000    10.093    gen_lane[0].u_post/product_q0__3[62]
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[62]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[0].u_post/clk
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[62]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X93Y58         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[0].u_post/product_q_reg[62]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.093    
+  -------------------------------------------------------------------
+                         slack                                  0.858    
+
+Slack (MET) :             0.862ns  (required time - arrival time)
+  Source:                 gen_lane[1].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[1].u_post/product_q_reg[64]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.163ns  (logic 7.770ns (84.800%)  route 1.393ns (15.200%))
+  Logic Levels:           14  (CARRY4=12 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[1].u_post/clk
+    DSP48_X3Y18          DSP48E1                                      r  gen_lane[1].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X3Y18          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[1].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[1].u_post/product_q0__1_n_106
+    DSP48_X3Y19          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[4])
+                                                      1.518     6.699 r  gen_lane[1].u_post/product_q0__2/P[4]
+                         net (fo=2, routed)           1.391     8.090    gen_lane[1].u_post/product_q0__2_n_101
+    SLICE_X94Y38         LUT2 (Prop_lut2_I0_O)        0.124     8.214 r  gen_lane[1].u_post/product_q[23]_i_4/O
+                         net (fo=1, routed)           0.000     8.214    gen_lane[1].u_post/product_q[23]_i_4_n_0
+    SLICE_X94Y38         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     8.747 r  gen_lane[1].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.747    gen_lane[1].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X94Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.864 r  gen_lane[1].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.864    gen_lane[1].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X94Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.981 r  gen_lane[1].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.981    gen_lane[1].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X94Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.098 r  gen_lane[1].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.098    gen_lane[1].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X94Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.215 r  gen_lane[1].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.215    gen_lane[1].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X94Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.332 r  gen_lane[1].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.332    gen_lane[1].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X94Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.449 r  gen_lane[1].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.449    gen_lane[1].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X94Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.566 r  gen_lane[1].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.566    gen_lane[1].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X94Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.683 r  gen_lane[1].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.683    gen_lane[1].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X94Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.800 r  gen_lane[1].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.800    gen_lane[1].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X94Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.917 r  gen_lane[1].u_post/product_q_reg[63]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.917    gen_lane[1].u_post/product_q_reg[63]_i_1_n_0
+    SLICE_X94Y49         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219    10.136 r  gen_lane[1].u_post/product_q_reg[64]_i_1/O[0]
+                         net (fo=1, routed)           0.000    10.136    gen_lane[1].u_post/product_q0__3[64]
+    SLICE_X94Y49         FDRE                                         r  gen_lane[1].u_post/product_q_reg[64]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[1].u_post/clk
+    SLICE_X94Y49         FDRE                                         r  gen_lane[1].u_post/product_q_reg[64]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X94Y49         FDRE (Setup_fdre_C_D)        0.109    10.998    gen_lane[1].u_post/product_q_reg[64]
+  -------------------------------------------------------------------
+                         required time                         10.998    
+                         arrival time                         -10.136    
+  -------------------------------------------------------------------
+                         slack                                  0.862    
+
+Slack (MET) :             0.863ns  (required time - arrival time)
+  Source:                 gen_lane[4].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[4].u_post/product_q_reg[64]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.115ns  (logic 7.761ns (85.145%)  route 1.354ns (14.855%))
+  Logic Levels:           14  (CARRY4=12 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[4].u_post/clk
+    DSP48_X2Y14          DSP48E1                                      r  gen_lane[4].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X2Y14          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[4].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[4].u_post/product_q0__1_n_106
+    DSP48_X2Y15          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[4])
+                                                      1.518     6.699 r  gen_lane[4].u_post/product_q0__2/P[4]
+                         net (fo=2, routed)           1.352     8.051    gen_lane[4].u_post/product_q0__2_n_101
+    SLICE_X35Y32         LUT2 (Prop_lut2_I0_O)        0.124     8.175 r  gen_lane[4].u_post/product_q[23]_i_4/O
+                         net (fo=1, routed)           0.000     8.175    gen_lane[4].u_post/product_q[23]_i_4_n_0
+    SLICE_X35Y32         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.725 r  gen_lane[4].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.725    gen_lane[4].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X35Y33         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.839 r  gen_lane[4].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.839    gen_lane[4].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X35Y34         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.953 r  gen_lane[4].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.953    gen_lane[4].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X35Y35         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.067 r  gen_lane[4].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.067    gen_lane[4].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X35Y36         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.181 r  gen_lane[4].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.181    gen_lane[4].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X35Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.295 r  gen_lane[4].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.295    gen_lane[4].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X35Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.409 r  gen_lane[4].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.409    gen_lane[4].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X35Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.523 r  gen_lane[4].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.523    gen_lane[4].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X35Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.637 r  gen_lane[4].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.637    gen_lane[4].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X35Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.751 r  gen_lane[4].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.751    gen_lane[4].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X35Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.865 r  gen_lane[4].u_post/product_q_reg[63]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.865    gen_lane[4].u_post/product_q_reg[63]_i_1_n_0
+    SLICE_X35Y43         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    10.088 r  gen_lane[4].u_post/product_q_reg[64]_i_1/O[0]
+                         net (fo=1, routed)           0.000    10.088    gen_lane[4].u_post/product_q0__3[64]
+    SLICE_X35Y43         FDRE                                         r  gen_lane[4].u_post/product_q_reg[64]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[4].u_post/clk
+    SLICE_X35Y43         FDRE                                         r  gen_lane[4].u_post/product_q_reg[64]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X35Y43         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[4].u_post/product_q_reg[64]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.088    
+  -------------------------------------------------------------------
+                         slack                                  0.863    
+
+Slack (MET) :             0.866ns  (required time - arrival time)
+  Source:                 gen_lane[4].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[4].u_post/product_q_reg[61]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.112ns  (logic 7.758ns (85.140%)  route 1.354ns (14.860%))
+  Logic Levels:           13  (CARRY4=11 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[4].u_post/clk
+    DSP48_X2Y14          DSP48E1                                      r  gen_lane[4].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X2Y14          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[4].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[4].u_post/product_q0__1_n_106
+    DSP48_X2Y15          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[4])
+                                                      1.518     6.699 r  gen_lane[4].u_post/product_q0__2/P[4]
+                         net (fo=2, routed)           1.352     8.051    gen_lane[4].u_post/product_q0__2_n_101
+    SLICE_X35Y32         LUT2 (Prop_lut2_I0_O)        0.124     8.175 r  gen_lane[4].u_post/product_q[23]_i_4/O
+                         net (fo=1, routed)           0.000     8.175    gen_lane[4].u_post/product_q[23]_i_4_n_0
+    SLICE_X35Y32         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.725 r  gen_lane[4].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.725    gen_lane[4].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X35Y33         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.839 r  gen_lane[4].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.839    gen_lane[4].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X35Y34         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.953 r  gen_lane[4].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.953    gen_lane[4].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X35Y35         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.067 r  gen_lane[4].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.067    gen_lane[4].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X35Y36         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.181 r  gen_lane[4].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.181    gen_lane[4].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X35Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.295 r  gen_lane[4].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.295    gen_lane[4].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X35Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.409 r  gen_lane[4].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.409    gen_lane[4].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X35Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.523 r  gen_lane[4].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.523    gen_lane[4].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X35Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.637 r  gen_lane[4].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.637    gen_lane[4].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X35Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.751 r  gen_lane[4].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.751    gen_lane[4].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X35Y42         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    10.085 r  gen_lane[4].u_post/product_q_reg[63]_i_1/O[1]
+                         net (fo=1, routed)           0.000    10.085    gen_lane[4].u_post/product_q0__3[61]
+    SLICE_X35Y42         FDRE                                         r  gen_lane[4].u_post/product_q_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[4].u_post/clk
+    SLICE_X35Y42         FDRE                                         r  gen_lane[4].u_post/product_q_reg[61]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X35Y42         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[4].u_post/product_q_reg[61]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.085    
+  -------------------------------------------------------------------
+                         slack                                  0.866    
+
+Slack (MET) :             0.874ns  (required time - arrival time)
+  Source:                 gen_lane[0].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[0].u_post/product_q_reg[60]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.104ns  (logic 7.761ns (85.251%)  route 1.343ns (14.749%))
+  Logic Levels:           14  (CARRY4=12 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[0].u_post/clk
+    DSP48_X3Y22          DSP48E1                                      r  gen_lane[0].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X3Y22          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[0].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[0].u_post/product_q0__1_n_106
+    DSP48_X3Y23          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[0])
+                                                      1.518     6.699 r  gen_lane[0].u_post/product_q0__2/P[0]
+                         net (fo=2, routed)           1.340     8.039    gen_lane[0].u_post/product_q0__2_n_105
+    SLICE_X93Y47         LUT2 (Prop_lut2_I0_O)        0.124     8.163 r  gen_lane[0].u_post/product_q[19]_i_4/O
+                         net (fo=1, routed)           0.000     8.163    gen_lane[0].u_post/product_q[19]_i_4_n_0
+    SLICE_X93Y47         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.713 r  gen_lane[0].u_post/product_q_reg[19]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.713    gen_lane[0].u_post/product_q_reg[19]_i_1_n_0
+    SLICE_X93Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.827 r  gen_lane[0].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.827    gen_lane[0].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X93Y49         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.941 r  gen_lane[0].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     8.942    gen_lane[0].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X93Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.056 r  gen_lane[0].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.056    gen_lane[0].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X93Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.170 r  gen_lane[0].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.170    gen_lane[0].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X93Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.284 r  gen_lane[0].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.284    gen_lane[0].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X93Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.398 r  gen_lane[0].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.398    gen_lane[0].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X93Y54         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.512 r  gen_lane[0].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.512    gen_lane[0].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X93Y55         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.626 r  gen_lane[0].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.626    gen_lane[0].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X93Y56         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.740 r  gen_lane[0].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.740    gen_lane[0].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X93Y57         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.854 r  gen_lane[0].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.854    gen_lane[0].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X93Y58         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    10.077 r  gen_lane[0].u_post/product_q_reg[63]_i_1/O[0]
+                         net (fo=1, routed)           0.000    10.077    gen_lane[0].u_post/product_q0__3[60]
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[60]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[0].u_post/clk
+    SLICE_X93Y58         FDRE                                         r  gen_lane[0].u_post/product_q_reg[60]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X93Y58         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[0].u_post/product_q_reg[60]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.077    
+  -------------------------------------------------------------------
+                         slack                                  0.874    
+
+Slack (MET) :             0.875ns  (required time - arrival time)
+  Source:                 gen_lane[1].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[1].u_post/product_q_reg[61]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.150ns  (logic 7.757ns (84.778%)  route 1.393ns (15.222%))
+  Logic Levels:           13  (CARRY4=11 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[1].u_post/clk
+    DSP48_X3Y18          DSP48E1                                      r  gen_lane[1].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X3Y18          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[1].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[1].u_post/product_q0__1_n_106
+    DSP48_X3Y19          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[4])
+                                                      1.518     6.699 r  gen_lane[1].u_post/product_q0__2/P[4]
+                         net (fo=2, routed)           1.391     8.090    gen_lane[1].u_post/product_q0__2_n_101
+    SLICE_X94Y38         LUT2 (Prop_lut2_I0_O)        0.124     8.214 r  gen_lane[1].u_post/product_q[23]_i_4/O
+                         net (fo=1, routed)           0.000     8.214    gen_lane[1].u_post/product_q[23]_i_4_n_0
+    SLICE_X94Y38         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     8.747 r  gen_lane[1].u_post/product_q_reg[23]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.747    gen_lane[1].u_post/product_q_reg[23]_i_1_n_0
+    SLICE_X94Y39         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.864 r  gen_lane[1].u_post/product_q_reg[27]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.864    gen_lane[1].u_post/product_q_reg[27]_i_1_n_0
+    SLICE_X94Y40         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     8.981 r  gen_lane[1].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.981    gen_lane[1].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X94Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.098 r  gen_lane[1].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.098    gen_lane[1].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X94Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.215 r  gen_lane[1].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.215    gen_lane[1].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X94Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.332 r  gen_lane[1].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.332    gen_lane[1].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X94Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.449 r  gen_lane[1].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.449    gen_lane[1].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X94Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.566 r  gen_lane[1].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.566    gen_lane[1].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X94Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.683 r  gen_lane[1].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.683    gen_lane[1].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X94Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     9.800 r  gen_lane[1].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.800    gen_lane[1].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X94Y48         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.323    10.123 r  gen_lane[1].u_post/product_q_reg[63]_i_1/O[1]
+                         net (fo=1, routed)           0.000    10.123    gen_lane[1].u_post/product_q0__3[61]
+    SLICE_X94Y48         FDRE                                         r  gen_lane[1].u_post/product_q_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[1].u_post/clk
+    SLICE_X94Y48         FDRE                                         r  gen_lane[1].u_post/product_q_reg[61]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X94Y48         FDRE (Setup_fdre_C_D)        0.109    10.998    gen_lane[1].u_post/product_q_reg[61]
+  -------------------------------------------------------------------
+                         required time                         10.998    
+                         arrival time                         -10.123    
+  -------------------------------------------------------------------
+                         slack                                  0.875    
+
+Slack (MET) :             0.877ns  (required time - arrival time)
+  Source:                 gen_lane[7].u_post/product_q0__1/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            gen_lane[7].u_post/product_q_reg[64]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        9.101ns  (logic 7.533ns (82.767%)  route 1.568ns (17.233%))
+  Logic Levels:           12  (CARRY4=10 DSP48E1=1 LUT2=1)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=7991, unset)         0.973     0.973    gen_lane[7].u_post/clk
+    DSP48_X0Y18          DSP48E1                                      r  gen_lane[7].u_post/product_q0__1/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X0Y18          DSP48E1 (Prop_dsp48e1_CLK_PCOUT[47])
+                                                      4.206     5.179 r  gen_lane[7].u_post/product_q0__1/PCOUT[47]
+                         net (fo=1, routed)           0.002     5.181    gen_lane[7].u_post/product_q0__1_n_106
+    DSP48_X0Y19          DSP48E1 (Prop_dsp48e1_PCIN[47]_P[12])
+                                                      1.518     6.699 r  gen_lane[7].u_post/product_q0__2/P[12]
+                         net (fo=2, routed)           1.566     8.265    gen_lane[7].u_post/product_q0__2_n_93
+    SLICE_X13Y40         LUT2 (Prop_lut2_I0_O)        0.124     8.389 r  gen_lane[7].u_post/product_q[31]_i_4/O
+                         net (fo=1, routed)           0.000     8.389    gen_lane[7].u_post/product_q[31]_i_4_n_0
+    SLICE_X13Y40         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.939 r  gen_lane[7].u_post/product_q_reg[31]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     8.939    gen_lane[7].u_post/product_q_reg[31]_i_1_n_0
+    SLICE_X13Y41         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.053 r  gen_lane[7].u_post/product_q_reg[35]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.053    gen_lane[7].u_post/product_q_reg[35]_i_1_n_0
+    SLICE_X13Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.167 r  gen_lane[7].u_post/product_q_reg[39]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.167    gen_lane[7].u_post/product_q_reg[39]_i_1_n_0
+    SLICE_X13Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.281 r  gen_lane[7].u_post/product_q_reg[43]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.281    gen_lane[7].u_post/product_q_reg[43]_i_1_n_0
+    SLICE_X13Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.395 r  gen_lane[7].u_post/product_q_reg[47]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.395    gen_lane[7].u_post/product_q_reg[47]_i_1_n_0
+    SLICE_X13Y45         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.509 r  gen_lane[7].u_post/product_q_reg[51]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.509    gen_lane[7].u_post/product_q_reg[51]_i_1_n_0
+    SLICE_X13Y46         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.623 r  gen_lane[7].u_post/product_q_reg[55]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.623    gen_lane[7].u_post/product_q_reg[55]_i_1_n_0
+    SLICE_X13Y47         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.737 r  gen_lane[7].u_post/product_q_reg[59]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.737    gen_lane[7].u_post/product_q_reg[59]_i_1_n_0
+    SLICE_X13Y48         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.851 r  gen_lane[7].u_post/product_q_reg[63]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     9.851    gen_lane[7].u_post/product_q_reg[63]_i_1_n_0
+    SLICE_X13Y49         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223    10.074 r  gen_lane[7].u_post/product_q_reg[64]_i_1/O[0]
+                         net (fo=1, routed)           0.000    10.074    gen_lane[7].u_post/product_q0__3[64]
+    SLICE_X13Y49         FDRE                                         r  gen_lane[7].u_post/product_q_reg[64]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=7991, unset)         0.924    10.924    gen_lane[7].u_post/clk
+    SLICE_X13Y49         FDRE                                         r  gen_lane[7].u_post/product_q_reg[64]/C
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    SLICE_X13Y49         FDRE (Setup_fdre_C_D)        0.062    10.951    gen_lane[7].u_post/product_q_reg[64]
+  -------------------------------------------------------------------
+                         required time                         10.951    
+                         arrival time                         -10.074    
+  -------------------------------------------------------------------
+                         slack                                  0.877    
+
+
+
+

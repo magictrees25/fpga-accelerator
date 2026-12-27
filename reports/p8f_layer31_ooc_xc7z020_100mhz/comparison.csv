@@ -1,0 +1,12 @@
+metric,A_position,B_reuse4,C_window_reuse4,delta_B_minus_A,delta_C_minus_B,delta_C_minus_A
+result,PASS,PASS,PASS,,,
+fully_routed,1,1,1,,,
+unconstrained_internal_endpoints,0,0,0,0,0,0
+WNS_ns,0.170,0.760,0.191,0.590,-0.569,0.021
+TNS_ns,0.000,0.000,0.000,0.000,0.000,0.000
+WHS_ns,0.131,0.073,0.072,-0.058,-0.001,-0.059
+THS_ns,0.000,0.000,0.000,0.000,0.000,0.000
+LUT,7992,8580,8567,588,-13,575
+FF,7307,7344,7324,37,-20,17
+DSP,96,96,96,0,0,0
+BRAM_tiles,7,7,7,0,0,0
