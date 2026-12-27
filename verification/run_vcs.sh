@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n|p8f-layer31-full]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -43,6 +43,23 @@ case "$test_name" in
         )
         inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
         pass_marker="PASS: P8-D layer4.1 tile comparison:"
+        ;;
+    p8f-layer31-full)
+        top=tb_p8f_layer31_conv1_full
+        sources+=(
+            "$rtl/fpga_system_top_p8f_layer3_1_position_tile.sv"
+            "$rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv"
+            "$tb/tb_p8f_layer31_8tiles.sv"
+        )
+        vectors="$repo/reference/p7f_layer3_1"
+        inputs=("+P7F_LAYER31_DATA_DIR=$vectors")
+        pass_marker="PASS: P8-F layer3.1.conv1 full 512-tile A/B/C comparison"
+        for path in "${sources[@]}" "$tb/$top.sv" "$vectors/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem; do
+            if [[ ! -s "$path" ]]; then
+                echo "Missing or empty P8-F input: $path" >&2
+                exit 2
+            fi
+        done
         ;;
     p8e-layer41-full|p8e-layer41-block)
         sources+=(
@@ -212,4 +229,19 @@ time ./simv -l sim.log "${inputs[@]}"
 if ! grep -Fq -- "$pass_marker" sim.log; then
     echo "Missing final PASS from $top. See $run_dir/sim.log" >&2
     exit 1
+fi
+
+if [[ $test_name == p8f-layer31-full ]]; then
+    tiles=p8f_layer31_conv1_full.csv
+    cycles=p8f_layer31_conv1_full_cycles.csv
+    if [[ ! -s $tiles || ! -s $cycles ]] ||
+       ! awk -F, 'NR > 1 && ($1 != NR-2 || NF != 33) { exit 1 } END { if (NR != 513) exit 1 }' "$tiles" ||
+       ! awk -F, 'NR == 2 && $1 != "sum_start_to_done" { exit 1 }
+                  NR == 3 && $1 != "first_start_to_last_readback" { exit 1 }
+                  END { if (NR != 3) exit 1 }' "$cycles"; then
+        echo "Incomplete P8-F CSV output in $run_dir" >&2
+        exit 1
+    fi
+    echo "Tile report: $run_dir/$tiles"
+    echo "Cycle report: $run_dir/$cycles"
 fi
