@@ -8,7 +8,10 @@ module tb_p8f_layer31_8tiles;
     p8f_layer31_8tiles_test test (.clk(clk));
 endmodule
 
-module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk);
+module p8f_layer31_8tiles_test #(
+    parameter bit FULL_LAYER = 0,
+    parameter bit RESIDUAL_BLOCK = 0
+) (input logic clk);
     localparam int SIDE=14, CHANNELS=256, TILE=4, LANES=8, CHUNK_C=64;
     localparam int POSITIONS=TILE*TILE, CHUNKS=CHANNELS/CHUNK_C, K=9*CHUNK_C;
     localparam int PLANE=SIDE*SIDE*CHANNELS, WEIGHTS=9*CHANNELS*CHANNELS;
@@ -20,8 +23,10 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
     localparam int VALID_READS=FULL_LAYER ? PLANE : 2*(TILE+SIDE-LAST_ORIGIN)*(TILE+SIDE-LAST_ORIGIN)*LANES;
     localparam int SYNC_READS=TILES*POSITIONS*LANES;
     localparam time CLOCK_PERIOD=10, TIMEOUT=250_000*CLOCK_PERIOD;
-    localparam string REPORT=FULL_LAYER ? "p8f_layer31_conv1_full.csv" : "p8f_layer31_conv1_8tiles.csv";
-    localparam string CYCLES_REPORT="p8f_layer31_conv1_full_cycles.csv";
+    localparam string REPORT=RESIDUAL_BLOCK ? "p8f_layer31_block.csv" :
+                             FULL_LAYER ? "p8f_layer31_conv1_full.csv" : "p8f_layer31_conv1_8tiles.csv";
+    localparam string CYCLES_REPORT=RESIDUAL_BLOCK ? "p8f_layer31_block_cycles.csv" :
+                                    "p8f_layer31_conv1_full_cycles.csv";
     localparam logic [2:0] LOAD=1, START_K=2, WAIT_K=3, SEND_POST=4, WAIT_POST=5;
 
     typedef struct packed {
@@ -39,6 +44,7 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
 
     typedef struct packed {
         int unsigned tiles, starts, dones, sum_cycles, layer_cycles;
+        int unsigned first_cycle, last_cycle;
         int unsigned weight_writes64, activation_writes8, feeds, acks, empty_acks;
         int unsigned valid_reads, tail_reads, prefixes, final_acc, masked;
     } layer_t;
@@ -48,14 +54,18 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
         HOST_WAIT, HOST_ACT, HOST_WEIGHT, HOST_ACK, HOST_READ, HOST_DRAIN, HOST_CHECK
     } host_state_t;
     host_state_t host_state = HOST_IDLE;
-    int id=0, group_id=0;
+    int id=0, group_id=0, layer=0;
     wire [7:0] group_name = 8'h41 + group_id;
-    wire reuse4 = (group_id != 0);
-    wire joint_window = (group_id == 2);
+    // The group owns the data. Only conv1 selects a group-specific schedule.
+    wire [1:0] variant_id = (layer == 1) ? 2'd0 : group_id[1:0];
+    wire reuse4 = (variant_id != 0);
+    wire joint_window = (variant_id == 2);
     tile_t active_tile;
     perf_t stats, position_results[0:TILES-1], reuse_results[0:TILES-1];
-    layer_t totals[0:2];
-    bit seen[0:2][0:PLANE-1];
+    perf_t conv2_baseline[0:TILES-1];
+    layer_t totals[0:1][0:2];
+    bit seen[0:2][0:PLANE-1], final_seen[0:2][0:PLANE-1];
+    logic signed [7:0] mid_actual[0:2][0:PLANE-1], final_actual[0:2][0:PLANE-1];
     int sums, starts, dones, posts;
     int seg_act_writes, seg_wgt_writes, seg_reqs, seg_feeds;
     bit prev_pair_req;
@@ -66,7 +76,7 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
     logic ready = 0, rst_n = 0, start = 0;
     wire load_done = (host_state == HOST_ACK);
     logic [15:0] cfg_valid_positions;
-    logic [255:0] channel_bias, channel_multiplier;
+    logic [255:0] channel_bias, channel_multiplier, skip_wr_data;
     logic fmap_wr_en = 0, weight_wr_en = 0, skip_wr_en = 0, out_rd_en = 0;
     logic [15:0] fmap_wr_addr, weight_wr_addr, out_rd_addr;
     logic [3:0] skip_wr_addr;
@@ -74,7 +84,7 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
     logic [7:0] fmap_wr_data;
     logic [63:0] weight_wr_data;
 
-    // P7-F stores both convolutions. Read the complete files and index conv1.
+    // P7-F stores both convolutions. The files use layer-major order.
     logic signed [7:0] input_q[0:PLANE-1], weights[0:2*WEIGHTS-1];
     logic signed [31:0] biases[0:2*CHANNELS-1], multipliers[0:2*CHANNELS-1];
     logic signed [31:0] prefixes[0:2*(CHUNKS-1)*PLANE-1];
@@ -98,7 +108,8 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
         string dir;
         int fd;
         if (!$value$plusargs("P7F_LAYER31_DATA_DIR=%s",dir)) dir = "reference/p7f_layer3_1";
-        $display("P8-F %0d tiles per group: loading P7-F vectors from %s",TILES,dir);
+        if (RESIDUAL_BLOCK && !FULL_LAYER) $fatal(1,"P8-F block requires full HWC coverage");
+        $display("P8-F %0d tiles per group: loading P7-F vectors from %s",RESIDUAL_BLOCK ? 2*TILES : TILES,dir);
         fd = open_vector(dir,"input");
         for (int i=0; i<PLANE; i++) input_q[i] = read_word(fd,i);
         $fclose(fd);
@@ -126,16 +137,23 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
         $display("P8-F vectors ready");
         csv = $fopen(REPORT,"w");
         if (!csv) $fatal(1,"P8-F cannot create %s",REPORT);
-        $fwrite(csv,"%s",{"tile,origin_y,origin_x,oc_base,a_cycles,b_cycles,c_cycles,saved_ab,saved_bc,saved_ac,",
-                           "a_weight_writes64,b_weight_writes64,c_weight_writes64,",
-                           "a_activation_writes8,b_activation_writes8,c_activation_writes8,",
-                           "a_pad_write8,b_pad_write8,c_pad_write8,pad_feed8,pair_FEED,c_empty_acks,",
-                           "c_masked_nonzero8,valid_reads,tail_reads,prefix_int32,final_int32"});
-        if (FULL_LAYER)
-            $fwrite(csv,",a_start,a_last_readback,b_start,b_last_readback,c_start,c_last_readback");
-        $fdisplay(csv,"");
+        if (RESIDUAL_BLOCK) begin
+            $fdisplay(csv,"%s",{"group,layer,tile,origin_y,origin_x,oc_base,start_cycle,start_to_done,last_readback_cycle,",
+                               "weight_writes64,activation_writes8,pad_write8,pad_feed8,pair_FEED,empty_acks,",
+                               "masked_nonzero8,prefix_int32,final_int32,sync_reads,valid_reads,tail_reads"});
+        end else begin
+            $fwrite(csv,"%s",{"tile,origin_y,origin_x,oc_base,a_cycles,b_cycles,c_cycles,saved_ab,saved_bc,saved_ac,",
+                               "a_weight_writes64,b_weight_writes64,c_weight_writes64,",
+                               "a_activation_writes8,b_activation_writes8,c_activation_writes8,",
+                               "a_pad_write8,b_pad_write8,c_pad_write8,pad_feed8,pair_FEED,c_empty_acks,",
+                               "c_masked_nonzero8,valid_reads,tail_reads,prefix_int32,final_int32"});
+            if (FULL_LAYER)
+                $fwrite(csv,",a_start,a_last_readback,b_start,b_last_readback,c_start,c_last_readback");
+            $fdisplay(csv,"");
+        end
         $fflush(csv);
-        for (int v=0; v<3; v++) totals[v] = '0;
+        for (int l=0; l<2; l++)
+            for (int v=0; v<3; v++) totals[l][v] = '0;
         ready = 1;
     end
 
@@ -162,13 +180,27 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                + active_tile.oc_base + lane;
     endfunction
 
+    function automatic logic [255:0] shortcut_word(input int m);
+        logic [255:0] word;
+        word = '0;
+        if (layer == 1 && valid_m(m)) begin
+            for (int lane=0; lane<LANES; lane++)
+                word[lane*32 +: 32] = int'($signed(input_q[output_idx(m,lane)]));
+        end
+        return word;
+    endfunction
+
     // The raw BRAM window can include in-image pixels beside an invalid center.
     function automatic logic [7:0] raw_activation(input int m, ct, k);
-        int y, x;
+        int y, x, idx;
         y = active_tile.y + m/TILE + k/(3*CHUNK_C) - 1;
         x = active_tile.x + m%TILE + (k/CHUNK_C)%3 - 1;
         if (y < 0 || x < 0 || y >= SIDE || x >= SIDE) return 8'd0;
-        return input_q[(y*SIDE+x)*CHANNELS + ct*CHUNK_C + k%CHUNK_C];
+        idx = (y*SIDE+x)*CHANNELS + ct*CHUNK_C + k%CHUNK_C;
+        if (layer == 0) return input_q[idx];
+        if (!seen[group_id][idx])
+            $fatal(1,"P8-F %c conv2 missing conv1 HWC index %0d",group_name,idx);
+        return mid_actual[group_id][idx];
     endfunction
 
     function automatic logic [7:0] activation(input int m, ct, k);
@@ -178,7 +210,7 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
 
     function automatic logic [63:0] weight_word(input int oc_base, ct, k);
         int base;
-        base = ((k/CHUNK_C)*CHANNELS + ct*CHUNK_C + k%CHUNK_C)*CHANNELS + oc_base;
+        base = layer*WEIGHTS + ((k/CHUNK_C)*CHANNELS + ct*CHUNK_C + k%CHUNK_C)*CHANNELS + oc_base;
         for (int lane=0; lane<LANES; lane++)
             weight_word[lane*8 +: 8] = weights[base+lane];
     endfunction
@@ -187,94 +219,94 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
         int idx;
         if (!valid_m(m)) return 32'sd0;
         idx = output_idx(m,lane);
-        if (ct == CHUNKS-1) return accum[idx];
-        return prefixes[ct*PLANE+idx];
+        if (ct == CHUNKS-1) return accum[layer*PLANE+idx];
+        return prefixes[(layer*(CHUNKS-1)+ct)*PLANE+idx];
     endfunction
 
     function automatic logic signed [31:0] expected_output(input int m, lane);
-        if (!valid_m(m)) return tail_post[active_tile.oc_base + lane];
-        return golden[output_idx(m,lane)];
+        if (!valid_m(m)) return tail_post[layer*CHANNELS + active_tile.oc_base + lane];
+        return golden[layer*PLANE + output_idx(m,lane)];
     endfunction
-    // Fixed DUT instances. Read-only probes are selected by the active group.
+    // Fixed DUT instances. Probe the same variant that receives the host traffic.
     wire load_req_by_group[0:2];
-    wire load_req = load_req_by_group[group_id];
+    wire load_req = load_req_by_group[variant_id];
     wire load_act_req_by_group[0:2];
-    wire load_act_req = load_act_req_by_group[group_id];
+    wire load_act_req = load_act_req_by_group[variant_id];
     wire load_weight_req_by_group[0:2];
-    wire load_weight_req = load_weight_req_by_group[group_id];
+    wire load_weight_req = load_weight_req_by_group[variant_id];
     wire busy_by_group[0:2];
-    wire busy = busy_by_group[group_id];
+    wire busy = busy_by_group[variant_id];
     wire done_by_group[0:2];
-    wire done = done_by_group[group_id];
+    wire done = done_by_group[variant_id];
     wire any_overflow_by_group[0:2];
-    wire any_overflow = any_overflow_by_group[group_id];
+    wire any_overflow = any_overflow_by_group[variant_id];
     wire out_rd_valid_by_group[0:2];
-    wire out_rd_valid = out_rd_valid_by_group[group_id];
+    wire out_rd_valid = out_rd_valid_by_group[variant_id];
     wire out_rd_lane_valid_by_group[0:2];
-    wire out_rd_lane_valid = out_rd_lane_valid_by_group[group_id];
+    wire out_rd_lane_valid = out_rd_lane_valid_by_group[variant_id];
     wire signed [31:0] out_rd_data_by_group[0:2];
-    wire signed [31:0] out_rd_data = out_rd_data_by_group[group_id];
+    wire signed [31:0] out_rd_data = out_rd_data_by_group[variant_id];
     wire [3:0] load_m_addr_by_group[0:2];
-    wire [3:0] load_m_addr = load_m_addr_by_group[group_id];
+    wire [3:0] load_m_addr = load_m_addr_by_group[variant_id];
     wire [1:0] load_c_tile_by_group[0:2];
-    wire [1:0] load_c_tile = load_c_tile_by_group[group_id];
+    wire [1:0] load_c_tile = load_c_tile_by_group[variant_id];
     wire sum_valid_by_group[0:2];
-    wire sum_valid = sum_valid_by_group[group_id];
+    wire sum_valid = sum_valid_by_group[variant_id];
     wire [255:0] sum_data_by_group[0:2];
-    wire [255:0] sum_data = sum_data_by_group[group_id];
+    wire [255:0] sum_data = sum_data_by_group[variant_id];
     wire [2:0] tile_state_by_group[0:2];
-    wire [2:0] tile_state = tile_state_by_group[group_id];
+    wire [2:0] tile_state = tile_state_by_group[variant_id];
     wire [1:0] act_banks_by_group[0:2];
-    wire [1:0] act_banks = act_banks_by_group[group_id];
+    wire [1:0] act_banks = act_banks_by_group[variant_id];
     wire [1:0] wgt_banks_by_group[0:2];
-    wire [1:0] wgt_banks = wgt_banks_by_group[group_id];
+    wire [1:0] wgt_banks = wgt_banks_by_group[variant_id];
     wire [15:0] act_bank_wr_addr_by_group[0:2];
-    wire [15:0] act_bank_wr_addr = act_bank_wr_addr_by_group[group_id];
+    wire [15:0] act_bank_wr_addr = act_bank_wr_addr_by_group[variant_id];
     wire [15:0] wgt_bank_wr_addr_by_group[0:2];
-    wire [15:0] wgt_bank_wr_addr = wgt_bank_wr_addr_by_group[group_id];
+    wire [15:0] wgt_bank_wr_addr = wgt_bank_wr_addr_by_group[variant_id];
     wire [15:0] act_pair_addr_by_group[0:2];
-    wire [15:0] act_pair_addr = act_pair_addr_by_group[group_id];
+    wire [15:0] act_pair_addr = act_pair_addr_by_group[variant_id];
     wire pair_req_by_group[0:2];
-    wire pair_req = pair_req_by_group[group_id];
+    wire pair_req = pair_req_by_group[variant_id];
     wire feed_valid_by_group[0:2];
-    wire feed_valid = feed_valid_by_group[group_id];
+    wire feed_valid = feed_valid_by_group[variant_id];
     wire [15:0] fetch_k_by_group[0:2];
-    wire [15:0] fetch_k = fetch_k_by_group[group_id];
+    wire [15:0] fetch_k = fetch_k_by_group[variant_id];
     wire [15:0] feed_k_by_group[0:2];
-    wire [15:0] feed_k = feed_k_by_group[group_id];
+    wire [15:0] feed_k = feed_k_by_group[variant_id];
     wire act_rsp_valid_by_group[0:2];
-    wire act_rsp_valid = act_rsp_valid_by_group[group_id];
+    wire act_rsp_valid = act_rsp_valid_by_group[variant_id];
     wire [1:0] wgt_rsp_valid_by_group[0:2];
-    wire [1:0] wgt_rsp_valid = wgt_rsp_valid_by_group[group_id];
+    wire [1:0] wgt_rsp_valid = wgt_rsp_valid_by_group[variant_id];
     wire [15:0] raw_pair_by_group[0:2];
-    wire [15:0] raw_pair = raw_pair_by_group[group_id];
+    wire [15:0] raw_pair = raw_pair_by_group[variant_id];
     wire [15:0] act_pair_by_group[0:2];
-    wire [15:0] act_pair = act_pair_by_group[group_id];
+    wire [15:0] act_pair = act_pair_by_group[variant_id];
     wire [127:0] wgt_pair_by_group[0:2];
-    wire [127:0] wgt_pair = wgt_pair_by_group[group_id];
+    wire [127:0] wgt_pair = wgt_pair_by_group[variant_id];
     wire [7:0] post_valid_by_group[0:2];
-    wire [7:0] post_valid = post_valid_by_group[group_id];
+    wire [7:0] post_valid = post_valid_by_group[variant_id];
     wire [255:0] post_data_by_group[0:2];
-    wire [255:0] post_data = post_data_by_group[group_id];
+    wire [255:0] post_data = post_data_by_group[variant_id];
     wire clear_pipe_by_group[0:2];
-    wire clear_pipe = clear_pipe_by_group[group_id];
+    wire clear_pipe = clear_pipe_by_group[variant_id];
     wire clear_acc_by_group[0:2];
-    wire clear_acc = clear_acc_by_group[group_id];
+    wire clear_acc = clear_acc_by_group[variant_id];
     wire [1:0] wgt_read_en_by_group[0:2];
-    wire [1:0] wgt_read_en = wgt_read_en_by_group[group_id];
+    wire [1:0] wgt_read_en = wgt_read_en_by_group[variant_id];
     wire [15:0] wgt_read_addr0_by_group[0:2];
-    wire [15:0] wgt_read_addr0 = wgt_read_addr0_by_group[group_id];
+    wire [15:0] wgt_read_addr0 = wgt_read_addr0_by_group[variant_id];
     wire [15:0] wgt_read_addr1_by_group[0:2];
-    wire [15:0] wgt_read_addr1 = wgt_read_addr1_by_group[group_id];
+    wire [15:0] wgt_read_addr1 = wgt_read_addr1_by_group[variant_id];
     wire [63:0] pe_act_by_group[0:2];
-    wire [63:0] pe_act = pe_act_by_group[group_id];
+    wire [63:0] pe_act = pe_act_by_group[variant_id];
     wire [127:0] pe_weight_by_group[0:2];
-    wire [127:0] pe_weight = pe_weight_by_group[group_id];
+    wire [127:0] pe_weight = pe_weight_by_group[variant_id];
     wire [255:0] skip_value_by_group[0:2];
-    wire [255:0] skip_value = skip_value_by_group[group_id];
+    wire [255:0] skip_value = skip_value_by_group[variant_id];
 
     for (genvar v=0; v<3; v++) begin : variant
-        wire enabled = rst_n && (group_id == v);
+        wire enabled = rst_n && (variant_id == v);
         wire load_req, load_act_req, load_weight_req, busy, done, any_overflow, out_rd_valid, out_rd_lane_valid, sum_valid;
         wire [3:0] load_m_addr;
         wire [1:0] load_c_tile;
@@ -282,7 +314,7 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
         wire [255:0] sum_data;
         if (v == 0) begin : impl
             fpga_system_top_p8f_layer3_1_position_tile dut (
-                .rst_n(enabled), .cfg_mode(2'd2), .skip_wr_data(256'd0),
+                .rst_n(enabled), .cfg_mode(2'd2), .skip_wr_data(skip_wr_data),
                 .start(enabled && start), .load_done(enabled && load_done),
                 .fmap_wr_en(enabled && fmap_wr_en), .weight_wr_en(enabled && weight_wr_en),
                 .skip_wr_en(enabled && skip_wr_en), .out_rd_en(enabled && out_rd_en), .*
@@ -425,7 +457,8 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                 if (busy || done || starts != 0 || $isunknown(cfg_valid_positions))
                     $fatal(1,"P8-F %c illegal start t=%0t",group_name,$time);
                 accepted = $time;
-                if (FULL_LAYER && id == 0) first_start = accepted;
+                // Both layers use the first accepted conv1 start as their time origin.
+                if (FULL_LAYER && id == 0 && layer == 0) first_start = accepted;
                 starts++;
             end
             if (done) begin
@@ -565,7 +598,7 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                 // The reuse schedule sends a whole row to post only after its last chunk.
                 post_segments = reuse4 ? (posts/TILE+1)*TILE*CHUNKS : (posts+1)*CHUNKS;
                 if (post_valid !== 8'hff || posts >= POSITIONS || load_m_addr !== 4'(posts) ||
-                    sums != post_segments || skip_value !== 256'd0)
+                    sums != post_segments || skip_value !== shortcut_word(posts))
                     $fatal(1,"P8-F %c invalid post M=%0d expected_M=%0d lane_valid=%h t=%0t",
                            group_name,load_m_addr,posts,post_valid,$time);
                 for (int lane=0; lane<LANES; lane++) begin
@@ -596,8 +629,17 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                    group_name,m/TILE,m%TILE,lane,out_rd_data,want,$time);
         if (valid_m(m)) begin
             idx = output_idx(m,lane);
-            if (seen[group_id][idx]) $fatal(1,"P8-F %c duplicate HWC output index %0d",group_name,idx);
-            seen[group_id][idx] = 1;
+            if (RESIDUAL_BLOCK && (out_rd_data < 0 || out_rd_data > 127))
+                $fatal(1,"P8-F %c conv%0d invalid ReLU INT8 at %0d",group_name,layer+1,idx);
+            if (layer == 0) begin
+                if (seen[group_id][idx]) $fatal(1,"P8-F %c duplicate conv1 HWC index %0d",group_name,idx);
+                seen[group_id][idx] = 1;
+                if (RESIDUAL_BLOCK) mid_actual[group_id][idx] = out_rd_data[7:0];
+            end else begin
+                if (final_seen[group_id][idx]) $fatal(1,"P8-F %c duplicate conv2 HWC index %0d",group_name,idx);
+                final_seen[group_id][idx] = 1;
+                final_actual[group_id][idx] = out_rd_data[7:0];
+            end
             stats.valid_reads++;
         end else stats.tail_reads++;
     endtask
@@ -673,17 +715,45 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                      id,a.start_to_done,b.start_to_done,c.start_to_done,c.valid_reads,c.tail_reads,c.masked_nonzero_bytes);
     endtask
 
+    task automatic report_block_tile;
+        perf_t base;
+        if (layer == 1) begin
+            if (group_id == 0) begin
+                conv2_baseline[id] = stats;
+            end else begin
+                base = conv2_baseline[id];
+                if (stats.start_to_done != base.start_to_done ||
+                    stats.last_readback_cycle - stats.start_cycle != base.last_readback_cycle - base.start_cycle)
+                    $fatal(1,"P8-F %c conv2 tile=%0d timing differs from A",group_name,id);
+            end
+        end
+        $fdisplay(csv,"%c,conv%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
+                  group_name,layer+1,id,active_tile.y,active_tile.x,active_tile.oc_base,
+                  stats.start_cycle,stats.start_to_done,stats.last_readback_cycle,
+                  stats.weight_writes64,stats.activation_writes8,stats.pad_write8,stats.pad_feed8,
+                  stats.pair_feeds,stats.empty_acks,stats.masked_nonzero_bytes,stats.prefixes_checked,
+                  stats.final_acc_checked,stats.sync_reads,stats.valid_reads,stats.tail_reads);
+        if ((id+1)%16 == 0) begin
+            $fflush(csv);
+            $display("P8-F block %c conv%0d %0d/%0d group_tiles=%0d/%0d y=%0d x=%0d oc=%0d cycles=%0d",
+                     group_name,layer+1,id+1,TILES,layer*TILES+id+1,2*TILES,
+                     active_tile.y,active_tile.x,active_tile.oc_base,stats.start_to_done);
+        end
+    endtask
+
     task automatic record_tile;
         layer_t total;
-        total = totals[group_id];
-        if (id != total.tiles || (FULL_LAYER && id != 0 && stats.start_cycle <= total.layer_cycles))
+        total = totals[layer][group_id];
+        if (id != total.tiles || (FULL_LAYER && id != 0 && stats.start_cycle <= total.last_cycle))
             $fatal(1,"P8-F %c out-of-order tile=%0d previous_read=%0d start=%0d",
-                   group_name,id,total.layer_cycles,stats.start_cycle);
+                   group_name,id,total.last_cycle,stats.start_cycle);
+        if (id == 0) total.first_cycle = stats.start_cycle;
         total.tiles++;
         total.starts += starts;
         total.dones += dones;
         total.sum_cycles += stats.start_to_done;
-        total.layer_cycles = stats.last_readback_cycle;
+        total.last_cycle = stats.last_readback_cycle;
+        total.layer_cycles = total.last_cycle - total.first_cycle;
         total.weight_writes64 += stats.weight_writes64;
         total.activation_writes8 += stats.activation_writes8;
         total.feeds += stats.pair_feeds;
@@ -694,8 +764,11 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
         total.prefixes += stats.prefixes_checked;
         total.final_acc += stats.final_acc_checked;
         total.masked += stats.masked_nonzero_bytes;
-        totals[group_id] = total;
-
+        totals[layer][group_id] = total;
+        if (RESIDUAL_BLOCK) begin
+            report_block_tile();
+            return;
+        end
         if (!FULL_LAYER)
             $display("P8-F %c checked cycles=%0d valid=%0d tail=%0d",
                      group_name,stats.start_to_done,stats.valid_reads,stats.tail_reads);
@@ -712,21 +785,126 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
     task automatic compare(input string label, input int before_cycles, after_cycles);
         int saved;
         saved = before_cycles-after_cycles;
-        $display("PERF P8-F %0d tiles %s saved=%0d reduction_pct=%0.4f speedup=%0.4f",
-                 TILES,label,saved,100.0*saved/before_cycles,real'(before_cycles)/real'(after_cycles));
+        if (RESIDUAL_BLOCK)
+            $display("PERF P8-F block %s saved=%0d reduction_pct=%0.4f speedup=%0.4f",
+                     label,saved,100.0*saved/before_cycles,real'(before_cycles)/real'(after_cycles));
+        else
+            $display("PERF P8-F %0d tiles %s saved=%0d reduction_pct=%0.4f speedup=%0.4f",
+                     TILES,label,saved,100.0*saved/before_cycles,real'(before_cycles)/real'(after_cycles));
     endtask
 
     task automatic report_cycles(input int fd, input string metric, input int a, b, c);
-        $display("PERF P8-F full %s A=%0d B=%0d C=%0d saved_ab=%0d saved_bc=%0d saved_ac=%0d",
-                 metric,a,b,c,a-b,b-c,a-c);
+        if (RESIDUAL_BLOCK) begin
+            $display("PERF P8-F block %s A=%0d B=%0d C=%0d",metric,a,b,c);
+            compare("A->B",a,b);
+            compare("B->C",b,c);
+            compare("A->C",a,c);
+        end else begin
+            $display("PERF P8-F full %s A=%0d B=%0d C=%0d saved_ab=%0d saved_bc=%0d saved_ac=%0d",
+                     metric,a,b,c,a-b,b-c,a-c);
+        end
         $fdisplay(fd,"%s,%0d,%0d,%0d,%0d,%0d,%0d,%0.4f,%0.4f,%0.4f,%0.4f,%0.4f,%0.4f",
                   metric,a,b,c,a-b,b-c,a-c,100.0*(a-b)/a,100.0*(b-c)/b,100.0*(a-c)/a,
                   real'(a)/b,real'(b)/c,real'(a)/c);
     endtask
 
+    task automatic check_layer(input int l, v);
+        layer_t total;
+        total = totals[l][v];
+        if (total.tiles != TILES || total.starts != TILES || total.dones != TILES ||
+            total.valid_reads != VALID_READS || total.tail_reads != SYNC_READS-VALID_READS ||
+            total.prefixes != (CHUNKS-1)*SYNC_READS || total.final_acc != SYNC_READS ||
+            total.feeds != TILES*SEGMENTS*PAIRS_PER_SEGMENT || total.acks != TILES*SEGMENTS ||
+            total.empty_acks != (l==0 && v==2 ? TILES*(SEGMENTS-SEGMENTS/TILE) : 0) ||
+            (FULL_LAYER && total.layer_cycles <= total.sum_cycles))
+            $fatal(1,"P8-F group=%0d conv%0d incorrect layer coverage or timing",v,l+1);
+        if (RESIDUAL_BLOCK)
+            $display("P8-F block %c conv%0d first_start=%0d last_readback=%0d sum_start_to_done=%0d",
+                     8'h41+v,l+1,total.first_cycle,total.last_cycle,total.sum_cycles);
+        if (FULL_LAYER) begin
+            if (RESIDUAL_BLOCK) $write("TOTAL P8-F block %c conv%0d ",8'h41+v,l+1);
+            else $write("TOTAL P8-F full %c ",8'h41+v);
+            $display("tiles=%0d starts=%0d dones=%0d prefix_INT32=%0d final_INT32=%0d sync_reads=%0d valid_INT8=%0d tail_reads=%0d weight_writes64=%0d activation_writes8=%0d pair_FEED=%0d acks=%0d empty_acks=%0d masked_nonzero8=%0d",
+                     total.tiles,total.starts,total.dones,total.prefixes,total.final_acc,
+                     total.valid_reads+total.tail_reads,total.valid_reads,total.tail_reads,
+                     total.weight_writes64,total.activation_writes8,total.feeds,total.acks,total.empty_acks,total.masked);
+        end
+    endtask
+
+    task automatic check_block_layer;
+        layer_t total, previous_layer;
+        check_layer(layer,group_id);
+        total = totals[layer][group_id];
+        for (int idx=0; idx<PLANE; idx++) begin
+            if (layer == 0) begin
+                if (!seen[group_id][idx] || $isunknown(mid_actual[group_id][idx]))
+                    $fatal(1,"P8-F %c missing handoff at HWC index %0d",group_name,idx);
+            end else begin
+                if (!final_seen[group_id][idx] || $isunknown(final_actual[group_id][idx]))
+                    $fatal(1,"P8-F %c missing final HWC index %0d",group_name,idx);
+                if (group_id != 0 && final_actual[group_id][idx] !== final_actual[0][idx])
+                    $fatal(1,"P8-F %c final output differs from A at %0d",group_name,idx);
+                if (group_id == 2 && final_actual[2][idx] !== final_actual[1][idx])
+                    $fatal(1,"P8-F C final output differs from B at %0d",idx);
+            end
+        end
+        if (layer == 0) begin
+            if (total.first_cycle != 0) $fatal(1,"P8-F %c invalid block cycle origin",group_name);
+            $display("P8-F %c conv1 -> conv2 HWC handoff checked=%0d",group_name,PLANE);
+        end else begin
+            previous_layer = totals[0][group_id];
+            if (total.first_cycle <= previous_layer.last_cycle)
+                $fatal(1,"P8-F %c overlap between conv1 and conv2",group_name);
+            $display("P8-F %c block tiles=%0d final_INT8=%0d gap=%0d block_cycles=%0d",
+                     group_name,previous_layer.tiles+total.tiles,PLANE,
+                     total.first_cycle-previous_layer.last_cycle,total.last_cycle);
+        end
+    endtask
+
+    task automatic finish_block;
+        layer_t a1, b1, c1, a2, b2, c2;
+        int fd;
+        $fclose(csv);
+        a1 = totals[0][0];
+        b1 = totals[0][1];
+        c1 = totals[0][2];
+        a2 = totals[1][0];
+        b2 = totals[1][1];
+        c2 = totals[1][2];
+        // The previously passed conv1 run is a regression check only.
+        if (a1.sum_cycles != 47825408 || b1.sum_cycles != 33669632 || c1.sum_cycles != 24232448 ||
+            a1.layer_cycles != 47902187 || b1.layer_cycles != 33746411 || c1.layer_cycles != 24309227 ||
+            b1.sum_cycles-c1.sum_cycles != 9437184)
+            $fatal(1,"P8-F conv1 timing regression against a36b414");
+        if (a2.sum_cycles != b2.sum_cycles || b2.sum_cycles != c2.sum_cycles ||
+            a2.layer_cycles != b2.layer_cycles || b2.layer_cycles != c2.layer_cycles)
+            $fatal(1,"P8-F conv2 A/B/C timing mismatch");
+        $display("P8-F conv1 timing regression matched a36b414, B->C saved=%0d",b1.sum_cycles-c1.sum_cycles);
+        $display("P8-F conv2 A/B/C timing identical on all %0d tiles, sum=%0d span=%0d",
+                 TILES,a2.sum_cycles,a2.layer_cycles);
+        $display("P8-F final A/B/C pairwise HWC matches=%0d",PLANE);
+
+        fd = $fopen(CYCLES_REPORT,"w");
+        if (!fd) $fatal(1,"P8-F cannot create %s",CYCLES_REPORT);
+        $fdisplay(fd,"%s",{"metric,a_cycles,b_cycles,c_cycles,saved_ab,saved_bc,saved_ac,",
+                          "reduction_ab_pct,reduction_bc_pct,reduction_ac_pct,speedup_ab,speedup_bc,speedup_ac"});
+        report_cycles(fd,"conv1_sum_start_to_done",a1.sum_cycles,b1.sum_cycles,c1.sum_cycles);
+        report_cycles(fd,"conv1_first_start_to_last_readback",a1.layer_cycles,b1.layer_cycles,c1.layer_cycles);
+        report_cycles(fd,"conv2_sum_start_to_done",a2.sum_cycles,b2.sum_cycles,c2.sum_cycles);
+        report_cycles(fd,"conv2_first_start_to_last_readback",a2.layer_cycles,b2.layer_cycles,c2.layer_cycles);
+        report_cycles(fd,"conv1_last_readback_to_conv2_first_start",
+                      a2.first_cycle-a1.last_cycle,b2.first_cycle-b1.last_cycle,c2.first_cycle-c1.last_cycle);
+        report_cycles(fd,"block_sum_start_to_done",
+                      a1.sum_cycles+a2.sum_cycles,b1.sum_cycles+b2.sum_cycles,c1.sum_cycles+c2.sum_cycles);
+        report_cycles(fd,"block_first_start_to_last_readback",a2.last_cycle,b2.last_cycle,c2.last_cycle);
+        $fclose(fd);
+        $display("PASS: P8-F layer3.1 residual block 1024-tile A/B/C comparison, reports=%s,%s",REPORT,CYCLES_REPORT);
+        $finish;
+    endtask
+
     task automatic finish_comparison;
         int y, x, oc, fd, write_delta;
-        layer_t a, b, c, total;
+        layer_t a, b, c;
         bit selected;
         $fclose(csv);
         for (int idx=0; idx<PLANE; idx++) begin
@@ -739,24 +917,10 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                 if (seen[v][idx] != selected)
                     $fatal(1,"P8-F group=%0d HWC coverage mismatch at index %0d",v,idx);
         end
-        for (int v=0; v<3; v++) begin
-            total = totals[v];
-            if (total.tiles != TILES || total.starts != TILES || total.dones != TILES ||
-                total.valid_reads != VALID_READS || total.tail_reads != SYNC_READS-VALID_READS ||
-                total.prefixes != (CHUNKS-1)*SYNC_READS || total.final_acc != SYNC_READS ||
-                total.feeds != TILES*SEGMENTS*PAIRS_PER_SEGMENT || total.acks != TILES*SEGMENTS ||
-                total.empty_acks != (v==2 ? TILES*(SEGMENTS-SEGMENTS/TILE) : 0) ||
-                (FULL_LAYER && total.layer_cycles <= total.sum_cycles))
-                $fatal(1,"P8-F group=%0d incorrect layer coverage or timing",v);
-            if (FULL_LAYER)
-                $display("TOTAL P8-F full %c tiles=%0d starts=%0d dones=%0d prefix_INT32=%0d final_INT32=%0d sync_reads=%0d valid_INT8=%0d tail_reads=%0d weight_writes64=%0d activation_writes8=%0d pair_FEED=%0d acks=%0d empty_acks=%0d masked_nonzero8=%0d",
-                         8'h41+v,total.tiles,total.starts,total.dones,total.prefixes,total.final_acc,
-                         total.valid_reads+total.tail_reads,total.valid_reads,total.tail_reads,
-                         total.weight_writes64,total.activation_writes8,total.feeds,total.acks,total.empty_acks,total.masked);
-        end
-        a = totals[0];
-        b = totals[1];
-        c = totals[2];
+        for (int v=0; v<3; v++) check_layer(0,v);
+        a = totals[0][0];
+        b = totals[0][1];
+        c = totals[0][2];
         $display("TOTAL P8-F %0d tiles per group A=%0d B=%0d C=%0d valid_INT8=%0d tail_reads=%0d C_masked_nonzero8=%0d",
                  TILES,a.sum_cycles,b.sum_cycles,c.sum_cycles,c.valid_reads,c.tail_reads,c.masked);
         compare("A->B",a.sum_cycles,b.sum_cycles);
@@ -812,8 +976,8 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                 last_dispatch = $time;
                 active_tile = tile_at(id);
                 for (int lane=0; lane<LANES; lane++) begin
-                    channel_bias[lane*32+:32] = biases[active_tile.oc_base+lane];
-                    channel_multiplier[lane*32+:32] = multipliers[active_tile.oc_base+lane];
+                    channel_bias[lane*32+:32] = biases[layer*CHANNELS+active_tile.oc_base+lane];
+                    channel_multiplier[lane*32+:32] = multipliers[layer*CHANNELS+active_tile.oc_base+lane];
                 end
                 for (int m=0; m<POSITIONS; m++) cfg_valid_positions[m] = valid_m(m);
                 valid_lanes = $countones(cfg_valid_positions)*LANES;
@@ -844,6 +1008,7 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
             HOST_SKIP: begin
                 skip_wr_en = 1;
                 skip_wr_addr = 4'(addr);
+                skip_wr_data = shortcut_word(addr);
                 addr++;
                 if (addr == POSITIONS) host_state = HOST_GAP;
             end
@@ -917,13 +1082,22 @@ module p8f_layer31_8tiles_test #(parameter bit FULL_LAYER = 0) (input logic clk)
                 check_tile();
                 record_tile();
                 if (FULL_LAYER) begin
-                    // Run an entire group before changing the active DUT.
+                    // Finish a full layer before switching the schedule or group.
                     id++;
                     if (id == TILES) begin
                         rst_n = 0;
-                        if (group_id == 2) finish_comparison();
+                        if (RESIDUAL_BLOCK) check_block_layer();
                         id = 0;
-                        group_id++;
+                        if (RESIDUAL_BLOCK && layer == 0) begin
+                            layer = 1;
+                        end else begin
+                            if (group_id == 2) begin
+                                if (RESIDUAL_BLOCK) finish_block();
+                                else finish_comparison();
+                            end
+                            layer = 0;
+                            group_id++;
+                        end
                     end
                 end else begin
                     rst_n = 0;

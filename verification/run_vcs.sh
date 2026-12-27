@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n|p8f-layer31-full]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n|p8f-layer31-full|p8f-layer31-block]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -44,8 +44,14 @@ case "$test_name" in
         inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
         pass_marker="PASS: P8-D layer4.1 tile comparison:"
         ;;
-    p8f-layer31-full)
-        top=tb_p8f_layer31_conv1_full
+    p8f-layer31-full|p8f-layer31-block)
+        if [[ $test_name == p8f-layer31-block ]]; then
+            top=tb_p8f_layer31_block
+            pass_marker="PASS: P8-F layer3.1 residual block 1024-tile A/B/C comparison"
+        else
+            top=tb_p8f_layer31_conv1_full
+            pass_marker="PASS: P8-F layer3.1.conv1 full 512-tile A/B/C comparison"
+        fi
         sources+=(
             "$rtl/fpga_system_top_p8f_layer3_1_position_tile.sv"
             "$rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv"
@@ -53,7 +59,6 @@ case "$test_name" in
         )
         vectors="$repo/reference/p7f_layer3_1"
         inputs=("+P7F_LAYER31_DATA_DIR=$vectors")
-        pass_marker="PASS: P8-F layer3.1.conv1 full 512-tile A/B/C comparison"
         for path in "${sources[@]}" "$tb/$top.sv" "$vectors/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem; do
             if [[ ! -s "$path" ]]; then
                 echo "Missing or empty P8-F input: $path" >&2
@@ -242,6 +247,99 @@ if [[ $test_name == p8f-layer31-full ]]; then
         echo "Incomplete P8-F CSV output in $run_dir" >&2
         exit 1
     fi
+elif [[ $test_name == p8f-layer31-block ]]; then
+    tiles=p8f_layer31_block.csv
+    cycles=p8f_layer31_block_cycles.csv
+    # Reconstruct every summary metric from the group-relative Tile timestamps.
+    if [[ ! -s $tiles || ! -s $cycles ]] || ! awk -F, '
+        function fail(reason) {
+            print FILENAME ":" FNR ": " reason > "/dev/stderr"
+            exit 1
+        }
+        function abs(x) { return x < 0 ? -x : x }
+        BEGIN {
+            split("conv1_sum_start_to_done conv1_first_start_to_last_readback conv2_sum_start_to_done conv2_first_start_to_last_readback conv1_last_readback_to_conv2_first_start block_sum_start_to_done block_first_start_to_last_readback", names, " ")
+        }
+        NR == FNR {
+            if (FNR == 1) {
+                if ($0 != "group,layer,tile,origin_y,origin_x,oc_base,start_cycle,start_to_done,last_readback_cycle,weight_writes64,activation_writes8,pad_write8,pad_feed8,pair_FEED,empty_acks,masked_nonzero8,prefix_int32,final_int32,sync_reads,valid_reads,tail_reads")
+                    fail("invalid Tile header")
+                next
+            }
+            if (NF != 21 || FNR > 3073) fail("invalid Tile row")
+            for (i=3; i<=21; i++) if ($i !~ /^[0-9]+$/) fail("invalid Tile field")
+            n = FNR-2
+            g = int(n/1024)+1
+            l = int(n/512)%2+1
+            t = n%512
+            y = int(t/128)*4
+            x = int(t/32)%4*4
+            if ($1 != substr("ABC",g,1) || $2 != "conv" l || $3 != t ||
+                $4 != y || $5 != x || $6 != t%32*8) fail("Tile order or coordinates")
+            valid = (y == 12 ? 2 : 4)*(x == 12 ? 2 : 4)*8
+            joint = l == 1 && g == 3
+            # In-image 3x3 taps per axis for origins 0, 4, 8, 12.
+            taps_y = y == 12 ? 5 : (y == 0 ? 11 : 12)
+            taps_x = x == 12 ? 5 : (x == 0 ? 11 : 12)
+            pad_feed = (144-taps_y*taps_x)*256
+            # C loads a shared 3x6 window, including overlap at invalid centers.
+            pad_write = joint ? (72-(taps_y+(y==12))*(x==12 ? 3 : (x==0 ? 5 : 6)))*256 : pad_feed
+            if ($10 != (l == 1 && g > 1 ? 9216 : 36864) || $11 != (joint ? 18432 : 36864) ||
+                $12 != pad_write || $13 != pad_feed || $14 != 18432 || $15 != (joint ? 48 : 0) ||
+                $16 > $13 || ($16 > 0) != (joint && valid < 128) ||
+                $17 != 384 || $18 != 128 || $19 != 128 ||
+                $20 != valid || $21 != 128-valid) fail("Tile coverage")
+            if ($8 == 0 || $9 <= $7+$8 || (n%1024 == 0 ? $7 != 0 : $7 <= last[g]))
+                fail("Tile timing")
+            if (t == 0) {
+                first[g,l] = $7
+                if (l == 2) value[5,g] = $7-last[g]
+            }
+            last[g] = $9
+            value[2*l-1,g] += $8
+            value[2*l,g] = $9-first[g,l]
+            if (l == 2) {
+                if (g == 1) {
+                    duration[t] = $8
+                    span[t] = $9-$7
+                } else if (duration[t] != $8 || span[t] != $9-$7) fail("conv2 timing mismatch")
+            }
+            if (t == 511 && l == 2) {
+                value[6,g] = value[1,g]+value[3,g]
+                value[7,g] = $9
+                if (value[3,g] != value[3,1] || value[4,g] != value[4,1]) fail("conv2 totals mismatch")
+            }
+            rows++
+            next
+        }
+        FNR == 1 {
+            if (rows != 3072) fail("expected 3072 Tile rows")
+            if ($0 != "metric,a_cycles,b_cycles,c_cycles,saved_ab,saved_bc,saved_ac,reduction_ab_pct,reduction_bc_pct,reduction_ac_pct,speedup_ab,speedup_bc,speedup_ac")
+                fail("invalid cycle header")
+            next
+        }
+        {
+            m = FNR-1
+            if (NF != 13 || m > 7 || $1 != names[m]) fail("cycle metric or field count")
+            for (i=2; i<=7; i++) if ($i !~ /^-?[0-9]+$/) fail("invalid cycle count")
+            for (i=8; i<=13; i++) if ($i !~ /^-?[0-9]+[.][0-9]+$/) fail("invalid cycle ratio")
+            for (g=1; g<=3; g++) if ($(g+1) != value[m,g]) fail("cycle totals differ from Tile data")
+            for (i=1; i<=3; i++) {
+                a = i == 2 ? $3 : $2
+                b = i == 1 ? $3 : $4
+                if ($(4+i) != a-b || abs($(7+i)-100*(a-b)/a) > 0.000051 ||
+                    abs($(10+i)-a/b) > 0.000051) fail("savings, reduction or speedup mismatch")
+            }
+        }
+        END { if (FNR != 8) fail("expected 7 cycle metrics") }
+    ' "$tiles" "$cycles"; then
+        echo "Incomplete or inconsistent P8-F block CSV output in $run_dir" >&2
+        exit 1
+    fi
+    echo "P8-F block CSV verified (3072 Tiles, 7 cycle metrics)"
+fi
+
+if [[ $test_name == p8f-layer31-full || $test_name == p8f-layer31-block ]]; then
     echo "Tile report: $run_dir/$tiles"
     echo "Cycle report: $run_dir/$cycles"
 fi
