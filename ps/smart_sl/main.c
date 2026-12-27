@@ -130,7 +130,7 @@ static int run_schedule(volatile struct report *out, uint32_t stall_at)
     return 0;
 }
 
-void p9b_main(void)
+void board_main(void)
 {
     volatile struct report *const out = (volatile struct report *)0x20000u;
     const uint32_t stall_at = out->state;

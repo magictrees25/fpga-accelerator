@@ -6,5 +6,5 @@
 _start:
     cpsid if
     ldr sp, =0x0002fff0
-    bl p9b_main
+    bl board_main
 1:  b 1b

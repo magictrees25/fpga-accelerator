@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 // One outstanding transaction. AXI write address and data can arrive in either order.
-module p9b_axi_tile (
+module p9b_axi_tile #(parameter integer DDR_INPUT = 0) (
     (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET aresetn" *)
     input logic aclk,
     (* X_INTERFACE_PARAMETER = "POLARITY ACTIVE_LOW" *)
@@ -36,7 +36,9 @@ module p9b_axi_tile (
     logic [3:0] strobe;
     logic reg_ready, reg_error;
     logic [31:0] reg_rdata;
-    logic skip_ready, busy, done;
+    logic skip_ready, busy, done, start_pending;
+    logic [14:0] input_count;
+    logic input_ready;
     wire available = !waiting && !s_axi_bvalid && !s_axi_rvalid;
     assign s_axi_awready = available && !have_aw;
     assign s_axi_wready = available && !have_w;
@@ -44,10 +46,16 @@ module p9b_axi_tile (
 
     // 0x018 selects a one-based stall target (0 disables it).
     // 0x01c identifies the image and 0x060 reports the actual core transactions.
-    wire diagnostic = address == 16'h018 || address == 16'h01c || address == 16'h060;
+    // P9C writes a packed Tile at 0x064. Reading it returns the accepted word count.
+    wire stream = DDR_INPUT && address == 16'h064;
+    wire diagnostic = address == 16'h018 || address == 16'h01c || address == 16'h060 || stream;
     wire unsupported = (address == 16'h00c || address == 16'h010) ? (data != 0 && data != 4) :
                        (address == 16'h014 && data != 0 && data != 504);
-    wire invalid = address[15:10] != 0 || (writing && (strobe != 4'hf || unsupported));
+    wire stream_error = stream && (busy || start_pending || input_ready);
+    wire missing_input = DDR_INPUT && address == 16'h000 && !input_ready;
+    wire invalid = address[15:10] != 0 ||
+                   (writing && (strobe != 4'hf || unsupported || stream_error || missing_input));
+    wire input_wr = waiting && writing && stream && !invalid;
     wire reg_req = waiting && !invalid && !diagnostic;
     always_ff @(posedge aclk or negedge aresetn) begin
         if (!aresetn) begin
@@ -91,14 +99,15 @@ module p9b_axi_tile (
                 if (writing) begin
                     s_axi_bvalid <= 1;
                     s_axi_bresp <= 0;
-                    if (invalid || (diagnostic && (address != 16'h018 || busy || starts != 0 || data > 8)) ||
+                    if (invalid || (diagnostic && !stream && (address != 16'h018 || busy || starts != 0 || data > 8)) ||
                         (!diagnostic && reg_error))
                         s_axi_bresp <= 2'b10;
-                    else if (diagnostic) stall_at <= data[7:0];
+                    else if (address == 16'h018) stall_at <= data[7:0];
                 end else begin
                     s_axi_rvalid <= 1;
                     s_axi_rresp <= (invalid || (!diagnostic && reg_error)) ? 2'b10 : 2'b00;
-                    if (address == 16'h01c) s_axi_rdata <= 32'h50394231;
+                    if (address == 16'h01c) s_axi_rdata <= DDR_INPUT ? 32'h50394331 : 32'h50394231;
+                    else if (stream) s_axi_rdata <= {17'd0, input_count};
                     else if (address == 16'h018) s_axi_rdata <= {24'd0, stall_at};
                     else if (address == 16'h060) s_axi_rdata <= {result_reads, completions, starts};
                     else s_axi_rdata <= reg_rdata;
@@ -107,7 +116,7 @@ module p9b_axi_tile (
         end
     end
 
-    logic start, start_pending, tile_start, load_req, load_weight_req, load_done, any_overflow;
+    logic start, tile_start, load_req, load_weight_req, load_done, any_overflow;
     logic [1:0] cfg_mode;
     logic [2:0] tile_origin_y, tile_origin_x;
     logic [8:0] tile_channel_base;
@@ -153,6 +162,6 @@ module p9b_axi_tile (
         .tile_rd_addr(out_rd_addr), .tile_rd_lane(out_rd_lane_sel),
         .tile_rd_valid(out_rd_valid), .tile_rd_lane_valid(out_rd_lane_valid), .tile_rd_data(out_rd_data)
     );
-    p9b_fixture_loader loader (.*);
+    p9b_fixture_loader #(.DDR_INPUT(DDR_INPUT)) loader (.input_data(data), .*);
     fpga_system_top_p8c_layer4_0_block_tile dut (.*);
 endmodule

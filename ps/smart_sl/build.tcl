@@ -1,8 +1,12 @@
-# P9B eight-Tile schedule on Smart ZYNQ SL v1.2. The ARM image is linked into OCM.
+# Smart ZYNQ SL v1.2. Both ARM images run from OCM.
 set root [file normalize [lindex $argv 0]]
 set build [pwd]
+set stage [lindex $argv 1]
+if {$stage eq ""} {set stage p9b}
+if {$stage ni {p9b p9c}} {error "Unknown stage $stage"}
+set use_ddr [expr {$stage eq "p9c"}]
 set part xc7z020clg484-1
-create_project p9b [file join $build vivado] -part $part
+create_project $stage [file join $build vivado] -part $part
 set_property target_language Verilog [current_project]
 set sv {pkg_accelerator sync_fmap_bram sync_weight_bram conv_activation_bram_shared_p5
         conv_weight_bram_reader_p5_shared mac_unit systolic_array_p2 k_tile_controller_p2
@@ -14,8 +18,12 @@ foreach name {p9b_fixture_loader p9b_axi_tile} {
     add_files -norecurse [file join $root ps smart_sl $name.sv]
 }
 add_files -norecurse [file join $root ps smart_sl p9b_axi_bridge.v]
-foreach file {p9b_activation.mem p9b_weights.mem p9b_skip.mem} {
-    add_files -norecurse [file join $build $file]
+if {$use_ddr} {
+    add_files -norecurse [file join $root ps smart_sl p9c input_buffer.sv]
+} else {
+    foreach file {p9b_activation.mem p9b_weights.mem p9b_skip.mem} {
+        add_files -norecurse [file join $build $file]
+    }
 }
 create_bd_design system
 create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7:5.5 ps7
@@ -24,8 +32,11 @@ set_property -dict [list CONFIG.PCW_CRYSTAL_PERIPHERAL_FREQMHZ {33.333333} \
     CONFIG.PCW_EN_CLK0_PORT {1} CONFIG.PCW_EN_RST0_PORT {1} \
     CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ {50}] [get_bd_cells ps7]
 make_bd_intf_pins_external [get_bd_intf_pins ps7/FIXED_IO]
-if {[llength [get_bd_intf_pins -quiet ps7/DDR]]} {
-    error "PS7 DDR interface is enabled. This design must run from OCM."
+if {$use_ddr} {
+    source [file join $root ps smart_sl p9c ddr.tcl]
+    make_bd_intf_pins_external [get_bd_intf_pins ps7/DDR]
+} elseif {[llength [get_bd_intf_pins -quiet ps7/DDR]]} {
+    error "P9B expects DDR to be disabled."
 }
 create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect:2.1 axi
 set_property -dict [list CONFIG.NUM_SI {1} CONFIG.NUM_MI {1}] [get_bd_cells axi]
@@ -35,6 +46,7 @@ foreach {name value} {high 1 low 0} {
     set_property CONFIG.CONST_VAL $value [get_bd_cells $name]
 }
 create_bd_cell -type module -reference p9b_axi_bridge tile
+if {$use_ddr} {set_property CONFIG.DDR_INPUT 1 [get_bd_cells tile]}
 connect_bd_intf_net [get_bd_intf_pins ps7/M_AXI_GP0] [get_bd_intf_pins axi/S00_AXI]
 connect_bd_intf_net [get_bd_intf_pins axi/M00_AXI] [get_bd_intf_pins tile/S_AXI]
 connect_bd_net [get_bd_pins ps7/FCLK_CLK0] [get_bd_pins ps7/M_AXI_GP0_ACLK] \
@@ -64,7 +76,14 @@ generate_target all $bd
 add_files -norecurse [make_wrapper -files $bd -top]
 set_property top system_wrapper [current_fileset]
 update_compile_order -fileset sources_1
-puts "P9B: PS7 OCM, FCLK0=[get_property CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ [get_bd_cells ps7]] MHz"
+if {$use_ddr} {
+    foreach {key expected} {PCW_UIPARAM_DDR_BUS_WIDTH {16 Bit} PCW_UIPARAM_DDR_ROW_ADDR_COUNT 15
+                            PCW_UIPARAM_DDR_COL_ADDR_COUNT 10 PCW_UIPARAM_DDR_BANK_ADDR_COUNT 3} {
+        if {[get_property CONFIG.$key [get_bd_cells ps7]] ne $expected} {error "Unexpected $key"}
+    }
+    if {[get_property CONFIG.DDR_INPUT [get_bd_cells tile]] != 1} {error "DDR input disabled"}
+}
+puts "$stage: PS7 OCM, FCLK0=[get_property CONFIG.PCW_ACT_FPGA0_PERIPHERAL_FREQMHZ [get_bd_cells ps7]] MHz"
 launch_runs impl_1 -to_step write_bitstream -jobs 4
 wait_on_run impl_1
 if {[get_property PROGRESS [get_runs impl_1]] ne "100%"} {error "Implementation failed"}
@@ -79,8 +98,8 @@ foreach type {max min} {
     set path [get_timing_paths -delay_type $type -max_paths 1]
     if {[llength $path] != 1 || [get_property SLACK $path] < 0} {error "Timing failed for $type"}
 }
-file copy -force [file join [get_property DIRECTORY [get_runs impl_1]] system_wrapper.bit] [file join $build p9b.bit]
-write_hw_platform -fixed -include_bit -force -file [file join $build p9b.xsa]
-file copy -force [file join $build vivado p9b.gen sources_1 bd system ip system_ps7_0 ps7_init.tcl] \
+file copy -force [file join [get_property DIRECTORY [get_runs impl_1]] system_wrapper.bit] [file join $build $stage.bit]
+write_hw_platform -fixed -include_bit -force -file [file join $build $stage.xsa]
+file copy -force [file join $build vivado $stage.gen sources_1 bd system ip system_ps7_0 ps7_init.tcl] \
     [file join $build ps7_init.tcl]
-puts "P9B implementation complete"
+puts "$stage implementation complete"

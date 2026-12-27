@@ -1,7 +1,11 @@
 `timescale 1ns / 1ps
 
-// Four spatial tiles share two sets of weights. Each channel group has its own shortcut.
-module p9b_fixture_loader (
+// Shared P8C loading sequence. Select the PS staging buffer or the P9B ROMs.
+module p9b_fixture_loader #(parameter integer DDR_INPUT = 0) (
+    input logic input_wr,
+    input logic [31:0] input_data,
+    output logic [14:0] input_count,
+    output logic input_ready,
     input logic clk, rst_n, stall, tile_start,
     input logic [2:0] tile_origin_y, tile_origin_x,
     input logic [8:0] tile_channel_base,
@@ -21,18 +25,8 @@ module p9b_fixture_loader (
     // The board wrapper accepts only origins 0/4 and channel bases 0/504.
     wire [1:0] spatial = {tile_origin_y[2], tile_origin_x[2]};
     wire group_sel = tile_channel_base[8];
-    (* rom_style = "block" *) logic [7:0] activations [0:4*16*8*K-1];
-    (* rom_style = "block" *) logic [63:0] weights [0:2*8*K-1];
-    logic [255:0] residuals [0:4*2*16-1];
-    initial begin
-        $readmemh("p9b_activation.mem", activations);
-        $readmemh("p9b_weights.mem", weights);
-        $readmemh("p9b_skip.mem", residuals);
-    end
-
     // Prepare all 16 signed shortcut words for every accepted control write.
     assign skip_wr_en = !skip_ready;
-    assign skip_wr_data = residuals[{spatial, group_sel, skip_wr_addr}];
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             skip_wr_addr <= 0;
@@ -54,9 +48,26 @@ module p9b_fixture_loader (
 
     // Synchronous ROM read. The delayed enables and address refer to the
     // same word as the data registered on this edge.
-    always_ff @(posedge clk) begin
-        if (state == ACT) fmap_wr_data <= activations[act_address];
-        if (state == WEIGHT) weight_wr_data <= weights[weight_address];
+    if (DDR_INPUT) begin : ps_data
+        p9c_input_buffer buffer (
+            .act_address(act_address[16:0]), .weight_address(weight_address[12:0]), .*
+        );
+    end else begin : fixed_data
+        (* rom_style = "block" *) logic [7:0] activations [0:4*16*8*K-1];
+        (* rom_style = "block" *) logic [63:0] weights [0:2*8*K-1];
+        logic [255:0] residuals [0:4*2*16-1];
+        initial begin
+            $readmemh("p9b_activation.mem", activations);
+            $readmemh("p9b_weights.mem", weights);
+            $readmemh("p9b_skip.mem", residuals);
+        end
+        assign input_count = 0;
+        assign input_ready = 1;
+        assign skip_wr_data = residuals[{spatial, group_sel, skip_wr_addr}];
+        always_ff @(posedge clk) begin
+            if (state == ACT) fmap_wr_data <= activations[act_address];
+            if (state == WEIGHT) weight_wr_data <= weights[weight_address];
+        end
     end
     assign load_done = (state == ACK);
 

@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 // One outstanding transaction. AXI write address and data can arrive in either order.
-module p9b_axi_bridge (
+module p9b_axi_bridge #(parameter integer DDR_INPUT = 0) (
     (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF s_axi, ASSOCIATED_RESET aresetn, FREQ_HZ 50000000" *)
     input wire aclk,
     (* X_INTERFACE_PARAMETER = "POLARITY ACTIVE_LOW" *)
@@ -27,7 +27,7 @@ module p9b_axi_bridge (
     output wire s_axi_rvalid,
     input wire s_axi_rready
 );
-    p9b_axi_tile tile (
+    p9b_axi_tile #(.DDR_INPUT(DDR_INPUT)) tile (
         .aclk(aclk),
         .aresetn(aresetn),
         .s_axi_awaddr(s_axi_awaddr),
