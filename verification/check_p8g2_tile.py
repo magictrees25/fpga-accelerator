@@ -43,7 +43,8 @@ def read_vectors(folder):
             require(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == desc["sha256"],
                     f"{name} hash mismatch")
         if desc["bits"] == 8:
-            arr = bytes.fromhex(raw.decode("ascii"))
+            # Python 3.6 fromhex accepts spaces, but the P7-F vectors use CRLF.
+            arr = bytes.fromhex(" ".join(raw.decode("ascii").split()))
         else:
             arr = [signed(int(s, 16), 32) for s in raw.split()]
         require(len(arr) == desc["elements"], f"{name} size mismatch")

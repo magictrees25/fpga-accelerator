@@ -1,0 +1,7 @@
+MODEL reuse_1x4 tiles=512 valid=50176 tail=15360 activation_writes8=9437184 sum_start_to_done=24232448 first_start_to_last_readback=24309227
+MODEL reuse_2x2 tiles=512 valid=50176 tail=15360 activation_writes8=8388608 sum_start_to_done=23183872 first_start_to_last_readback=23260651
+MEASURED sum_start_to_done 1x4=24232448 2x2=23183872 saved_cycles=1048576 reduction=4.327157% speedup=1.045229x
+MEASURED first_start_to_last_readback 1x4=24309227 2x2=23260651 saved_cycles=1048576 reduction=4.313490% speedup=1.045079x
+MEASURED saved_bytes=1048576 compute_extra_cost=0 span_extra_cost=0
+CSV OK: 1024 Tiles, 65536 segments, 131072 reads, 50176 matching HWC values
+PASS: P8-G5 VCS log and all four CSV files verified

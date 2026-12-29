@@ -1,0 +1,199 @@
+{
+    "Modules": {
+        "p8f_layer31_tile_perf": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "...MASTER...": {},
+        "conv_weight_bram_reader_p5_shared_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "output_bram": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "std": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "pkg_accelerator": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "k_tile_controller_p2": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "mac_unit": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "systolic_array_p2_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8f_layer31_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_branch_p8b": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_p8g5_layer31_conv1_full": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        }
+    },
+    "CompUnits": {
+        "DKrtK_d": {
+            "mod": "conv_weight_bram_reader_p5_shared_0000",
+            "out": "DKrtK_d.o",
+            "bytes": 26259,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "amcQw_d": {
+            "mod": "...MASTER...",
+            "out": "objs/amcQw_d.o",
+            "bytes": 7909,
+            "mode": 4,
+            "checksum": 0
+        },
+        "LYFV1_d": {
+            "mod": "tb_p8g5_layer31_conv1_full",
+            "out": "LYFV1_d.o",
+            "bytes": 360514,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "reYIK_d": {
+            "mod": "std",
+            "out": "reYIK_d.o",
+            "bytes": 32494,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "F5rUV_d": {
+            "mod": "pkg_accelerator",
+            "out": "F5rUV_d.o",
+            "bytes": 10326,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "H9k27_d": {
+            "mod": "mac_unit",
+            "out": "H9k27_d.o",
+            "bytes": 13667,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "j1U7Q_d": {
+            "mod": "systolic_array_p2_0000",
+            "out": "j1U7Q_d.o",
+            "bytes": 150035,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "UxFaQ_d": {
+            "mod": "p8f_layer31_tile_perf",
+            "out": "UxFaQ_d.o",
+            "bytes": 9353,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "NCLat_d": {
+            "mod": "k_tile_controller_p2",
+            "out": "NCLat_d.o",
+            "bytes": 24108,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "bHEap_d": {
+            "mod": "output_bram",
+            "out": "bHEap_d.o",
+            "bytes": 12381,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "LrI8t_d": {
+            "mod": "requant_branch_p8b",
+            "out": "LrI8t_d.o",
+            "bytes": 18444,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        },
+        "vaWCD_d": {
+            "mod": "p8f_layer31_fixture",
+            "out": "vaWCD_d.o",
+            "bytes": 21038,
+            "mode": 4,
+            "checksum": 0,
+            "archive": "archive.0/_185556_archive_1.a"
+        }
+    },
+    "reusePaths": {},
+    "ObjArchives": [
+        {
+            "size": 678619,
+            "archive": "archive.0/_185556_archive_1.a",
+            "objects": [
+                [
+                    "reYIK_d.o",
+                    32494
+                ],
+                [
+                    "F5rUV_d.o",
+                    10326
+                ],
+                [
+                    "DKrtK_d.o",
+                    26259
+                ],
+                [
+                    "H9k27_d.o",
+                    13667
+                ],
+                [
+                    "j1U7Q_d.o",
+                    150035
+                ],
+                [
+                    "NCLat_d.o",
+                    24108
+                ],
+                [
+                    "bHEap_d.o",
+                    12381
+                ],
+                [
+                    "LrI8t_d.o",
+                    18444
+                ],
+                [
+                    "vaWCD_d.o",
+                    21038
+                ],
+                [
+                    "UxFaQ_d.o",
+                    9353
+                ],
+                [
+                    "LYFV1_d.o",
+                    360514
+                ]
+            ]
+        }
+    ]
+}
