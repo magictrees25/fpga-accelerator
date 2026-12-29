@@ -1,4 +1,4 @@
-"""P8-G2 conv1 single-Tile model and read-only XSim CSV verification."""
+"""Layer3.1.conv1 single-Tile model and read-only XSim CSV verification."""
 import argparse
 import csv
 import hashlib
@@ -144,8 +144,8 @@ def prediction(counts):
     return dict(zip(PHASES, (load, SEGMENTS, 303*SEGMENTS, 16, 80)))
 
 
-def tables(file, n):
-    rows = {(case, name): [] for case in CASES for name in ORDER}
+def tables(file, n, cases=CASES):
+    rows = {(case, name): [] for case in cases for name in ORDER}
     with file.open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             case = tuple(int(row[k]) for k in ("origin_y", "origin_x", "oc_base"))
@@ -162,12 +162,12 @@ def compare_counts(row, expected, label):
                 f"{label}: {col}={row.get(col)}, expected {want}")
 
 
-def check_results(folder, models):
-    perf = tables(folder/"p8g2_tile_perf.csv", 1)
-    trace = tables(folder/"p8g2_segments.csv", SEGMENTS)
-    reads = tables(folder/"p8g2_readback.csv", 16*LANES)
+def check_results(folder, models, cases=CASES, prefix="p8g2"):
+    perf = tables(folder/f"{prefix}_tile_perf.csv", 1, cases)
+    trace = tables(folder/f"{prefix}_segments.csv", SEGMENTS, cases)
+    reads = tables(folder/f"{prefix}_readback.csv", 16*LANES, cases)
     timing_ok = True
-    for case in CASES:
+    for case in cases:
         times = []
         for name in ORDER:
             key = (case, name)
@@ -195,18 +195,19 @@ def check_results(folder, models):
         raise SystemExit("REVIEW: phase timing differs from the model.")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(cases=CASES, prefix="p8g2"):
+    parser = argparse.ArgumentParser(description=f"{prefix.upper()} {__doc__}")
     parser.add_argument("--reference", type=Path, default=DEFAULT)
     parser.add_argument("--results", type=Path, help="Directory containing the three measured XSim CSVs")
     args = parser.parse_args()
     data = read_vectors(args.reference)
     models = {}
-    for case in CASES:
+    for case in cases:
         for name in ORDER:
             models[case, name] = run(data, case, name)
             counts = models[case, name][0]
             print(f"{case} {name} model only: cycles={sum(prediction(counts).values())}, "
+                  f"activation_writes8={counts['activation_writes8']}, "
                   f"pad_write8={counts['pad_write8']}, pad_feed8={counts['pad_feed8']}, "
                   f"masked_nonzero8={counts['masked_nonzero8']}, valid/tail={counts['valid_reads']}/{counts['tail_reads']}")
         a, b = (models[case, name] for name in ORDER)
@@ -215,7 +216,7 @@ def main():
             require(a[0][field] == b[0][field], f"{case}: {field} differs")
     print("Software check OK. No RTL simulated.")
     if args.results:
-        check_results(args.results, models)
+        check_results(args.results, models, cases, prefix)
 
 
 if __name__ == "__main__":

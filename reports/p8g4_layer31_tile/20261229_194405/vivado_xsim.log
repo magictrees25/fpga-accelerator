@@ -1,0 +1,83 @@
+P8-G4 project: D:/resnetcnn/experiments/p8g_tile/P8G4/verification_results/p8g4_layer31_tile.sim/p8g4_layer31_tile.xpr
+P8-G4 design top: fpga_system_top_p8g1_layer3_1_reuse2x2_tile
+P8-G4 simulation: sim_p8g4_layer31_tile (tb_p8g4_layer31_tile_perf)
+P8-G4 vectors: D:/resnetcnn/experiments/p8g_tile/P8G4/reference/p7f_layer3_1
+Results: D:/resnetcnn/experiments/p8g_tile/P8G4/verification_results/p8g4_layer31_tile.sim/p8g4_layer31_tile.sim/sim_p8g4_layer31_tile/behav/xsim
+sim_p8g4_layer31_tile
+update_compile_order -fileset sources_1
+launch_simulation -simset sim_p8g4_layer31_tile -mode behavioral
+Command: launch_simulation  -simset sim_p8g4_layer31_tile -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'tb_p8g4_layer31_tile_perf'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'D:/resnetcnn/experiments/p8g_tile/P8G4/verification_results/p8g4_layer31_tile.sim/p8g4_layer31_tile.sim/sim_p8g4_layer31_tile/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_p8g4_layer31_tile'
+INFO: [SIM-utils-72] Using boost library from 'D:/Xilinx/Vivado/2023.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_p8g4_layer31_tile_perf' in fileset 'sim_p8g4_layer31_tile'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_p8g4_layer31_tile'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'D:/resnetcnn/experiments/p8g_tile/P8G4/verification_results/p8g4_layer31_tile.sim/p8g4_layer31_tile.sim/sim_p8g4_layer31_tile/behav/xsim'
+"xvlog --incr --relax -L uvm -prj tb_p8g4_layer31_tile_perf_vlog.prj"
+ECHO 处于关闭状态。
+ECHO 处于关闭状态。
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'D:/resnetcnn/experiments/p8g_tile/P8G4/verification_results/p8g4_layer31_tile.sim/p8g4_layer31_tile.sim/sim_p8g4_layer31_tile/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_p8g4_layer31_tile_perf_behav xil_defaultlib.tb_p8g4_layer31_tile_perf xil_defaultlib.glbl -log elaborate.log"
+ECHO 处于关闭状态。
+ECHO 处于关闭状态。
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_p8g4_layer31_tile_perf_behav xil_defaultlib.tb_p8g4_layer31_tile_perf xil_defaultlib.glbl -log elaborate.log
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+INFO: [USF-XSim-69] 'elaborate' step finished in '1' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'D:/resnetcnn/experiments/p8g_tile/P8G4/verification_results/p8g4_layer31_tile.sim/p8g4_layer31_tile.sim/sim_p8g4_layer31_tile/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_p8g4_layer31_tile_perf_behav -key {Behavioral:sim_p8g4_layer31_tile:Functional:tb_p8g4_layer31_tile_perf} -tclbatch {tb_p8g4_layer31_tile_perf.tcl} -log {simulate.log} -testplusarg "P7F_LAYER31_DATA_DIR=D:/resnetcnn/experiments/p8g_tile/P8G4/reference/p7f_layer3_1""
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_p8g4_layer31_tile_perf.tcl
+# set curr_wave [current_wave_config]
+# if { [string length $curr_wave] == 0 } {
+#   if { [llength [get_objects]] > 0} {
+#     add_wave /
+#     set_property needs_save false [current_wave_config]
+#   } else {
+#      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+#   }
+# }
+WARNING: [Simtcl 6-168] No object found for the given pattern.
+WARNING: [Add_Wave-1] No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console.
+# run 0ns
+P8-G4 vectors=D:/resnetcnn/experiments/p8g_tile/P8G4/reference/p7f_layer3_1
+P8-G4 tail reference oc_base=0 lanes=0,2,0,2,18,15,0,29
+P8-G4 layer3.1.conv1 origin=(12,12) oc_base=0 mask=0033
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_p8g4_layer31_tile_perf_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 0ns
+restart
+INFO: [Wavedata 42-604] Simulation restarted
+run all
+P8-G4 vectors=D:/resnetcnn/experiments/p8g_tile/P8G4/reference/p7f_layer3_1
+P8-G4 tail reference oc_base=0 lanes=0,2,0,2,18,15,0,29
+P8-G4 layer3.1.conv1 origin=(12,12) oc_base=0 mask=0033
+P8-G4 reuse_1x4 cycles=47329 act=18432 pad_write=13824 pad_feed=30464 masked_nonzero=1321 valid=32 tail=96
+P8-G4 reuse_1x4 LOAD=27777 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80
+P8-G4 reuse_2x2 cycles=45281 act=16384 pad_write=12288 pad_feed=30464 masked_nonzero=1321 valid=32 tail=96
+P8-G4 reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80
+PERF P8-G4 measured saved_bytes=2048 saved_cycles=2048 extra_cost=0
+P8-G4 tail reference oc_base=248 lanes=21,3,0,5,0,0,20,0
+P8-G4 layer3.1.conv1 origin=(12,12) oc_base=248 mask=0033
+P8-G4 reuse_1x4 cycles=47329 act=18432 pad_write=13824 pad_feed=30464 masked_nonzero=1321 valid=32 tail=96
+P8-G4 reuse_1x4 LOAD=27777 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80
+P8-G4 reuse_2x2 cycles=45281 act=16384 pad_write=12288 pad_feed=30464 masked_nonzero=1321 valid=32 tail=96
+P8-G4 reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80
+PERF P8-G4 measured saved_bytes=2048 saved_cycles=2048 extra_cost=0
+PASS: P8-G4 layer3.1.conv1 two bottom-right Tile comparisons
+$finish called at time : 1858320 ns : File "D:/resnetcnn/experiments/p8g_tile/P8G4/tb/tb_p8g2_layer31_tile_perf.sv" Line 139
+run: Time (s): cpu = 00:00:02 ; elapsed = 00:00:07 . Memory (MB): peak = 1331.641 ; gain = 0.000

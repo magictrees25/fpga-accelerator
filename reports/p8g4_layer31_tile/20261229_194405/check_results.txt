@@ -1,0 +1,12 @@
+(12, 12, 0) reuse_1x4 model only: cycles=47329, activation_writes8=18432, pad_write8=13824, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+(12, 12, 0) reuse_2x2 model only: cycles=45281, activation_writes8=16384, pad_write8=12288, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+(12, 12, 248) reuse_1x4 model only: cycles=47329, activation_writes8=18432, pad_write8=13824, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+(12, 12, 248) reuse_2x2 model only: cycles=45281, activation_writes8=16384, pad_write8=12288, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+Software check OK. No RTL simulated.
+((12, 12, 0), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((12, 12, 0), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(12, 12, 0): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+((12, 12, 248), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((12, 12, 248), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(12, 12, 248): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+CSV counts, schedules and outputs OK. Check the XSim PASS log separately.
