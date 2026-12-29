@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n|p8f-layer31-full|p8f-layer31-block|p8f-layer31-conv2-8tiles|p8f-layer31-conv2-block]"
+    echo "Usage: bash verification/${BASH_SOURCE[0]##*/} [smoke|p8bc-p7n|p8bc-p7o|p8d-layer41|p8cd-p7n|p8cd-p7o|p8e-layer41-full|p8e-layer41-block|p8de-p7n|p8f-layer31-full|p8f-layer31-block|p8f-layer31-conv2-8tiles|p8f-layer31-conv2-block|p8g5-layer31-full]"
 }
 if (( $# > 1 )); then
     usage >&2
@@ -44,30 +44,42 @@ case "$test_name" in
         inputs=("+P7H_LAYER41_DATA_DIR=$repo/reference/p7h_layer4_1")
         pass_marker="PASS: P8-D layer4.1 tile comparison:"
         ;;
-    p8f-layer31-full|p8f-layer31-block|p8f-layer31-conv2-8tiles|p8f-layer31-conv2-block)
-        if [[ $test_name == p8f-layer31-block ]]; then
-            top=tb_p8f_layer31_block
-            pass_marker="PASS: P8-F layer3.1 residual block 1024-tile A/B/C comparison"
-        elif [[ $test_name == p8f-layer31-conv2-block ]]; then
-            top=tb_p8f_layer31_conv2_block
-            pass_marker="PASS: P8-F layer3.1 residual block 1024-tile C/A C/B C/C comparison"
-        elif [[ $test_name == p8f-layer31-conv2-8tiles ]]; then
-            top=tb_p8f_layer31_conv2_8tiles
-            pass_marker="PASS: P8-F layer3.1.conv2 8-tile A/B/C comparison"
-        else
-            top=tb_p8f_layer31_conv1_full
-            pass_marker="PASS: P8-F layer3.1.conv1 full 512-tile A/B/C comparison"
-        fi
+    p8g5-layer31-full|p8f-layer31-full|p8f-layer31-block|p8f-layer31-conv2-8tiles|p8f-layer31-conv2-block)
         sources+=(
             "$rtl/fpga_system_top_p8f_layer3_1_position_tile.sv"
             "$rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv"
-            "$tb/tb_p8f_layer31_8tiles.sv"
         )
+        if [[ $test_name == p8g5-layer31-full ]]; then
+            top=tb_p8g5_layer31_conv1_full
+            pass_marker="PASS: P8-G5 layer3.1.conv1 full 512-tile 1x4 vs 2x2 comparison"
+            sources+=(
+                "$rtl/fpga_system_top_p8g1_layer3_1_reuse2x2_tile.sv"
+                "$tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv"
+                "$tb/tb_p8g1_layer31_tile_perf.sv"
+            )
+            checker="$repo/verification/check_p8g5_layer31_full.py"
+            python3 -B "$checker"
+        else
+            sources+=("$tb/tb_p8f_layer31_8tiles.sv")
+            if [[ $test_name == p8f-layer31-block ]]; then
+                top=tb_p8f_layer31_block
+                pass_marker="PASS: P8-F layer3.1 residual block 1024-tile A/B/C comparison"
+            elif [[ $test_name == p8f-layer31-conv2-block ]]; then
+                top=tb_p8f_layer31_conv2_block
+                pass_marker="PASS: P8-F layer3.1 residual block 1024-tile C/A C/B C/C comparison"
+            elif [[ $test_name == p8f-layer31-conv2-8tiles ]]; then
+                top=tb_p8f_layer31_conv2_8tiles
+                pass_marker="PASS: P8-F layer3.1.conv2 8-tile A/B/C comparison"
+            else
+                top=tb_p8f_layer31_conv1_full
+                pass_marker="PASS: P8-F layer3.1.conv1 full 512-tile A/B/C comparison"
+            fi
+        fi
         vectors="$repo/reference/p7f_layer3_1"
         inputs=("+P7F_LAYER31_DATA_DIR=$vectors")
         for path in "${sources[@]}" "$tb/$top.sv" "$vectors/"{input,weights,biases,multipliers,prefix,acc,output,tail}.mem; do
             if [[ ! -s "$path" ]]; then
-                echo "Missing or empty P8-F input: $path" >&2
+                echo "Missing or empty layer3.1 input: $path" >&2
                 exit 2
             fi
         done
@@ -242,7 +254,10 @@ if ! grep -Fq -- "$pass_marker" sim.log; then
     exit 1
 fi
 
-if [[ $test_name == p8f-layer31-full ]]; then
+if [[ $test_name == p8g5-layer31-full ]]; then
+    python3 -B "$checker" --results "$run_dir" | tee check_results.txt
+    echo "P8-G5 results: $run_dir"
+elif [[ $test_name == p8f-layer31-full ]]; then
     tiles=p8f_layer31_conv1_full.csv
     cycles=p8f_layer31_conv1_full_cycles.csv
     if [[ ! -s $tiles || ! -s $cycles ]] ||

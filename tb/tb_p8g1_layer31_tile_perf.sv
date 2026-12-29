@@ -4,7 +4,8 @@
 // G1 uses the original top-left Tile. G2 enables the physical-center mask.
 module p8g1_layer31_tile_case #(
     parameter bit SQUARE = 0,
-    parameter bit MASK_TAIL_CENTERS = 0
+    parameter bit MASK_TAIL_CENTERS = 0,
+    parameter bit FULL_LAYER = 0
 ) (
     input logic clk, launch,
     input int origin_y, origin_x, oc_base, segment_csv, readback_csv,
@@ -42,13 +43,14 @@ module p8g1_layer31_tile_case #(
     wire [255:0] sum_data;
 
     // Step 0 releases reset. Steps 1..16 preload the physical skip addresses.
-    // The last step holds the write port idle until the next Tile reset.
+    // The last step holds the write port idle until the next Tile.
+    bit tile_active = 0;
     logic [4:0] skip_step = '0;
     wire skip_wr_en = rst_n && skip_step != 0 && skip_step <= POSITIONS;
     wire [3:0] skip_wr_addr = skip_step[3:0] - 4'd1;
     wire [255:0] skip_wr_data = 256'd0;
     always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) skip_step <= '0;
+        if (!rst_n || !tile_active) skip_step <= '0;
         else if (skip_step <= POSITIONS) skip_step <= skip_step + 5'd1;
     end
 
@@ -102,7 +104,6 @@ module p8g1_layer31_tile_case #(
     wire [15:0] post_addr = g_tile.dut.u_output.wr_addr;
 
     tile_t active_tile;
-    bit tile_active = 0;
     perf_t stats;
     int starts, dones, skips, sums, posts, post_starts;
     int seg_act_writes, seg_wgt_writes, seg_reqs, seg_feeds;
@@ -209,8 +210,7 @@ module p8g1_layer31_tile_case #(
                 sum_valid !== (tile_state == WAIT_K && g_tile.dut.k_done) ||
                 post_write !== (post_valid == 8'hff))
                 $fatal(1, "P8-G1 %s state/enable mismatch state=%0d t=%0t", VARIANT, tile_state, $time);
-            // The first synchronous read is sampled on the same edge as FINISH.
-            // Validate and count done before checking read eligibility on that edge.
+            // Single-Tile runs sample the first read on the FINISH edge.
             if (done) begin
                 if (starts != 1 || dones != 0 || sums != SEGMENTS || posts != POSITIONS || !(&posted))
                     $fatal(1, "P8-G1 %s early or duplicate done sums=%0d posts=%0d", VARIANT, sums, posts);
@@ -451,7 +451,7 @@ module p8g1_layer31_tile_case #(
     } driver_state_t;
     driver_state_t driver_state = DR_IDLE;
     int reset_left, drive_segment, drive_addr;
-    time accepted, elapsed;
+    time accepted, elapsed, last_read_edge;
     logic signed [31:0] previous;
     wire [15:0] requested_mask;
     for (genvar m=0; m<POSITIONS; m++) begin : gen_mask
@@ -467,6 +467,7 @@ module p8g1_layer31_tile_case #(
         if (out_rd_en) begin
             m = stats.sync_reads/LANES;
             lane = stats.sync_reads%LANES;
+            if (stats.sync_reads == POSITIONS*LANES-1) last_read_edge = $time;
             #2;
             want = expected_post(m,lane);
             if ($isunknown(want) || out_rd_valid !== 1'b1 || out_rd_lane_valid !== 1'b1 ||
@@ -538,14 +539,16 @@ module p8g1_layer31_tile_case #(
                 drive_addr = 0;
                 previous = '0;
                 elapsed = 0;
-                driver_state = DR_RESET;
+                last_read_edge = 0;
+                tile_active = 1;
+                deadline = $time + 250_000*CLOCK_PERIOD;
+                // P8-F resets once per sweep and preloads skip on every Tile.
+                driver_state = rst_n ? DR_PRELOAD : DR_RESET;
             end
             DR_RESET: begin
                 reset_left--;
                 if (reset_left == 0) begin
                     rst_n = 1;
-                    tile_active = 1;
-                    deadline = $time + 250_000*CLOCK_PERIOD;
                     driver_state = DR_PRELOAD;
                 end
             end
@@ -561,7 +564,10 @@ module p8g1_layer31_tile_case #(
                 driver_state = DR_WAIT;
             end
             DR_WAIT, DR_ACT, DR_READ: begin
-                if (done || driver_state == DR_READ) begin
+                if (FULL_LAYER && done) begin
+                    // Match the P8-F HOST_WAIT -> HOST_READ transition.
+                    driver_state = DR_READ;
+                end else if (done || driver_state == DR_READ) begin
                     if (drive_segment != SEGMENTS || stats.sync_reads >= POSITIONS*LANES)
                         $fatal(1, "P8-G Tile %s invalid read entry segment=%0d", VARIANT, drive_segment);
                     m = stats.sync_reads/LANES;
@@ -621,7 +627,7 @@ module p8g1_layer31_tile_case #(
                 result = stats;
                 $fflush(readback_csv);
                 tile_active = 0;
-                rst_n = 0;
+                if (!FULL_LAYER) rst_n = 0;
                 driver_state = DR_IDLE;
                 completed = 1;
             end
