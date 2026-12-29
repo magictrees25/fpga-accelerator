@@ -1,0 +1,11 @@
+P8-G6b Vivado 2023.2, part=xc7z020clg484-1, sys_clk=10 ns
+reuse_1x4 synth_design -mode out_of_context -top fpga_system_top_p8g6_layer31_shape_tile -part xc7z020clg484-1 -generic ACT_REUSE=1 -generic MASK_TAIL_CENTERS=1 -generic SQUARE=0
+reuse_1x4 place_design
+reuse_1x4 route_design
+reuse_1x4 PASS WNS=0.330 ns WHS=0.132 ns
+reuse_2x2 synth_design -mode out_of_context -top fpga_system_top_p8g6_layer31_shape_tile -part xc7z020clg484-1 -generic ACT_REUSE=1 -generic MASK_TAIL_CENTERS=1 -generic SQUARE=1
+reuse_2x2 place_design
+reuse_2x2 route_design
+reuse_2x2 PASS WNS=0.397 ns WHS=0.132 ns
+Both synthesized port lists match.
+Finished: D:/resnetcnn/experiments/p8g_tile/P8G6/reports/p8g6_layer31_ooc_20261229_233551_183/comparison.csv

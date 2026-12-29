@@ -1,0 +1,12 @@
+metric,reuse_1x4,reuse_2x2,delta_2x2_minus_1x4
+result,PASS,PASS,
+fully_routed,1,1,
+unconstrained_internal_endpoints,0,0,0
+WNS_ns,0.330,0.397,0.067
+TNS_ns,0.000,0.000,0.000
+WHS_ns,0.132,0.132,0.000
+THS_ns,0.000,0.000,0.000
+LUT,8471,8465,-6
+FF,7110,7110,0
+DSP,96,96,0
+BRAM_tiles,7,7,0

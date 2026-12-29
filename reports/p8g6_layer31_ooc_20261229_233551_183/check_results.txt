@@ -1,0 +1,17 @@
+MODEL ONLY: case=(12, 12, 0) mask=0033 tail=[0, 2, 0, 2, 18, 15, 0, 29]
+  reuse_1x4 writes8=18432 pad8=13824 writes64=9216 acks=64 empty=48 FEED=18432 pad_feed8=30464 prefix=384 final=128 zero_post=0 load=27777 posts=16 reads=128 start_to_done=47329 start_to_last_read=n/a
+  reuse_2x2 writes8=16384 pad8=12288 writes64=9216 acks=64 empty=48 FEED=18432 pad_feed8=30464 prefix=384 final=128 zero_post=0 load=25729 posts=16 reads=128 start_to_done=45281 start_to_last_read=45409
+  reuse_2x2_skip writes8=4096 pad8=1792 writes64=2304 acks=64 empty=60 FEED=18432 pad_feed8=30464 prefix=384 final=128 zero_post=0 load=6529 posts=16 reads=128 start_to_done=26081 start_to_last_read=26209
+  reuse_2x2_joint writes8=4096 pad8=1792 writes64=2304 acks=16 empty=12 FEED=4608 pad_feed8=2816 prefix=96 final=32 zero_post=96 load=6433 posts=16 reads=128 start_to_done=11393 start_to_last_read=11521
+  reuse_2x2_full_skip writes8=4096 pad8=1792 writes64=2304 acks=16 empty=12 FEED=4608 pad_feed8=2816 prefix=96 final=32 zero_post=0 load=6433 posts=4 reads=32 start_to_done=11321 start_to_last_read=11353
+MODEL reuse_2x2 -> reuse_2x2_skip: saved=19200 (LOAD 19200, K 0, POST 0), 42.4019%, 1.736168x
+    start_to_last_read saved=19200, read phase saved=0
+MODEL reuse_2x2_skip -> reuse_2x2_joint: saved=14688 (LOAD 96, K 14592, POST 0), 56.3169%, 2.289213x
+    start_to_last_read saved=14688, read phase saved=0
+MODEL reuse_2x2 -> reuse_2x2_joint: saved=33888 (LOAD 19296, K 14592, POST 0), 74.8393%, 3.974458x
+    start_to_last_read saved=33888, read phase saved=0
+MODEL reuse_2x2_joint -> reuse_2x2_full_skip: saved=72 (LOAD 0, K 0, POST 72), 0.6320%, 1.006360x
+    start_to_last_read saved=168, read phase saved=96
+MODEL reuse_2x2 -> reuse_2x2_full_skip: saved=33960 (LOAD 19296, K 14592, POST 72), 74.9983%, 3.999735x
+    start_to_last_read saved=34056, read phase saved=96
+OOC summary arithmetic OK only. Inspect build parameters, clocks, pulse width, I/O, routing and reports separately. This does not establish fairness.

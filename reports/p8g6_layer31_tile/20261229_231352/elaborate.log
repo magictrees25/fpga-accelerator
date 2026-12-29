@@ -1,0 +1,32 @@
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_p8g6_layer31_tile_perf_behav xil_defaultlib.tb_p8g6_layer31_tile_perf xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.p8f_layer31_tile_perf
+Compiling package xil_defaultlib.p8f_layer31_fixture
+Compiling package xil_defaultlib.pkg_accelerator
+Compiling module xil_defaultlib.k_tile_controller_p2
+Compiling module xil_defaultlib.mac_unit
+Compiling module xil_defaultlib.systolic_array_p2_default
+Compiling module xil_defaultlib.sync_fmap_bram(DEPTH=576)
+Compiling module xil_defaultlib.conv_activation_bram_shared_p5(M...
+Compiling module xil_defaultlib.sync_weight_bram(DEPTH=288)
+Compiling module xil_defaultlib.conv_weight_bram_reader_p5_share...
+Compiling module xil_defaultlib.requant_branch_p8b
+Compiling module xil_defaultlib.output_bram(DEPTH=16)
+Compiling module xil_defaultlib.fpga_system_top_p8g6_layer31_sha...
+Compiling module xil_defaultlib.p8g6_layer31_tile_case_default
+Compiling module xil_defaultlib.sync_fmap_bram(DEPTH=512)
+Compiling module xil_defaultlib.conv_activation_bram_shared_p5(M...
+Compiling module xil_defaultlib.fpga_system_top_p8g6_layer31_sha...
+Compiling module xil_defaultlib.p8g6_layer31_tile_case(SQUARE=1'...
+Compiling module xil_defaultlib.tb_p8g6_layer31_tile_perf
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_p8g6_layer31_tile_perf_behav

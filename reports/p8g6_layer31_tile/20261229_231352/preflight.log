@@ -1,0 +1,44 @@
+P8G6 from P8G5 de7ebc4bd1b0df4c730011d4c6752e8f7541c29f
+Baseline status --short
+?? reports/P8G_实验报告.md
+
+python -B ../check_p8g_followup.py --repo .
+MODEL ONLY: case=(12, 12, 0) mask=0033 tail=[0, 2, 0, 2, 18, 15, 0, 29]
+  reuse_1x4 writes8=18432 pad8=13824 writes64=9216 acks=64 empty=48 FEED=18432 pad_feed8=30464 prefix=384 final=128 zero_post=0 load=27777 posts=16 reads=128 start_to_done=47329 start_to_last_read=n/a
+  reuse_2x2 writes8=16384 pad8=12288 writes64=9216 acks=64 empty=48 FEED=18432 pad_feed8=30464 prefix=384 final=128 zero_post=0 load=25729 posts=16 reads=128 start_to_done=45281 start_to_last_read=45409
+  reuse_2x2_skip writes8=4096 pad8=1792 writes64=2304 acks=64 empty=60 FEED=18432 pad_feed8=30464 prefix=384 final=128 zero_post=0 load=6529 posts=16 reads=128 start_to_done=26081 start_to_last_read=26209
+  reuse_2x2_joint writes8=4096 pad8=1792 writes64=2304 acks=16 empty=12 FEED=4608 pad_feed8=2816 prefix=96 final=32 zero_post=96 load=6433 posts=16 reads=128 start_to_done=11393 start_to_last_read=11521
+  reuse_2x2_full_skip writes8=4096 pad8=1792 writes64=2304 acks=16 empty=12 FEED=4608 pad_feed8=2816 prefix=96 final=32 zero_post=0 load=6433 posts=4 reads=32 start_to_done=11321 start_to_last_read=11353
+MODEL reuse_2x2 -> reuse_2x2_skip: saved=19200 (LOAD 19200, K 0, POST 0), 42.4019%, 1.736168x
+    start_to_last_read saved=19200, read phase saved=0
+MODEL reuse_2x2_skip -> reuse_2x2_joint: saved=14688 (LOAD 96, K 14592, POST 0), 56.3169%, 2.289213x
+    start_to_last_read saved=14688, read phase saved=0
+MODEL reuse_2x2 -> reuse_2x2_joint: saved=33888 (LOAD 19296, K 14592, POST 0), 74.8393%, 3.974458x
+    start_to_last_read saved=33888, read phase saved=0
+MODEL reuse_2x2_joint -> reuse_2x2_full_skip: saved=72 (LOAD 0, K 0, POST 72), 0.6320%, 1.006360x
+    start_to_last_read saved=168, read phase saved=96
+MODEL reuse_2x2 -> reuse_2x2_full_skip: saved=33960 (LOAD 19296, K 14592, POST 72), 74.9983%, 3.999735x
+    start_to_last_read saved=34056, read phase saved=96
+
+python -B verification/check_p8g4_tile.py --results reports/p8g4_layer31_tile/20261229_194405
+(12, 12, 0) reuse_1x4 model only: cycles=47329, activation_writes8=18432, pad_write8=13824, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+(12, 12, 0) reuse_2x2 model only: cycles=45281, activation_writes8=16384, pad_write8=12288, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+(12, 12, 248) reuse_1x4 model only: cycles=47329, activation_writes8=18432, pad_write8=13824, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+(12, 12, 248) reuse_2x2 model only: cycles=45281, activation_writes8=16384, pad_write8=12288, pad_feed8=30464, masked_nonzero8=1321, valid/tail=32/96
+Software check OK. No RTL simulated.
+((12, 12, 0), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((12, 12, 0), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(12, 12, 0): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+((12, 12, 248), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((12, 12, 248), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(12, 12, 248): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+CSV counts, schedules and outputs OK. Check the XSim PASS log separately.
+
+G4 archived Vivado log
+81:PASS: P8-G4 layer3.1.conv1 two bottom-right Tile comparisons
+
+Vivado 2023.2, SW Build 4029153
+xvlog -sv "../../rtl/pkg_accelerator.sv" "../../rtl/sync_fmap_bram.sv" "../../rtl/sync_weight_bram.sv" "../../rtl/conv_activation_bram_shared_p5.sv" "../../rtl/conv_weight_bram_reader_p5_shared.sv" "../../rtl/k_tile_controller_p2.sv" "../../rtl/mac_unit.sv" "../../rtl/systolic_array_p2.sv" "../../rtl/output_bram.sv" "../../rtl/requant_branch_p8b.sv" "../../rtl/fpga_system_top_p8f_layer3_1_position_tile.sv" "../../rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv" "../../rtl/fpga_system_top_p8g6_layer31_shape_tile.sv" "../../tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv" "../../tb/p8g6_layer31_tile_case.sv" "../../tb/tb_p8g6_layer31_tile_perf.sv" -log compile.log
+xelab work.tb_p8g6_layer31_tile_perf -s p8g6a_check -log elaborate.log
+vivado -mode batch -notrace -source "../../verification/setup_p8g6_layer31_tile.tcl" -log setup_check.log -journal setup_check.jou
+
