@@ -1,0 +1,32 @@
+(4, 4, 0) reuse_1x4 model only: cycles=47329, pad_write8=0, pad_feed8=0, masked_nonzero8=0, valid/tail=128/0
+(4, 4, 0) reuse_2x2 model only: cycles=45281, pad_write8=0, pad_feed8=0, masked_nonzero8=0, valid/tail=128/0
+(4, 4, 248) reuse_1x4 model only: cycles=47329, pad_write8=0, pad_feed8=0, masked_nonzero8=0, valid/tail=128/0
+(4, 4, 248) reuse_2x2 model only: cycles=45281, pad_write8=0, pad_feed8=0, masked_nonzero8=0, valid/tail=128/0
+(4, 12, 0) reuse_1x4 model only: cycles=47329, pad_write8=9216, pad_feed8=21504, masked_nonzero8=1495, valid/tail=64/64
+(4, 12, 0) reuse_2x2 model only: cycles=45281, pad_write8=8192, pad_feed8=21504, masked_nonzero8=1495, valid/tail=64/64
+(4, 12, 248) reuse_1x4 model only: cycles=47329, pad_write8=9216, pad_feed8=21504, masked_nonzero8=1495, valid/tail=64/64
+(4, 12, 248) reuse_2x2 model only: cycles=45281, pad_write8=8192, pad_feed8=21504, masked_nonzero8=1495, valid/tail=64/64
+(12, 4, 0) reuse_1x4 model only: cycles=47329, pad_write8=9216, pad_feed8=21504, masked_nonzero8=1456, valid/tail=64/64
+(12, 4, 0) reuse_2x2 model only: cycles=45281, pad_write8=8192, pad_feed8=21504, masked_nonzero8=1456, valid/tail=64/64
+(12, 4, 248) reuse_1x4 model only: cycles=47329, pad_write8=9216, pad_feed8=21504, masked_nonzero8=1456, valid/tail=64/64
+(12, 4, 248) reuse_2x2 model only: cycles=45281, pad_write8=8192, pad_feed8=21504, masked_nonzero8=1456, valid/tail=64/64
+Software check OK. No RTL simulated.
+((4, 4, 0), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((4, 4, 0), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(4, 4, 0): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+((4, 4, 248), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((4, 4, 248), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(4, 4, 248): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+((4, 12, 0), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((4, 12, 0), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(4, 12, 0): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+((4, 12, 248), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((4, 12, 248), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(4, 12, 248): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+((12, 4, 0), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((12, 4, 0), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(12, 4, 0): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+((12, 4, 248), 'reuse_1x4'): measured=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+((12, 4, 248), 'reuse_2x2'): measured=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+(12, 4, 248): saved=2048, reduction=4.327157%, speedup=1.045229x, extra_cost=0
+CSV counts, schedules and outputs OK. Check the XSim PASS log separately.
