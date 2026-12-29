@@ -1,0 +1,3 @@
+source,destination,samples,duplicates,missing,unknown,errors,upstream_last_read_cycle,downstream_first_start_cycle,gap_cycles
+layer3.0,layer3.1,50176,0,0,0,0,74884075,74884100,25
+layer3.1,layer4.0,50176,0,0,0,0,123502579,123502604,25

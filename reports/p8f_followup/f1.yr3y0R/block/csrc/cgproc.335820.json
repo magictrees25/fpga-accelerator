@@ -1,0 +1,183 @@
+{
+    "Modules": {
+        "...MASTER...": {},
+        "k_tile_controller_p2": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "std": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "systolic_array_p2_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "pkg_accelerator": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_branch_p8b": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "output_bram": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "conv_activation_bram_shared_p5_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "conv_weight_bram_reader_p5_shared_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_p8f_layer31_bb": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "mac_unit": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        }
+    },
+    "CompUnits": {
+        "amcQw_d": {
+            "mod": "...MASTER...",
+            "checksum": 0,
+            "bytes": 7577,
+            "out": "objs/amcQw_d.o",
+            "mode": 4
+        },
+        "reYIK_d": {
+            "mod": "std",
+            "checksum": 0,
+            "bytes": 32494,
+            "out": "reYIK_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "j1U7Q_d": {
+            "mod": "systolic_array_p2_0000",
+            "checksum": 0,
+            "bytes": 150027,
+            "out": "j1U7Q_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "bHEap_d": {
+            "mod": "output_bram",
+            "checksum": 0,
+            "bytes": 12347,
+            "out": "bHEap_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "F5rUV_d": {
+            "mod": "pkg_accelerator",
+            "checksum": 0,
+            "bytes": 10326,
+            "out": "F5rUV_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "MYMID_d": {
+            "mod": "conv_activation_bram_shared_p5_0000",
+            "checksum": 0,
+            "bytes": 19562,
+            "out": "MYMID_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "DKrtK_d": {
+            "mod": "conv_weight_bram_reader_p5_shared_0000",
+            "checksum": 0,
+            "bytes": 26263,
+            "out": "DKrtK_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "H9k27_d": {
+            "mod": "mac_unit",
+            "checksum": 0,
+            "bytes": 13667,
+            "out": "H9k27_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "NCLat_d": {
+            "mod": "k_tile_controller_p2",
+            "checksum": 0,
+            "bytes": 24108,
+            "out": "NCLat_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "LrI8t_d": {
+            "mod": "requant_branch_p8b",
+            "checksum": 0,
+            "bytes": 18436,
+            "out": "LrI8t_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        },
+        "ASznI_d": {
+            "mod": "tb_p8f_layer31_bb",
+            "checksum": 0,
+            "bytes": 390341,
+            "out": "ASznI_d.o",
+            "archive": "archive.0/_335820_archive_1.a",
+            "mode": 4
+        }
+    },
+    "reusePaths": {},
+    "ObjArchives": [
+        {
+            "objects": [
+                [
+                    "reYIK_d.o",
+                    32494
+                ],
+                [
+                    "F5rUV_d.o",
+                    10326
+                ],
+                [
+                    "MYMID_d.o",
+                    19562
+                ],
+                [
+                    "DKrtK_d.o",
+                    26263
+                ],
+                [
+                    "H9k27_d.o",
+                    13667
+                ],
+                [
+                    "j1U7Q_d.o",
+                    150027
+                ],
+                [
+                    "NCLat_d.o",
+                    24108
+                ],
+                [
+                    "bHEap_d.o",
+                    12347
+                ],
+                [
+                    "LrI8t_d.o",
+                    18436
+                ],
+                [
+                    "ASznI_d.o",
+                    390341
+                ]
+            ],
+            "archive": "archive.0/_335820_archive_1.a",
+            "size": 697571
+        }
+    ]
+}

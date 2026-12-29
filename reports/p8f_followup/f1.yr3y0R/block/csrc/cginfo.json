@@ -1,0 +1,155 @@
+{
+    "MlibObjs": {},
+    "PrevCompiledModules": {},
+    "CompileProcesses": [
+        "cgproc.335820.json"
+    ],
+    "NameTable": {
+        "std": [
+            "std",
+            "reYIK",
+            "module"
+        ],
+        "systolic_array_p2_0000": [
+            "systolic_array_p2_0000",
+            "j1U7Q",
+            "module"
+        ],
+        "pkg_accelerator": [
+            "pkg_accelerator",
+            "F5rUV",
+            "module"
+        ],
+        "requant_branch_p8b": [
+            "requant_branch_p8b",
+            "LrI8t",
+            "module"
+        ],
+        "conv_activation_bram_shared_p5_0000": [
+            "conv_activation_bram_shared_p5_0000",
+            "MYMID",
+            "module"
+        ],
+        "output_bram": [
+            "output_bram",
+            "bHEap",
+            "module"
+        ],
+        "conv_weight_bram_reader_p5_shared_0000": [
+            "conv_weight_bram_reader_p5_shared_0000",
+            "DKrtK",
+            "module"
+        ],
+        "tb_p8f_layer31_bb": [
+            "tb_p8f_layer31_bb",
+            "ASznI",
+            "module"
+        ],
+        "mac_unit": [
+            "mac_unit",
+            "H9k27",
+            "module"
+        ],
+        "...MASTER...": [
+            "SIM",
+            "amcQw",
+            "module"
+        ],
+        "k_tile_controller_p2": [
+            "k_tile_controller_p2",
+            "NCLat",
+            "module"
+        ]
+    },
+    "CompileStrategy": "fullobj",
+    "stat": {
+        "outputSizePerQuad": 34.0,
+        "ru_self_cgstart": {
+            "ru_utime_sec": 0.48480499999999999,
+            "ru_stime_sec": 0.047882000000000001,
+            "ru_maxrss_kb": 64032,
+            "ru_nivcsw": 3,
+            "ru_minflt": 16786,
+            "ru_majflt": 0,
+            "ru_nvcsw": 202
+        },
+        "ru_childs_cgstart": {
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.0,
+            "ru_maxrss_kb": 0,
+            "ru_nivcsw": 0,
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nvcsw": 0
+        },
+        "quadSpeed": 96216.184481449935,
+        "nMops": 67975,
+        "totalObjSize": 794500,
+        "ru_self_end": {
+            "ru_utime_sec": 0.72326800000000002,
+            "ru_stime_sec": 0.060602999999999997,
+            "ru_maxrss_kb": 76548,
+            "ru_nivcsw": 3,
+            "ru_minflt": 20482,
+            "ru_majflt": 0,
+            "ru_nvcsw": 359
+        },
+        "nQuads": 22944,
+        "mopSpeed": 285054.70450342394,
+        "CodeGen(%)": 32.970212977762053,
+        "ru_childs_end": {
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.0,
+            "ru_maxrss_kb": 0,
+            "ru_nivcsw": 0,
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nvcsw": 0
+        },
+        "mop/quad": 2.9626481868898189,
+        "Frontend(%)": 67.029787022237954
+    },
+    "LVLData": [
+        "SIM"
+    ],
+    "SIMBData": {
+        "bytes": 89352,
+        "out": "amcQwB.o"
+    },
+    "CurCompileUdps": {},
+    "CompileStatus": "Successful",
+    "CurCompileModules": [
+        "...MASTER...",
+        "...MASTER...",
+        "std",
+        "std",
+        "pkg_accelerator",
+        "pkg_accelerator",
+        "conv_activation_bram_shared_p5_0000",
+        "conv_activation_bram_shared_p5_0000",
+        "conv_weight_bram_reader_p5_shared_0000",
+        "conv_weight_bram_reader_p5_shared_0000",
+        "mac_unit",
+        "mac_unit",
+        "systolic_array_p2_0000",
+        "systolic_array_p2_0000",
+        "k_tile_controller_p2",
+        "k_tile_controller_p2",
+        "output_bram",
+        "output_bram",
+        "requant_branch_p8b",
+        "requant_branch_p8b",
+        "tb_p8f_layer31_bb",
+        "tb_p8f_layer31_bb"
+    ],
+    "PEModules": [],
+    "Misc": {
+        "default_output_dir": "csrc",
+        "cwd": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8f_followup_f1_vcs/reports/p8f_followup/f1.yr3y0R/block",
+        "csrc": "csrc",
+        "archive_dir": "archive.0",
+        "daidir_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8f_followup_f1_vcs/reports/p8f_followup/f1.yr3y0R/block/simv.daidir",
+        "daidir": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8f_followup_f1_vcs/reports/p8f_followup/f1.yr3y0R/block/simv.daidir",
+        "csrc_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8f_followup_f1_vcs/reports/p8f_followup/f1.yr3y0R/block/csrc"
+    }
+}

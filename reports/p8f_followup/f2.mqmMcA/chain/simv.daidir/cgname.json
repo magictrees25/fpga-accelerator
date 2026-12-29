@@ -1,0 +1,67 @@
+{
+    "std": [
+        "std",
+        "reYIK",
+        "module"
+    ],
+    "mac_unit": [
+        "mac_unit",
+        "H9k27",
+        "module"
+    ],
+    "k_tile_controller_p2": [
+        "k_tile_controller_p2",
+        "NCLat",
+        "module"
+    ],
+    "pkg_accelerator": [
+        "pkg_accelerator",
+        "F5rUV",
+        "module"
+    ],
+    "conv_activation_bram_shared_p5_0000": [
+        "conv_activation_bram_shared_p5_0000",
+        "MYMID",
+        "module"
+    ],
+    "systolic_array_p2_0000": [
+        "systolic_array_p2_0000",
+        "j1U7Q",
+        "module"
+    ],
+    "conv_weight_bram_reader_p5_shared_0000": [
+        "conv_weight_bram_reader_p5_shared_0000",
+        "DKrtK",
+        "module"
+    ],
+    "output_bram": [
+        "output_bram",
+        "bHEap",
+        "module"
+    ],
+    "requant_branch_p8b": [
+        "requant_branch_p8b",
+        "LrI8t",
+        "module"
+    ],
+    "tb_fpga_system_top_p8c_layer4_0_block": [
+        "tb_fpga_system_top_p8c_layer4_0_block",
+        "YDgx1",
+        "module"
+    ],
+    "requant_branch_p7b": [
+        "requant_branch_p7b",
+        "DFWbY",
+        "module"
+    ],
+    "tb_p8f_layer30_31_40": [
+        "tb_p8f_layer30_31_40",
+        "BSe7A",
+        "module"
+    ],
+    "...MASTER...": [
+        "SIM",
+        "amcQw",
+        "module"
+    ]
+}

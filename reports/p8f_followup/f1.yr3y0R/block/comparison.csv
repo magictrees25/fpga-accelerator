@@ -1,0 +1,4 @@
+group,source,revision,source_csv,source_group,block_cycles,weight_writes64,activation_writes8
+A/A,historical,51015dc,reports/p8f_layer31_block/p8f_layer31_block.csv,A,95804399,37748736,37748736
+B/B,current,11923fc+uncommitted,reports/p8f_followup/f1.yr3y0R/block/tiles.csv,B/B,67492847,9437184,37748736
+C/C,historical,11923fc,reports/p8f_layer31_conv2_block/p8f_layer31_conv2_block.csv,C/C,48618479,9437184,18874368

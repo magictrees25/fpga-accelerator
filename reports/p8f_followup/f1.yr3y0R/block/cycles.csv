@@ -1,0 +1,10 @@
+metric,cycles,weight_writes64,activation_writes8
+conv1_sum_start_to_done,33669632,4718592,18874368
+conv1_first_start_to_last_readback,33746411,,
+conv2_sum_start_to_done,33669632,4718592,18874368
+conv2_first_start_to_last_readback,33746411,,
+conv1_last_readback_to_conv2_first_start,25,,
+block_sum_start_to_done,67339264,9437184,37748736
+block_first_start_to_last_readback,67492847,,
+block_prediction_only,67492847,,
+measured_minus_prediction,0,,

@@ -1,0 +1,4 @@
+path,source,revision,cycles_csv,logits_csv,stem_start_to_layer4_0_start,layer4_0_start_to_last_logit,stem_start_to_last_logit,stem_start_to_layer3_0_start,layer3_0_start_to_last_read,layer3_0_last_read_to_layer3_1_start,layer3_1_start_to_last_read,layer3_1_last_read_to_layer4_0_start,logit_errors
+E_native,historical,e228e9e1db4018132a1e740466353fa68ea8be6a,baselines/p8de-p7o/p8de_p7o_cycles.csv,baselines/p8de-p7o/p8de_p7o_logits.csv,365802731,132810363,498613094,N/A,N/A,N/A,N/A,N/A,0
+F_AA,current,11923fc+uncommitted,reports/p8f_followup/f3.pi7A8E/net_aa/cycles.csv,reports/p8f_followup/f3.pi7A8E/net_aa/logits.csv,365852911,132810363,498663274,195164387,74884075,25,95804399,25,0
+F_CC,current,11923fc+uncommitted,reports/p8f_followup/f3.pi7A8E/net_cc/cycles.csv,reports/p8f_followup/f3.pi7A8E/net_cc/logits.csv,318666991,132810363,451477354,195164387,74884075,25,48618479,25,0

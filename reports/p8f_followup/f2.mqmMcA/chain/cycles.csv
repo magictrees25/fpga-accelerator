@@ -1,0 +1,8 @@
+metric,cycles
+layer3_0_start_to_last_read,74884075
+layer3_0_last_read_to_layer3_1_start,25
+layer3_1_start_to_last_read,48618479
+layer3_1_last_read_to_layer4_0_start,25
+layer4_0_start_to_last_read,60613099
+layer3_0_start_to_layer4_0_last_read,184115703
+layer3_1_sum_start_to_done,48464896

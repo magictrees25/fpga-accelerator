@@ -1,0 +1,147 @@
+{
+    "conv_activation_bram_shared_p5_0000_0001": [
+        "conv_activation_bram_shared_p5_0000_0001",
+        "IDwtN",
+        "module"
+    ],
+    "p8d_layer41_block_fixture": [
+        "p8d_layer41_block_fixture",
+        "sIaTz",
+        "module"
+    ],
+    "fpga_system_top_p7_residual_tile_0000": [
+        "fpga_system_top_p7_residual_tile_0000",
+        "CE3LN",
+        "module"
+    ],
+    "k_tile_controller_p2": [
+        "k_tile_controller_p2",
+        "NCLat",
+        "module"
+    ],
+    "systolic_array_p2_0000": [
+        "systolic_array_p2_0000",
+        "j1U7Q",
+        "module"
+    ],
+    "std": [
+        "std",
+        "reYIK",
+        "module"
+    ],
+    "...MASTER...": [
+        "SIM",
+        "amcQw",
+        "module"
+    ],
+    "conv_activation_bram_shared_p5_0000_0000": [
+        "conv_activation_bram_shared_p5_0000_0000",
+        "wzpvM",
+        "module"
+    ],
+    "p8f_layer31_8tiles_test_0000": [
+        "p8f_layer31_8tiles_test_0000",
+        "vfJ4v",
+        "module"
+    ],
+    "pkg_accelerator": [
+        "pkg_accelerator",
+        "F5rUV",
+        "module"
+    ],
+    "conv_weight_bram_reader_p5_shared_0000": [
+        "conv_weight_bram_reader_p5_shared_0000",
+        "DKrtK",
+        "module"
+    ],
+    "output_bram_0001": [
+        "output_bram_0001",
+        "zCfVh",
+        "module"
+    ],
+    "systolic_array_0000": [
+        "systolic_array_0000",
+        "yfDnc",
+        "module"
+    ],
+    "mac_unit": [
+        "mac_unit",
+        "H9k27",
+        "module"
+    ],
+    "requant_branch_p8b": [
+        "requant_branch_p8b",
+        "LrI8t",
+        "module"
+    ],
+    "requant_branch_p7b": [
+        "requant_branch_p7b",
+        "DFWbY",
+        "module"
+    ],
+    "fpga_system_top_p7b_downsample_tile_0000": [
+        "fpga_system_top_p7b_downsample_tile_0000",
+        "uWePs",
+        "module"
+    ],
+    "requant_branch_p7b_0000": [
+        "requant_branch_p7b_0000",
+        "AyL6g",
+        "module"
+    ],
+    "fpga_system_top_p8c_layer4_0_block_tile_0000": [
+        "fpga_system_top_p8c_layer4_0_block_tile_0000",
+        "Rsmi6",
+        "module"
+    ],
+    "p8d_layer41_block_stage_0001": [
+        "p8d_layer41_block_stage_0001",
+        "RHKrr",
+        "module"
+    ],
+    "k_tile_controller": [
+        "k_tile_controller",
+        "bqs4M",
+        "module"
+    ],
+    "tb_p8f_p7o_full_network_aa": [
+        "tb_p8f_p7o_full_network_aa",
+        "qPU6b",
+        "module"
+    ],
+    "tb_fpga_system_top_p7e_layer3_0_block": [
+        "tb_fpga_system_top_p7e_layer3_0_block",
+        "F9Cz9",
+        "module"
+    ],
+    "tb_fpga_system_top_p7d_layer2_1_block": [
+        "tb_fpga_system_top_p7d_layer2_1_block",
+        "FnTZf",
+        "module"
+    ],
+    "tb_fpga_system_top_p7b_layer2_block_0000": [
+        "tb_fpga_system_top_p7b_layer2_block_0000",
+        "QRNtc",
+        "module"
+    ],
+    "requant_residual_p7": [
+        "requant_residual_p7",
+        "I2C5C",
+        "module"
+    ],
+    "p8d_layer41_conv1_8tiles_fixture": [
+        "p8d_layer41_conv1_8tiles_fixture",
+        "gi6tx",
+        "module"
+    ],
+    "p8cd_p7n_head": [
+        "p8cd_p7n_head",
+        "Vpv6f",
+        "module"
+    ],
+    "tb_fpga_system_top_p8de_p7n_layer4_head_0000": [
+        "tb_fpga_system_top_p8de_p7n_layer4_head_0000",
+        "iMRpU",
+        "module"
+    ]
+}
