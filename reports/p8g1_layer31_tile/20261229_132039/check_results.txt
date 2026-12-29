@@ -1,0 +1,11 @@
+reuse_1x4 model only: 47329 {'load_cycles': 27777, 'start_k_cycles': 64, 'wait_k_cycles': 19392, 'send_post_cycles': 16, 'wait_post_cycles': 80}
+  activation_writes8, pad_write8, pad_feed8: 18432 4352 5888
+reuse_2x2 model only: 45281 {'load_cycles': 25729, 'start_k_cycles': 64, 'wait_k_cycles': 19392, 'send_post_cycles': 16, 'wait_post_cycles': 80}
+  activation_writes8, pad_write8, pad_feed8: 16384 3840 5888
+Golden (m=0, m=15) lanes: [13, 3, 0, 1, 0, 0, 5, 20] [0, 0, 0, 9, 5, 0, 0, 0]
+Golden SHA256 of 128 bytes in m,lane order: 567fbf0bb216600b69d7b0d5af01fad9f9c4831aa99012b18dfefa202ebee060
+Software check OK. No RTL simulated.
+reuse_1x4: supplied cycles=47329, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+reuse_2x2: supplied cycles=45281, phase residuals={'load_cycles': 0, 'start_k_cycles': 0, 'wait_k_cycles': 0, 'send_post_cycles': 0, 'wait_post_cycles': 0}
+Supplied 1x4 -> 2x2: saved=2048, reduction=4.327157%, speedup=1.045229x
+CSV counts, schedule and outputs OK. Check RTL assertions and PASS log separately.
