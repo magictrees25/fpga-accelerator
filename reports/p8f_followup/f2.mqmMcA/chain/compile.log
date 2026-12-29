@@ -1,0 +1,82 @@
+Command: vcs -full64 -sverilog -top tb_p8f_layer30_31_40 -o simv -l compile.log <WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/pkg_accelerator.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/sync_fmap_bram.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/sync_weight_bram.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/conv_activation_bram_shared_p5.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/conv_weight_bram_reader_p5_shared.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/mac_unit.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/systolic_array_p2.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/k_tile_controller_p2.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/output_bram.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/requant_branch_p8b.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_p8f_layer31_8tiles.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/requant_branch_p7b.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p7e_layer3_0_tile.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p8c_layer4_0_block_tile.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_fpga_system_top_p7e_layer3_0_block.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_fpga_system_top_p8c_layer4_0_block.sv \
+<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_p8f_layer30_31_40.sv \
+
+                         Chronologic VCS (TM)
+         Version L-2016.06_Full64 -- Mon Dec 28 16:17:59 2026
+               Copyright (c) 1991-2016 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/pkg_accelerator.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/sync_fmap_bram.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/sync_weight_bram.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/conv_activation_bram_shared_p5.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/conv_weight_bram_reader_p5_shared.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/mac_unit.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/systolic_array_p2.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/k_tile_controller_p2.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/output_bram.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/requant_branch_p8b.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_p8f_layer31_8tiles.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/requant_branch_p7b.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p7e_layer3_0_tile.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/rtl/fpga_system_top_p8c_layer4_0_block_tile.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_fpga_system_top_p7e_layer3_0_block.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_fpga_system_top_p8c_layer4_0_block.sv'
+Parsing design file '<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_p8f_layer30_31_40.sv'
+Top Level Modules:
+       tb_p8f_layer30_31_40
+TimeScale is 1 ns / 1 ps
+Starting vcs inline pass...
+
+12 unique modules to generate
+12 modules and 0 UDP read. 
+recompiling package std
+recompiling package pkg_accelerator
+recompiling module conv_activation_bram_shared_p5
+recompiling module conv_weight_bram_reader_p5_shared
+recompiling module mac_unit
+recompiling module systolic_array_p2
+recompiling module k_tile_controller_p2
+recompiling module output_bram
+recompiling module requant_branch_p8b
+recompiling module requant_branch_p7b
+recompiling module tb_fpga_system_top_p8c_layer4_0_block
+recompiling module tb_p8f_layer30_31_40
+All of 12 modules done
+rm -f _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod -x ../simv; fi
+g++  -o ../simv   -Wl,-rpath-link=./ -Wl,-rpath='$ORIGIN'/simv.daidir/ -Wl,-rpath=./simv.daidir/ \
+-Wl,-rpath='$ORIGIN'/simv.daidir//scsim.db.dir  -rdynamic   amcQwB.o objs/amcQw_d.o \
+_380527_archive_1.so  SIM_l.o       rmapats_mop.o rmapats.o rmar.o  rmar_llvm_0_1.o \
+rmar_llvm_0_0.o          <VCS_HOME>/linux64/lib/libzerosoft_rt_stubs.so \
+<VCS_HOME>/linux64/lib/libvirsim.so <VCS_HOME>/linux64/lib/liberrorinf.so \
+<VCS_HOME>/linux64/lib/libsnpsmalloc.so    <VCS_HOME>/linux64/lib/libvcsnew.so \
+<VCS_HOME>/linux64/lib/libsimprofile.so <VCS_HOME>/linux64/lib/libuclinative.so \
+-Wl,-whole-archive <VCS_HOME>/linux64/lib/libvcsucli.so \
+-Wl,-no-whole-archive          <VCS_HOME>/linux64/lib/vcs_save_restore_new.o \
+-ldl  -lc -lm -lpthread -ldl 
+../simv up to date
+CPU time: 1.350 seconds to compile + .448 seconds to elab + .151 seconds to link

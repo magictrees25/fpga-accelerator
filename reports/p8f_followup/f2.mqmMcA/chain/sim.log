@@ -1,0 +1,157 @@
+Command: ./simv -l sim.log +P7L_LAYER2_CAPTURE=<WORKSPACE>/resnet18_p8f_followup_f2_vcs/fpga_ai_accelerator/p7l_layer2_1_dut.txt +P7M_LAYER30_DATA_DIR=<WORKSPACE>/resnet18_p8f_followup_f2_vcs/reference/p7m_layer3/layer3_0 +P7M_LAYER31_DATA_DIR=<WORKSPACE>/resnet18_p8f_followup_f2_vcs/reference/p7m_layer3/layer3_1 +P7N_LAYER40_DATA_DIR=<WORKSPACE>/resnet18_p8f_followup_f2_vcs/reference/p7n_layer4_head/layer4_0
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 28 16:18 2026
+INFO: P7-E layer3.0 waiting for 100352 upstream samples
+P8-F 1024 tiles per group: loading P7-M vectors from <WORKSPACE>/resnet18_p8f_followup_f2_vcs/reference/p7m_layer3/layer3_1
+P8-F vectors ready
+P8-F F2 layer2.1 replay samples=100352
+INFO: P7-E mode=0 checked 1/512 Tiles at (0,0), oc=0
+INFO: P7-E mode=0 checked 32/512 Tiles at (0,0), oc=248
+INFO: P7-E mode=0 checked 64/512 Tiles at (0,4), oc=248
+INFO: P7-E mode=0 checked 96/512 Tiles at (0,8), oc=248
+INFO: P7-E mode=0 checked 128/512 Tiles at (0,12), oc=248
+INFO: P7-E mode=0 checked 160/512 Tiles at (4,0), oc=248
+INFO: P7-E mode=0 checked 192/512 Tiles at (4,4), oc=248
+INFO: P7-E mode=0 checked 224/512 Tiles at (4,8), oc=248
+INFO: P7-E mode=0 checked 256/512 Tiles at (4,12), oc=248
+INFO: P7-E mode=0 checked 288/512 Tiles at (8,0), oc=248
+INFO: P7-E mode=0 checked 320/512 Tiles at (8,4), oc=248
+INFO: P7-E mode=0 checked 352/512 Tiles at (8,8), oc=248
+INFO: P7-E mode=0 checked 384/512 Tiles at (8,12), oc=248
+INFO: P7-E mode=0 checked 416/512 Tiles at (12,0), oc=248
+INFO: P7-E mode=0 checked 448/512 Tiles at (12,4), oc=248
+INFO: P7-E mode=0 checked 480/512 Tiles at (12,8), oc=248
+INFO: P7-E mode=0 checked 512/512 Tiles at (12,12), oc=248
+PHASE PASS: P7-E mode=0, 512 Tiles, 50176 valid readbacks
+INFO: P7-E mode=1 checked 1/512 Tiles at (0,0), oc=0
+INFO: P7-E mode=1 checked 32/512 Tiles at (0,0), oc=248
+INFO: P7-E mode=1 checked 64/512 Tiles at (0,4), oc=248
+INFO: P7-E mode=1 checked 96/512 Tiles at (0,8), oc=248
+INFO: P7-E mode=1 checked 128/512 Tiles at (0,12), oc=248
+INFO: P7-E mode=1 checked 160/512 Tiles at (4,0), oc=248
+INFO: P7-E mode=1 checked 192/512 Tiles at (4,4), oc=248
+INFO: P7-E mode=1 checked 224/512 Tiles at (4,8), oc=248
+INFO: P7-E mode=1 checked 256/512 Tiles at (4,12), oc=248
+INFO: P7-E mode=1 checked 288/512 Tiles at (8,0), oc=248
+INFO: P7-E mode=1 checked 320/512 Tiles at (8,4), oc=248
+INFO: P7-E mode=1 checked 352/512 Tiles at (8,8), oc=248
+INFO: P7-E mode=1 checked 384/512 Tiles at (8,12), oc=248
+INFO: P7-E mode=1 checked 416/512 Tiles at (12,0), oc=248
+INFO: P7-E mode=1 checked 448/512 Tiles at (12,4), oc=248
+INFO: P7-E mode=1 checked 480/512 Tiles at (12,8), oc=248
+INFO: P7-E mode=1 checked 512/512 Tiles at (12,12), oc=248
+PHASE PASS: P7-E mode=1, 512 Tiles, 50176 valid readbacks
+INFO: P7-E mode=2 checked 1/512 Tiles at (0,0), oc=0
+INFO: P7-E mode=2 checked 32/512 Tiles at (0,0), oc=248
+INFO: P7-E mode=2 checked 64/512 Tiles at (0,4), oc=248
+INFO: P7-E mode=2 checked 96/512 Tiles at (0,8), oc=248
+INFO: P7-E mode=2 checked 128/512 Tiles at (0,12), oc=248
+INFO: P7-E mode=2 checked 160/512 Tiles at (4,0), oc=248
+INFO: P7-E mode=2 checked 192/512 Tiles at (4,4), oc=248
+INFO: P7-E mode=2 checked 224/512 Tiles at (4,8), oc=248
+INFO: P7-E mode=2 checked 256/512 Tiles at (4,12), oc=248
+INFO: P7-E mode=2 checked 288/512 Tiles at (8,0), oc=248
+INFO: P7-E mode=2 checked 320/512 Tiles at (8,4), oc=248
+INFO: P7-E mode=2 checked 352/512 Tiles at (8,8), oc=248
+INFO: P7-E mode=2 checked 384/512 Tiles at (8,12), oc=248
+INFO: P7-E mode=2 checked 416/512 Tiles at (12,0), oc=248
+INFO: P7-E mode=2 checked 448/512 Tiles at (12,4), oc=248
+INFO: P7-E mode=2 checked 480/512 Tiles at (12,8), oc=248
+INFO: P7-E mode=2 checked 512/512 Tiles at (12,12), oc=248
+PHASE PASS: P7-E mode=2, 512 Tiles, 50176 valid readbacks
+INFO: P7-E 23827 signed negative shortcuts, 46080 checked and excluded tail readbacks
+INFO: P7-E layer3.0 ready, 50176 valid outputs
+P8-F F2 layer3.0 -> layer3.1 live HWC=50176
+P8-F tile=0 group=C y=0 x=0 oc_base=0 mask=ffff
+P8-F C start accepted t=748841235000 first LOAD mask=ffff
+P8-F C first ack tile=0 act=1152 wgt=576 t=748858545000
+P8-F block C/C conv1 16/512 group_tiles=16/1024 y=0 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 32/512 group_tiles=32/1024 y=0 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 48/512 group_tiles=48/1024 y=0 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 64/512 group_tiles=64/1024 y=0 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 80/512 group_tiles=80/1024 y=0 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 96/512 group_tiles=96/1024 y=0 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 112/512 group_tiles=112/1024 y=0 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 128/512 group_tiles=128/1024 y=0 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 144/512 group_tiles=144/1024 y=4 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 160/512 group_tiles=160/1024 y=4 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 176/512 group_tiles=176/1024 y=4 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 192/512 group_tiles=192/1024 y=4 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 208/512 group_tiles=208/1024 y=4 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 224/512 group_tiles=224/1024 y=4 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 240/512 group_tiles=240/1024 y=4 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 256/512 group_tiles=256/1024 y=4 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 272/512 group_tiles=272/1024 y=8 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 288/512 group_tiles=288/1024 y=8 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 304/512 group_tiles=304/1024 y=8 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 320/512 group_tiles=320/1024 y=8 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 336/512 group_tiles=336/1024 y=8 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 352/512 group_tiles=352/1024 y=8 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 368/512 group_tiles=368/1024 y=8 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 384/512 group_tiles=384/1024 y=8 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 400/512 group_tiles=400/1024 y=12 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 416/512 group_tiles=416/1024 y=12 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 432/512 group_tiles=432/1024 y=12 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 448/512 group_tiles=448/1024 y=12 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 464/512 group_tiles=464/1024 y=12 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 480/512 group_tiles=480/1024 y=12 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 496/512 group_tiles=496/1024 y=12 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 512/512 group_tiles=512/1024 y=12 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 first_start=0 last_readback=24309227 sum_start_to_done=24232448
+TOTAL P8-F block C/C conv1 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=9437184 pair_FEED=9437184 acks=32768 empty_acks=24576 masked_nonzero8=317088
+P8-F C conv1 -> conv2 HWC handoff checked=50176
+P8-F tile=0 group=C y=0 x=0 oc_base=0 mask=ffff
+P8-F C start accepted t=991933755000 first LOAD mask=ffff
+P8-F C first ack tile=0 act=1152 wgt=576 t=991951065000
+P8-F block C/C conv2 16/512 group_tiles=528/1024 y=0 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 32/512 group_tiles=544/1024 y=0 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 48/512 group_tiles=560/1024 y=0 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 64/512 group_tiles=576/1024 y=0 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 80/512 group_tiles=592/1024 y=0 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 96/512 group_tiles=608/1024 y=0 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 112/512 group_tiles=624/1024 y=0 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 128/512 group_tiles=640/1024 y=0 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 144/512 group_tiles=656/1024 y=4 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 160/512 group_tiles=672/1024 y=4 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 176/512 group_tiles=688/1024 y=4 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 192/512 group_tiles=704/1024 y=4 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 208/512 group_tiles=720/1024 y=4 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 224/512 group_tiles=736/1024 y=4 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 240/512 group_tiles=752/1024 y=4 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 256/512 group_tiles=768/1024 y=4 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 272/512 group_tiles=784/1024 y=8 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 288/512 group_tiles=800/1024 y=8 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 304/512 group_tiles=816/1024 y=8 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 320/512 group_tiles=832/1024 y=8 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 336/512 group_tiles=848/1024 y=8 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 352/512 group_tiles=864/1024 y=8 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 368/512 group_tiles=880/1024 y=8 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 384/512 group_tiles=896/1024 y=8 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 400/512 group_tiles=912/1024 y=12 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 416/512 group_tiles=928/1024 y=12 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 432/512 group_tiles=944/1024 y=12 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 448/512 group_tiles=960/1024 y=12 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 464/512 group_tiles=976/1024 y=12 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 480/512 group_tiles=992/1024 y=12 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 496/512 group_tiles=1008/1024 y=12 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 512/512 group_tiles=1024/1024 y=12 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 first_start=24309252 last_readback=48618479 sum_start_to_done=24232448
+TOTAL P8-F block C/C conv2 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=9437184 pair_FEED=9437184 acks=32768 empty_acks=24576 masked_nonzero8=186272
+P8-F C/C block tiles=1024 final_INT8=50176 gap=25 block_cycles=48618479
+P8-F C/C HWC conv1=50176 conv2=50176 nonzero_skip=22213 shortcut_changes=13737
+P8-F layer3.1 chain checked tiles=1024 inputs=50176 sum_start_to_done=48464896
+P8-F F2 layer3.1 -> layer4.0 live HWC=50176
+PHASE PASS P8-C block mode=0 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=1048576 activation_writes8=1048576 pair_FEED=524288
+PHASE PASS P8-C block mode=1 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=9437184 activation_writes8=9437184 pair_FEED=4718592
+PHASE PASS P8-C block mode=2 tiles=256 valid=25088 tail=7680 prefixes=229376 final_INT32=32768 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+P8-F F2 edges_ns s30=235 r30=748840985 s31=748841235 r31=1235026025 s40=1235026275 r40=1841157265
+P8-F F2 cycles layer3.0=74884075 gap1=25 layer3.1=48618479 gap2=25 layer4.0=60613099 total=184115703
+P8-F F2 tiles=1536+1024+768 final_INT8=25088/25088
+PASS: P8-F F2 layer3.0 -> layer3.1 C/C -> layer4.0 3328-tile chain
+$finish called from file "<WORKSPACE>/resnet18_p8f_followup_f2_vcs/tb/tb_p8f_layer30_31_40.sv", line 146.
+$finish at simulation time        1841157280000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1841157280000 ps
+CPU Time:    992.070 seconds;       Data structure size:  25.0Mb
+Mon Dec 28 16:34:36 2026
