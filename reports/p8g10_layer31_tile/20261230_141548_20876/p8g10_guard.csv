@@ -1,0 +1,5 @@
+variant,origin_y,origin_x,oc_base,written_mask,bad_m,bad_lane,bad_accept,bad_bram_rd,bad_valid,bad_lane_valid,good_m,good_lane,good_accept,good_bram_rd,good_valid,good_lane_valid,good_value,drain_valid,drain_lane_valid
+reuse_2x2_full_skip,4,12,0,13107,2,0,0,0,0,0,13,1,1,1,1,1,7,0,0
+reuse_2x2_full_skip,4,12,248,13107,2,0,0,0,0,0,13,6,1,1,1,1,18,0,0
+reuse_2x2_full_skip,12,4,0,255,8,0,0,0,0,0,7,1,1,1,1,1,7,0,0
+reuse_2x2_full_skip,12,4,248,255,8,0,0,0,0,0,7,1,1,1,1,1,13,0,0

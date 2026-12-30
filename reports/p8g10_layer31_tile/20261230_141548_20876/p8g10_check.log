@@ -1,0 +1,32 @@
+MODEL (4, 4, 0) mask=ffff B/C/D/E cycles=[45281, 45281, 45281, 45281] last=[45409, 45409, 45409, 45409] B->E saved=0, 0.0000%, 1.000000x
+MODEL (4, 4, 248) mask=ffff B/C/D/E cycles=[45281, 45281, 45281, 45281] last=[45409, 45409, 45409, 45409] B->E saved=0, 0.0000%, 1.000000x
+MODEL (4, 12, 0) mask=3333 B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+MODEL (4, 12, 248) mask=3333 B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+MODEL (12, 4, 0) mask=00ff B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+MODEL (12, 4, 248) mask=00ff B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+MODEL guard (4, 12, 0): reject m=2, then m=13 lane=1 value=7
+MODEL guard (4, 12, 248): reject m=2, then m=13 lane=6 value=18
+MODEL guard (12, 4, 0): reject m=8, then m=7 lane=1 value=7
+MODEL guard (12, 4, 248): reject m=8, then m=7 lane=1 value=13
+MODEL expected rows {'tile_perf': 24, 'segments': 1280, 'groups': 96, 'readback': 2816}, guard=4
+p8g2 tile_perf: 6 checked
+p8g2 segments: 384 checked
+p8g2 readback: 768 checked
+p8g9 tile_perf: 4 checked
+p8g9 segments: 160 checked
+p8g9 groups: 16 checked
+p8g9 readback: 416 checked
+Historical checks passed: G2 six B cases and G9 corner B/C/D/E.
+p8g10 tile_perf: 24 checked
+p8g10 segments: 1280 checked
+p8g10 groups: 96 checked
+p8g10 readback: 2816 checked
+G10 guard: 4 checked
+Run log: one P8-G10 PASS marker. Review waveforms and assertions separately.
+CSV (4, 4, 0) mask=ffff B/C/D/E cycles=[45281, 45281, 45281, 45281] last=[45409, 45409, 45409, 45409] B->E saved=0, 0.0000%, 1.000000x
+CSV (4, 4, 248) mask=ffff B/C/D/E cycles=[45281, 45281, 45281, 45281] last=[45409, 45409, 45409, 45409] B->E saved=0, 0.0000%, 1.000000x
+CSV (4, 12, 0) mask=3333 B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+CSV (4, 12, 248) mask=3333 B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+CSV (12, 4, 0) mask=00ff B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+CSV (12, 4, 248) mask=00ff B/C/D/E cycles=[45281, 32481, 22689, 22641] last=[45409, 32609, 22817, 22705] B->E saved=22640, 49.9989%, 1.999956x
+G10 CSV checks passed. RTL sign-off requires the run log and waveform review.

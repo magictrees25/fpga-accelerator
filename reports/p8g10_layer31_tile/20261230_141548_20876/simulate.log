@@ -1,0 +1,81 @@
+Time resolution is 1 ps
+P8-G10 layer3.1.conv1 vectors=D:/resnetcnn/experiments/p8g_tile/P8G10/reference/p7f_layer3_1 results=D:/resnetcnn/experiments/p8g_tile/P8G10/reports/p8g10_layer31_tile/20261230_141548_20876
+P8-G10 SQUARE=1 ACT_REUSE=1 MASK_TAIL_CENTERS=1 FULL_LAYER=0
+P8-G10 skip settings (load/compute/output) B=000 C=100 D=110 E=111
+P8-G10 decoded FFFF/3333/00FF/0033/0020/0400/0000=f/5/3/1/1/8/0 pick 0100/0000=110/000
+P8-G10 decoder checks passed: seven masks and two candidate sets
+P8-G10 point=0 origin=(4,4) oc_base=0 mask=ffff t=0
+P8-G10 reuse_2x2 origin=(4,4) oc_base=0 flags=000 mask=ffff start_ns=235 done_ns=453045 last_req_ns=454325
+P8-G10 reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_skip origin=(4,4) oc_base=0 flags=100 mask=ffff start_ns=454575 done_ns=907385 last_req_ns=908665
+P8-G10 reuse_2x2_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_joint origin=(4,4) oc_base=0 flags=110 mask=ffff start_ns=908915 done_ns=1361725 last_req_ns=1363005
+P8-G10 reuse_2x2_joint completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_joint LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_full_skip origin=(4,4) oc_base=0 flags=111 mask=ffff start_ns=1363255 done_ns=1816065 last_req_ns=1817345
+P8-G10 reuse_2x2_full_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_full_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 point=0 verified 128 HWC values per variant
+P8-G10 point=1 origin=(4,4) oc_base=248 mask=ffff t=1817360000
+P8-G10 reuse_2x2 origin=(4,4) oc_base=248 flags=000 mask=ffff start_ns=1817595 done_ns=2270405 last_req_ns=2271685
+P8-G10 reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_skip origin=(4,4) oc_base=248 flags=100 mask=ffff start_ns=2271935 done_ns=2724745 last_req_ns=2726025
+P8-G10 reuse_2x2_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_joint origin=(4,4) oc_base=248 flags=110 mask=ffff start_ns=2726275 done_ns=3179085 last_req_ns=3180365
+P8-G10 reuse_2x2_joint completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_joint LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_full_skip origin=(4,4) oc_base=248 flags=111 mask=ffff start_ns=3180615 done_ns=3633425 last_req_ns=3634705
+P8-G10 reuse_2x2_full_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_full_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 point=1 verified 128 HWC values per variant
+P8-G10 point=2 origin=(4,12) oc_base=0 mask=3333 t=3634720000
+P8-G10 reuse_2x2 origin=(4,12) oc_base=0 flags=000 mask=3333 start_ns=3634955 done_ns=4087765 last_req_ns=4089045
+P8-G10 reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G10 reuse_2x2_skip origin=(4,12) oc_base=0 flags=100 mask=3333 start_ns=4089295 done_ns=4414105 last_req_ns=4415385
+P8-G10 reuse_2x2_skip completed start_to_done=32481 start_to_last_read=32609 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_skip LOAD=12929 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=9216
+P8-G10 reuse_2x2_joint origin=(4,12) oc_base=0 flags=110 mask=3333 start_ns=4415635 done_ns=4642525 last_req_ns=4643805
+P8-G10 reuse_2x2_joint completed start_to_done=22689 start_to_last_read=22817 acks=32 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_joint LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_full_skip origin=(4,12) oc_base=0 flags=111 mask=3333 start_ns=4644055 done_ns=4870465 last_req_ns=4871105
+P8-G10 reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=3333
+P8-G10 reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G10 guard origin=(4,12) oc_base=0 rejected m=2, read m=13 lane=1 value=7 t=4871147000
+P8-G10 point=2 verified 64 HWC values per variant
+P8-G10 point=3 origin=(4,12) oc_base=248 mask=3333 t=4871147000
+P8-G10 reuse_2x2 origin=(4,12) oc_base=248 flags=000 mask=3333 start_ns=4871385 done_ns=5324195 last_req_ns=5325475
+P8-G10 reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G10 reuse_2x2_skip origin=(4,12) oc_base=248 flags=100 mask=3333 start_ns=5325725 done_ns=5650535 last_req_ns=5651815
+P8-G10 reuse_2x2_skip completed start_to_done=32481 start_to_last_read=32609 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_skip LOAD=12929 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=9216
+P8-G10 reuse_2x2_joint origin=(4,12) oc_base=248 flags=110 mask=3333 start_ns=5652065 done_ns=5878955 last_req_ns=5880235
+P8-G10 reuse_2x2_joint completed start_to_done=22689 start_to_last_read=22817 acks=32 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_joint LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_full_skip origin=(4,12) oc_base=248 flags=111 mask=3333 start_ns=5880485 done_ns=6106895 last_req_ns=6107535
+P8-G10 reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=3333
+P8-G10 reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G10 guard origin=(4,12) oc_base=248 rejected m=2, read m=13 lane=6 value=18 t=6107577000
+P8-G10 point=3 verified 64 HWC values per variant
+P8-G10 point=4 origin=(12,4) oc_base=0 mask=00ff t=6107577000
+P8-G10 reuse_2x2 origin=(12,4) oc_base=0 flags=000 mask=00ff start_ns=6107815 done_ns=6560625 last_req_ns=6561905
+P8-G10 reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G10 reuse_2x2_skip origin=(12,4) oc_base=0 flags=100 mask=00ff start_ns=6562155 done_ns=6886965 last_req_ns=6888245
+P8-G10 reuse_2x2_skip completed start_to_done=32481 start_to_last_read=32609 acks=64 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_skip LOAD=12929 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=9216
+P8-G10 reuse_2x2_joint origin=(12,4) oc_base=0 flags=110 mask=00ff start_ns=6888495 done_ns=7115385 last_req_ns=7116665
+P8-G10 reuse_2x2_joint completed start_to_done=22689 start_to_last_read=22817 acks=32 posts=16 reads=128 mask=ffff
+P8-G10 reuse_2x2_joint LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G10 reuse_2x2_full_skip origin=(12,4) oc_base=0 flags=111 mask=00ff start_ns=7116915 done_ns=7343325 last_req_ns=7343965
+P8-G10 reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=00ff
+P8-G10 reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G10 guard origin=(12,4) oc_base=0 rejected m=8, read m=7 lane=

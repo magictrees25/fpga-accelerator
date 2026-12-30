@@ -1,0 +1,50 @@
+simulate.log: matching partial transcript, 20 of 24 formal runs. Full transcript: vivado_xsim.log.
+VCD clock rising edges: 858044 end ns 8580437
+VCD/CSV/log agreement: 24 starts, done edges and last reads; 1280 sums; 96 group counters; 2816 response values; 4 guard tests.
+(4, 4, 0, 'B') ns 235 453045 454325 sums 64 reads 128 zero/stale 0 0
+(4, 4, 0, 'C') ns 454575 907385 908665 sums 64 reads 128 zero/stale 0 0
+(4, 4, 0, 'D') ns 908915 1361725 1363005 sums 64 reads 128 zero/stale 0 0
+(4, 4, 0, 'E') ns 1363255 1816065 1817345 sums 64 reads 128 zero/stale 0 0
+(4, 4, 248, 'B') ns 1817595 2270405 2271685 sums 64 reads 128 zero/stale 0 0
+(4, 4, 248, 'C') ns 2271935 2724745 2726025 sums 64 reads 128 zero/stale 0 0
+(4, 4, 248, 'D') ns 2726275 3179085 3180365 sums 64 reads 128 zero/stale 0 0
+(4, 4, 248, 'E') ns 3180615 3633425 3634705 sums 64 reads 128 zero/stale 0 0
+(4, 12, 0, 'B') ns 3634955 4087765 4089045 sums 64 reads 128 zero/stale 0 0
+(4, 12, 0, 'C') ns 4089295 4414105 4415385 sums 64 reads 128 zero/stale 9216 9216
+  recover ns: LOAD, START_K, clear, FEED, sum [4251715, 4267735, 4267745, 4267755] 4270765
+  route [[4202505, 0, 5, 5, 'LOAD', 1, 2, 0], [4251705, 1, 7, 6, 'LOAD', 2, 8, 0], [4364905, 2, 13, 7, 'LOAD', 3, 10, 0], [4414105, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(4, 12, 0, 'D') ns 4415635 4642525 4643805 sums 32 reads 128 zero/stale 0 0
+  recover ns: LOAD, START_K, clear, FEED, sum [4529095, 4545115, 4545125, 4545135] 4548145
+  route [[4528845, 0, 5, 5, 'SEND_POST', 1, 2, 3], [4529085, 1, 7, 6, 'LOAD', 2, 8, 0], [4642285, 2, 13, 7, 'SEND_POST', 3, 10, 3], [4642525, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(4, 12, 0, 'E') ns 4644055 4870465 4871105 sums 32 reads 64 zero/stale 0 0
+  recover ns: LOAD, START_K, clear, FEED, sum [4757275, 4773295, 4773305, 4773315] 4776325
+  guard ns: bad/good/drain [4871125, 4871135, 4871145]
+  route [[4757265, 0, 5, 6, 'LOAD', 2, 8, 0], [4870465, 2, 13, 0, 'FINISH', 2, 13, 3]]
+(4, 12, 248, 'B') ns 4871385 5324195 5325475 sums 64 reads 128 zero/stale 0 0
+(4, 12, 248, 'C') ns 5325725 5650535 5651815 sums 64 reads 128 zero/stale 9216 9216
+  recover ns: LOAD, START_K, clear, FEED, sum [5488145, 5504165, 5504175, 5504185] 5507195
+  route [[5438935, 0, 5, 5, 'LOAD', 1, 2, 0], [5488135, 1, 7, 6, 'LOAD', 2, 8, 0], [5601335, 2, 13, 7, 'LOAD', 3, 10, 0], [5650535, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(4, 12, 248, 'D') ns 5652065 5878955 5880235 sums 32 reads 128 zero/stale 0 0
+  recover ns: LOAD, START_K, clear, FEED, sum [5765525, 5781545, 5781555, 5781565] 5784575
+  route [[5765275, 0, 5, 5, 'SEND_POST', 1, 2, 3], [5765515, 1, 7, 6, 'LOAD', 2, 8, 0], [5878715, 2, 13, 7, 'SEND_POST', 3, 10, 3], [5878955, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(4, 12, 248, 'E') ns 5880485 6106895 6107535 sums 32 reads 64 zero/stale 0 0
+  recover ns: LOAD, START_K, clear, FEED, sum [5993705, 6009725, 6009735, 6009745] 6012755
+  guard ns: bad/good/drain [6107555, 6107565, 6107575]
+  route [[5993695, 0, 5, 6, 'LOAD', 2, 8, 0], [6106895, 2, 13, 0, 'FINISH', 2, 13, 3]]
+(12, 4, 0, 'B') ns 6107815 6560625 6561905 sums 64 reads 128 zero/stale 0 0
+(12, 4, 0, 'C') ns 6562155 6886965 6888245 sums 64 reads 128 zero/stale 9216 9216
+  route [[6675365, 0, 5, 5, 'LOAD', 1, 2, 0], [6788565, 1, 7, 6, 'LOAD', 2, 8, 0], [6837765, 2, 13, 7, 'LOAD', 3, 10, 0], [6886965, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(12, 4, 0, 'D') ns 6888495 7115385 7116665 sums 32 reads 128 zero/stale 0 0
+  route [[7001705, 0, 5, 5, 'LOAD', 1, 2, 0], [7114905, 1, 7, 6, 'SEND_POST', 2, 8, 3], [7115145, 2, 13, 7, 'SEND_POST', 3, 10, 3], [7115385, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(12, 4, 0, 'E') ns 7116915 7343325 7343965 sums 32 reads 64 zero/stale 0 0
+  guard ns: bad/good/drain [7343985, 7343995, 7344005]
+  route [[7230125, 0, 5, 5, 'LOAD', 1, 2, 0], [7343325, 1, 7, 0, 'FINISH', 1, 7, 3]]
+(12, 4, 248, 'B') ns 7344245 7797055 7798335 sums 64 reads 128 zero/stale 0 0
+(12, 4, 248, 'C') ns 7798585 8123395 8124675 sums 64 reads 128 zero/stale 9216 9216
+  route [[7911795, 0, 5, 5, 'LOAD', 1, 2, 0], [8024995, 1, 7, 6, 'LOAD', 2, 8, 0], [8074195, 2, 13, 7, 'LOAD', 3, 10, 0], [8123395, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(12, 4, 248, 'D') ns 8124925 8351815 8353095 sums 32 reads 128 zero/stale 0 0
+  route [[8238135, 0, 5, 5, 'LOAD', 1, 2, 0], [8351335, 1, 7, 6, 'SEND_POST', 2, 8, 3], [8351575, 2, 13, 7, 'SEND_POST', 3, 10, 3], [8351815, 3, 15, 0, 'FINISH', 3, 15, 3]]
+(12, 4, 248, 'E') ns 8353345 8579755 8580395 sums 32 reads 64 zero/stale 0 0
+  guard ns: bad/good/drain [8580415, 8580425, 8580435]
+  route [[8466555, 0, 5, 5, 'LOAD', 1, 2, 0], [8579755, 1, 7, 0, 'FINISH', 1, 7, 3]]
+Captured windows: 14
