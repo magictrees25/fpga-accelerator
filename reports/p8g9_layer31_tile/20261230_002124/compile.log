@@ -1,0 +1,30 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/conv_activation_bram_shared_p5.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv_activation_bram_shared_p5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/conv_weight_bram_reader_p5_shared.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module conv_weight_bram_reader_p5_shared
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/fpga_system_top_p8g9_layer31_shape_tile.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fpga_system_top_p8g9_layer31_shape_tile
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/pkg_accelerator.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/k_tile_controller_p2.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module k_tile_controller_p2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/mac_unit.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module mac_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/output_bram.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module output_bram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module p8f_layer31_tile_case
+INFO: [VRFC 10-311] analyzing module tb_fpga_system_top_p8f_layer3_1_tile_perf
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/tb/p8g9_layer31_tile_case.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module p8g9_layer31_tile_case
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/requant_branch_p8b.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module requant_branch_p8b
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/sync_fmap_bram.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sync_fmap_bram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/sync_weight_bram.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sync_weight_bram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/rtl/systolic_array_p2.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module systolic_array_p2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/tb/tb_p8g9_layer31_tile_perf.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_p8g9_layer31_tile_perf
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/resnetcnn/experiments/p8g_tile/P8G7/verification_results/p8g9_layer31_tile.sim/p8g9_layer31_tile.sim/sim_p8g9_layer31_tile/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

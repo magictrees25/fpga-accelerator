@@ -1,0 +1,4 @@
+m=2 lane=0 old_word=1234567812345678123456781234567812345678123456781234567812345678 old_mask=ff written=0033 rd_accept=0 bram_rd_en=0
+m=2 out_rd_valid=0 out_rd_lane_valid=0
+m=5 lane=7 out_rd_valid=1 out_rd_lane_valid=1 value=51 expected=51
+PASS: old output blocked and legal output preserved
