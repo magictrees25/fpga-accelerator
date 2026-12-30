@@ -1,0 +1,58 @@
+Command: ./simv -l sim.log +P7H_LAYER41_DATA_DIR=VCS_ROOT/resnet18_p8e_layer41_block_vcs/reference/p7h_layer4_1
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 23 20:34 2026
+P8-D/P8-E block conv1 16/256 y=0 x=0 oc=120 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 32/256 y=0 x=0 oc=248 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 48/256 y=0 x=0 oc=376 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 64/256 y=0 x=0 oc=504 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 80/256 y=0 x=4 oc=120 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 96/256 y=0 x=4 oc=248 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 112/256 y=0 x=4 oc=376 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 128/256 y=0 x=4 oc=504 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 144/256 y=4 x=0 oc=120 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 160/256 y=4 x=0 oc=248 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 176/256 y=4 x=0 oc=376 p8d=131425 p8e=94561
+HANDOFF P8-E conv1 -> conv2: 25088 live HWC bytes
+P8-D/P8-E block conv1 192/256 y=4 x=0 oc=504 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 208/256 y=4 x=4 oc=120 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 224/256 y=4 x=4 oc=248 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 240/256 y=4 x=4 oc=376 p8d=131425 p8e=94561
+P8-D/P8-E block conv1 256/256 y=4 x=4 oc=504 p8d=131425 p8e=94561
+TOTAL P8-D reuse4_conv1 conv1 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv1 sum_start_to_done=33644800 first_start_to_last_readback=33682923 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+P8-D reuse4_conv1 handed off 25088 live conv1 HWC samples to conv2
+P8-D/P8-E block conv2 16/256 y=0 x=0 oc=120 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 32/256 y=0 x=0 oc=248 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 48/256 y=0 x=0 oc=376 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 64/256 y=0 x=0 oc=504 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 80/256 y=0 x=4 oc=120 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 96/256 y=0 x=4 oc=248 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 112/256 y=0 x=4 oc=376 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 128/256 y=0 x=4 oc=504 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 144/256 y=4 x=0 oc=120 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 160/256 y=4 x=0 oc=248 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 176/256 y=4 x=0 oc=376 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 192/256 y=4 x=0 oc=504 p8d=186673 p8e=186673
+TOTAL P8-D reuse4_conv1 conv2 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv2 sum_start_to_done=47788288 first_start_to_last_readback=47826411 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+P8-D/P8-E block conv2 208/256 y=4 x=4 oc=120 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 224/256 y=4 x=4 oc=248 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 240/256 y=4 x=4 oc=376 p8d=186673 p8e=186673
+P8-D/P8-E block conv2 256/256 y=4 x=4 oc=504 p8d=186673 p8e=186673
+TOTAL P8-D reuse4_conv1 conv2 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv2 sum_start_to_done=47788288 first_start_to_last_readback=47826411 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+BLOCK P8-D reuse4_conv1 tiles=512 conv1_first_start_to_conv2_last_readback=81509355
+PERF P8-D/P8-E block conv1_sum_start_to_done p8d=33644800 p8e=24207616 saved=9437184 reduction_pct=28.0495
+PERF P8-D/P8-E block conv1_first_start_to_last_readback p8d=33682923 p8e=24245739 saved=9437184 reduction_pct=28.0177
+PERF P8-D/P8-E block conv1_to_conv2_gap p8d=21 p8e=21 saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E block conv2_sum_start_to_done p8d=47788288 p8e=47788288 saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E block conv2_first_start_to_last_readback p8d=47826411 p8e=47826411 saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E block conv1_first_start_to_conv2_last_readback p8d=81509355 p8e=72072171 saved=9437184 reduction_pct=11.5780
+PASS: P8-D/P8-E layer4.1 residual block 512-tile comparison
+$finish called from file "VCS_ROOT/resnet18_p8e_layer41_block_vcs/tb/tb_fpga_system_top_p8e_layer4_1_block.sv", line 157.
+$finish at simulation time         815093800000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 815093800000 ps
+CPU Time:    289.330 seconds;       Data structure size:  25.7Mb
+Wed Dec 23 20:39:41 2026

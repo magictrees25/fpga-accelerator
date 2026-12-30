@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Sun Dec 27 15:16:36 2026
+# Process ID: 28444
+# Current directory: WORKSPACE/tmp/p9c_smart_sl/sim1
+# Command line: xsim.exe -log simulate.log -mode tcl -source {xsim.dir/p9c_board/xsim_script.tcl}
+# Log file: WORKSPACE/tmp/p9c_smart_sl/sim1/simulate.log
+# Journal file: WORKSPACE/tmp/p9c_smart_sl/sim1\xsim.jou
+# Running On: BUILD_HOST, OS: Windows, CPU Frequency: 3500 MHz, CPU Physical cores: 12, Host memory: 17066 MB
+#-----------------------------------------------------------
+source xsim.dir/p9c_board/xsim_script.tcl
+# xsim {p9c_board} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+P9C AXI: starts=2 dones=2 loads=256 act=147456 weights=36864 reads=256
+P9C AXI: matched A=128 B=128 changed=9
+P9C AXI PASS
+$finish called at time : 11601140 ns : File "WORKSPACE/tmp/p9c_smart_sl/sim1/tb_smart_sl.sv" Line 94
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:07 . Memory (MB): peak = 198.383 ; gain = 0.000
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 27 15:16:45 2026...

@@ -1,0 +1,23 @@
+Time resolution is 1 ps
+P8-E y=0 x=0 oc_base=0 tile=0 start_to_done=94561 valid=128 tail=0 masked_nonzero_bytes=0
+P8-D reuse4 y=0 x=0 oc_base=0 tile=0 start_to_done=131425 valid=128 tail=0
+P8-E y=4 x=0 oc_base=504 tile=1 start_to_done=94561 valid=96 tail=32 masked_nonzero_bytes=1017
+P8-D reuse4 y=4 x=0 oc_base=504 tile=1 start_to_done=131425 valid=96 tail=32
+P8-E y=0 x=4 oc_base=0 tile=2 start_to_done=94561 valid=96 tail=32 masked_nonzero_bytes=922
+P8-E y=4 x=4 oc_base=504 tile=3 start_to_done=94561 valid=72 tail=56 masked_nonzero_bytes=1574
+P8-D reuse4 y=0 x=4 oc_base=0 tile=2 start_to_done=131425 valid=96 tail=32
+P8-E y=4 x=0 oc_base=0 tile=4 start_to_done=94561 valid=96 tail=32 masked_nonzero_bytes=1017
+P8-D reuse4 y=4 x=4 oc_base=504 tile=3 start_to_done=131425 valid=72 tail=56
+P8-E y=0 x=0 oc_base=504 tile=5 start_to_done=94561 valid=128 tail=0 masked_nonzero_bytes=0
+P8-D reuse4 y=4 x=0 oc_base=0 tile=4 start_to_done=131425 valid=96 tail=32
+P8-E y=4 x=4 oc_base=0 tile=6 start_to_done=94561 valid=72 tail=56 masked_nonzero_bytes=1574
+P8-E y=0 x=4 oc_base=504 tile=7 start_to_done=94561 valid=96 tail=32 masked_nonzero_bytes=922
+P8-D reuse4 y=0 x=0 oc_base=504 tile=5 start_to_done=131425 valid=128 tail=0
+P8-D reuse4 y=4 x=4 oc_base=0 tile=6 start_to_done=131425 valid=72 tail=56
+P8-D reuse4 y=0 x=4 oc_base=504 tile=7 start_to_done=131425 valid=96 tail=32
+TOTAL P8-D reuse4 cycles=1051400 starts=8 dones=8 prefix_INT32=7168 final_INT32=1024 sync_reads=1024 valid_INT8=784 tail_reads=240
+TOTAL P8-E tiles=8 acks=1024 valid_INT8=784 tail_reads=240 prefix_INT32=7168 final_INT32=1024 masked_nonzero8=7026 weight_writes64=147456 pair_FEED=294912
+PERF P8-D/P8-E 8 tiles p8d_cycles=1051400 p8e_cycles=756488 saved=294912 reduction_pct=28.0495 activation_writes8=589824->294912
+PASS: P8-D/P8-E layer4.1.conv1 8-tile comparison, report=p8e_layer41_conv1_8tiles.csv
+$finish called at time : 10525960 ns : File "PROJECT/tb/tb_fpga_system_top_p8e_layer4_1_conv1_8tiles.sv" Line 402
+INFO: xsimkernel Simulation Memory Usage: 469296 KB (Peak: 469296 KB), Simulation CPU Usage: 36390 ms

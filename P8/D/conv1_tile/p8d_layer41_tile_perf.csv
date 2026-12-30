@@ -1,0 +1,5 @@
+variant,conv,pipelined_post,start_to_done,weight_loads,weight_writes64,activation_writes8,pair_FEED,prefix_int32,final_int32,sync_int8_reads
+p7h,1,0,186673,128,73728,73728,36864,896,128,128
+p7h,2,0,186673,128,73728,73728,36864,896,128,128
+position,1,1,186721,128,73728,73728,36864,896,128,128
+reuse4,1,1,131425,32,18432,73728,36864,896,128,128

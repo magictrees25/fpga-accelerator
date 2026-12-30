@@ -1,0 +1,36 @@
+ECHO 处于关闭状态。
+ECHO 处于关闭状态。
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z020
+PS silicon ID=0x30800100
+JTAG boot confirmed. Resetting system.
+Programming XC7Z020
+Initializing PS7 and PL clocks
+F8000910:   00000018
+
+F8000240:   00000000
+
+F8000900:   0000000F
+
+F8000170:   00400800
+
+Loading Cortex-A9 program into OCM
+pc: 00010000
+
+DDR scratch readback PASS
+Reading AXI signature at 0x43C0001C
+P9D signature=0x50394431
+Starting Cortex-A9 for 256 Tiles
+Completed 34/256 Tiles
+Completed 68/256 Tiles
+Completed 103/256 Tiles
+Completed 139/256 Tiles
+Completed 174/256 Tiles
+Completed 211/256 Tiles
+Completed 247/256 Tiles
+P9D full state=0x50415353 result=0 target=256 completed=256 starts=256 dones=256 reads=32768 words=7110656
+ARM valid=25088/25088 tail=7680/7680
+DDR verified=25088/25088 untouched=0
+P9D full PASS

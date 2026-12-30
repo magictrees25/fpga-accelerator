@@ -1,0 +1,211 @@
+{
+  "baseline": "Baseline V1",
+  "archive_date": "2026-10-29",
+  "scope": "User-run TB-driven full-layer RTL simulation; no board/DDR measurement and no K=576 timing-closure claim",
+  "source_directory": "PROJECT\\fpga_ai_accelerator\\fpga_ai_accelerator.sim\\sim_1\\behav\\xsim",
+  "csv_files": [
+    {
+      "name": "layer1_baseline_tiles.csv",
+      "bytes": 64387,
+      "sha256": "E085319F1DA99EF86EAFA11FF87715730C5F3D92ADB30DF49912B0530D6A43DC",
+      "source_last_write": "2026-10-29T15:37:54.9050653+08:00"
+    },
+    {
+      "name": "layer1_baseline_summary.csv",
+      "bytes": 3107,
+      "sha256": "C6DEAFFEFA29A34C3DAD1171D9822231D9B10BBA2882298BAF3AAC0E51135606",
+      "source_last_write": "2026-10-29T15:37:54.9212225+08:00"
+    }
+  ],
+  "code_hash_note": "Current RTL/TB hashes at analysis time; not authenticated provenance of the earlier simulator build.",
+  "current_code_files": [
+    {
+      "path": "PROJECT\\rtl\\axi_stream_input.sv",
+      "sha256": "87C1579EC6C2BF180BD8C665DB330CD75290A2FE74150F92648D017547982C25"
+    },
+    {
+      "path": "PROJECT\\rtl\\axi_stream_output.sv",
+      "sha256": "2879C860F5128805F3A2BD2A6B801877AA0C81B15CDB603C62583B37EE9FF84B"
+    },
+    {
+      "path": "PROJECT\\rtl\\conv_accelerator_top.sv",
+      "sha256": "2AC38BCD3896C89457A019DC25EC6528F101FCF5367A6D53C986C32FDF4F51BC"
+    },
+    {
+      "path": "PROJECT\\rtl\\conv_accelerator_top_outmem.sv",
+      "sha256": "3BB6246D3B2E6BF28B0B5FB275FCEA1B3290181C9D2EF85857267F9F9EDA5C3E"
+    },
+    {
+      "path": "PROJECT\\rtl\\conv_addr_gen.sv",
+      "sha256": "AB4687CA6A6DCFB382B4C007B3E983A3667606439EC73124F3A2C9A8E4E60235"
+    },
+    {
+      "path": "PROJECT\\rtl\\conv_addr_gen_optimized_replacement.sv",
+      "sha256": "AB4687CA6A6DCFB382B4C007B3E983A3667606439EC73124F3A2C9A8E4E60235"
+    },
+    {
+      "path": "PROJECT\\rtl\\conv_bram_reader.sv",
+      "sha256": "E59A10A7AD63222C5C85B3276A7DD33EFF9F7C27CDDCB3FC0C11D2F86E3882C4"
+    },
+    {
+      "path": "PROJECT\\rtl\\conv_weight_bram_reader.sv",
+      "sha256": "0948DFB1EF1D034C3ED1CFC6A38410ED9149C48DF928CD03B79DA45605FAE7DB"
+    },
+    {
+      "path": "PROJECT\\rtl\\fpga_system_top.sv",
+      "sha256": "AD3FAE1E3939A1A2140892367171BEDD565FB2CF41A27070F45F2B0469AE471E"
+    },
+    {
+      "path": "PROJECT\\rtl\\fpga_system_top_layer1_tile.sv",
+      "sha256": "D3DD92D7F2EB261359C549D84F3F0572621FF88E84C8EB0E9E67FC358A75D6D6"
+    },
+    {
+      "path": "PROJECT\\rtl\\fpga_system_top_m9_n16_k72.sv",
+      "sha256": "4A4FA14F00706E7014FB6C68DCDE40A145D25823DCCB7AFD740EB2EEEAFE0222"
+    },
+    {
+      "path": "PROJECT\\rtl\\gemm_mn_controller.sv",
+      "sha256": "E5571490362E02220EA95C5EE5C45B81F611977BABFD756E574AE454ED2B1BE0"
+    },
+    {
+      "path": "PROJECT\\rtl\\gemm_mn_controller_mem.sv",
+      "sha256": "2FD74EC50C83902908EA961115B6AC9D3E82CDC710FF8568BF1D906B439F7893"
+    },
+    {
+      "path": "PROJECT\\rtl\\gemm_m_controller.sv",
+      "sha256": "66017FC59EC5025B15F9306BBF7F94F0BFDA79332060366D8F6AF11F1F7CBE0F"
+    },
+    {
+      "path": "PROJECT\\rtl\\inference_accelerator_top.sv",
+      "sha256": "6F03B973E4DFB0A43BFEBFBB04887064CB0EE6FB55CDF9919FA0384FBEDF02DC"
+    },
+    {
+      "path": "PROJECT\\rtl\\k_tile_controller.sv",
+      "sha256": "BF8653C4400D35384F6C10E52735BD1FD5630FE6CFBE41C9181EC832EB0133C7"
+    },
+    {
+      "path": "PROJECT\\rtl\\layer_ctrl_fsm.sv",
+      "sha256": "45C0BEE12F01CCF5DE9CF24BB8A4CC699294EDC68FC94CB674F64BC27A453969"
+    },
+    {
+      "path": "PROJECT\\rtl\\mac_unit.sv",
+      "sha256": "34660073E095462589885AB0ADD2E0426B64B64926769713DB1A0F485693A3BE"
+    },
+    {
+      "path": "PROJECT\\rtl\\output_bram.sv",
+      "sha256": "071CA99B0FB0AA1541515943752FD79E7CA380FE19CA5DFDB47D73866B163C4C"
+    },
+    {
+      "path": "PROJECT\\rtl\\pkg_accelerator.sv",
+      "sha256": "255A1C00DBA5524A3DABAED29F395811644487FA7E3FC381D5F9D6908CD69981"
+    },
+    {
+      "path": "PROJECT\\rtl\\quantize_unit.sv",
+      "sha256": "A02AA19D9AD538694B9F49A01DC18D27F779A515C79EF947230EC3F751167669"
+    },
+    {
+      "path": "PROJECT\\rtl\\sram_controller.sv",
+      "sha256": "8D818B0427931FC1355B9BCB955A0BF14EAF7558E2B290335EAC7552F8C1326D"
+    },
+    {
+      "path": "PROJECT\\rtl\\sync_fmap_bram.sv",
+      "sha256": "5F5B105CC502ECB896E1B7AF23020B4F484791C93C85F970517C8D1C6A6A9258"
+    },
+    {
+      "path": "PROJECT\\rtl\\sync_weight_bram.sv",
+      "sha256": "FD301213A979C84993E0AF644A2FA5473E6825ED76B7089525FFBFB7412955E9"
+    },
+    {
+      "path": "PROJECT\\rtl\\systolic_array.sv",
+      "sha256": "1B3C7634D9F6EDA967EA1780A8F7E99D57E8A4E0CE2652FD20E42F3F38270080"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv3x3_mn_controller.sv",
+      "sha256": "845EB7D7DFBA2A3B651485837623BB03C75BA9409AA379AFF86097422BD913A5"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv3x3_mn_controller_addrgen.sv",
+      "sha256": "03A39477B034F757FFA3CC5513C74460BEBC86740662FC5FBD4CB512E14EF0F5"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv3x3_mn_controller_dualbram.sv",
+      "sha256": "35B0ED7BD8E1C7664EFBA06EF780F44476A71E4AA2C12FE4D19A6F7D9B0EA7CD"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv3x3_mn_controller_syncbram.sv",
+      "sha256": "7489D37A91D53B0EDFFBE0BF2EBD2F7944602E8613EBE85427934075274229B8"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv_accelerator_top.sv",
+      "sha256": "81191E545EC5EF5FBA9473244B6949FA745B0020A45B595BC6E24B79BD0D5BAE"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv_accelerator_top_outmem.sv",
+      "sha256": "EABAEC04589AA65BDCCAF034F1D77A3DDF6CD2E6A25E28DD6C90D1196ED4DAFE"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv_addr_gen.sv",
+      "sha256": "A39DFA2622AF57DE4F2810CC9A7258296610BA92F4595532C6706EFF7B70008A"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_conv_addr_gen_optimized.sv",
+      "sha256": "8C9CDBC6F5530836686ED7E46DA6D4F7BF6C74A433BAB1419700EC4335B49A81"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top.sv",
+      "sha256": "983E77E21B4037A8618ABE9B06B3C02DABAD9EF118069336F3F1B1101DADEF39"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top_conv1x1_s2.sv",
+      "sha256": "5A3A14FFE205A64D2C4427F450057B334AFE4F8C739571FB2F73F53756A40A08"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top_layer1_392tiles.sv",
+      "sha256": "719BA33460327E884D91F8DA7FD3610018A99C3B4A4D0E4828FF31B35856AD75"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top_layer1_8tiles.sv",
+      "sha256": "9B1C73C89412295FBC3E2303B52262790861968465C670BD9F5B31009DE0A363"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top_layer1_baseline_perf.sv",
+      "sha256": "49D756CBE3F327B9AD3B21246A0E70A55D77AF0B932D6DD8E220CB33AFAFE497"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top_layer1_tile.sv",
+      "sha256": "A70B2F915DDEB81B2E2FEB728686EFEACF128B1ADA1C690425B6FBFDD23B90F5"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top_m9_n16_k72.sv",
+      "sha256": "575BF0145B07113CD67E8EF0ACCA4BE11B7FB69CB88D385A6048330019FF76E4"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_fpga_system_top_padding_stride.sv",
+      "sha256": "28F2BC63A9FC86A359AB357C5D6150130BBDD727931E4DF1F5ECD5DFAC462369"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_gemm_mn_controller.sv",
+      "sha256": "C252D082CEA34324BF9F3C77E49959FD0492983C1E3670DFCE89D26D46D2313C"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_gemm_m_controller.sv",
+      "sha256": "C202063223233814322A3B6D498DF33BB9DC507B23BBB5152A06D1AA75234AB8"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_inference_accelerator.sv",
+      "sha256": "EEE539B63F4109F5200485603FAA961D238E9B78AB3E3ECF378691FDCDF4943E"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_k_tile_controller.sv",
+      "sha256": "E71417DCD0D16BDA6F152B3DB1898FA3A30CC25DA51DB19C38040B816A3FD002"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_k_tile_controller_k27.sv",
+      "sha256": "5D6C181A731D420849E8D70AD6D704F85BD0B64B2A81D23C7FEAA7089191F0B7"
+    },
+    {
+      "path": "PROJECT\\tb\\tb_output_bram.sv",
+      "sha256": "3CDA1DA514C15F214F4D616791176B54D3CDA9070FBFB07FDF87DF6DB8C859E5"
+    }
+  ]
+}

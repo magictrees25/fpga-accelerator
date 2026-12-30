@@ -1,0 +1,31 @@
+ECHO 处于关闭状态。
+ECHO 处于关闭状态。
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z020
+PS silicon ID=0x30800100
+JTAG boot confirmed. Resetting system.
+Programming XC7Z020
+Initializing PS7 and PL clocks
+F8000910:   00000018
+
+F8000240:   00000000
+
+F8000900:   0000000F
+
+F8000170:   00400800
+
+Loading Cortex-A9 program into OCM
+pc: 00010000
+
+Reading AXI signature at 0x43C0001C
+P9B signature=0x50394231
+Starting Cortex-A9
+P9B timeout state=0x50415353 result=1 starts=2 dones=1 completed=1 reads=128
+ARM matched valid=128 tail=0
+Tile 1 polls=3557
+Tile 2 polls=32
+JTAG verified=128/128
+Tile 2 timeout polls=32 reads=0
+P9B timeout PASS

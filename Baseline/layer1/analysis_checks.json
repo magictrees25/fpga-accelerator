@@ -1,0 +1,128 @@
+{
+  "scope": "Static analytical checks only. No Vivado or HDL simulation executed.",
+  "mapping_checks": [
+    {
+      "p": 1,
+      "pairs_per_dot_product": 4608,
+      "peak_pairs_per_clock": 8,
+      "bank_groups_checked": 36864,
+      "bank_conflicts": 0,
+      "scope": "analytical tag/bank mapping only; not HDL simulation"
+    },
+    {
+      "p": 2,
+      "pairs_per_dot_product": 4608,
+      "peak_pairs_per_clock": 16,
+      "bank_groups_checked": 18432,
+      "bank_conflicts": 0,
+      "scope": "analytical tag/bank mapping only; not HDL simulation"
+    },
+    {
+      "p": 4,
+      "pairs_per_dot_product": 4608,
+      "peak_pairs_per_clock": 32,
+      "bank_groups_checked": 9216,
+      "bank_conflicts": 0,
+      "scope": "analytical tag/bank mapping only; not HDL simulation"
+    }
+  ],
+  "conditional_estimates": [
+    {
+      "p": 1,
+      "tile": 37952,
+      "compute": 14877184,
+      "e2e": 17815611,
+      "compute_ms": 148.77184,
+      "e2e_ms": 178.15611,
+      "compute_speedup": 1,
+      "e2e_speedup": 1,
+      "compute_util": 12.141652613827993
+    },
+    {
+      "p": 2,
+      "tile": 19520,
+      "compute": 7651840,
+      "e2e": 10590267,
+      "compute_ms": 76.5184,
+      "e2e_ms": 105.90267,
+      "compute_speedup": 1.9442622950819672,
+      "e2e_speedup": 1.6822626851617621,
+      "compute_util": 23.60655737704918
+    },
+    {
+      "p": 4,
+      "tile": 10304,
+      "compute": 4039168,
+      "e2e": 6977595,
+      "compute_ms": 40.39168,
+      "e2e_ms": 69.77595,
+      "compute_speedup": 3.6832298136645965,
+      "e2e_speedup": 2.553259539999097,
+      "compute_util": 44.72049689440994
+    }
+  ],
+  "source_evidence": {
+    "k_tile_controller.sv": [
+      {
+        "line": 78,
+        "tag": "act_in_packed[(k_idx % ARRAY_ROWS)"
+      },
+      {
+        "line": 82,
+        "tag": "wgt_in[n] = $signed"
+      },
+      {
+        "line": 123,
+        "tag": "S_DRAIN: begin"
+      }
+    ],
+    "systolic_array.sv": [
+      {
+        "line": 98,
+        "tag": "assign wgt_bcast[br][0]"
+      },
+      {
+        "line": 103,
+        "tag": "logic signed [WGT_WIDTH-1:0] wgt_skew"
+      },
+      {
+        "line": 177,
+        "tag": "col_sum = col_sum +"
+      }
+    ],
+    "mac_unit.sv": [
+      {
+        "line": 65,
+        "tag": "act_reg <= act_in;"
+      },
+      {
+        "line": 92,
+        "tag": "mul_reg <= mul_result;"
+      },
+      {
+        "line": 123,
+        "tag": "acc_reg <= sum_next;"
+      }
+    ],
+    "conv_bram_reader.sv": [
+      {
+        "line": 47,
+        "tag": "fetch_k_addr = k_addr +"
+      },
+      {
+        "line": 63,
+        "tag": "sync_fmap_bram #"
+      }
+    ],
+    "conv_weight_bram_reader.sv": [
+      {
+        "line": 45,
+        "tag": "if (N_TILES == 1)"
+      },
+      {
+        "line": 57,
+        "tag": "sync_weight_bram #"
+      }
+    ]
+  }
+}

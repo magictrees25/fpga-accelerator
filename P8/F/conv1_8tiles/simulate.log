@@ -1,0 +1,115 @@
+Time resolution is 1 ps
+P8-F 8 tiles: loading P7-F vectors from WORKSPACE/experiments/p8f_8tiles/reference/p7f_layer3_1
+P8-F 8 tiles: vectors ready
+P8-F tile=0 group=A y=0 x=0 oc_base=0 mask=ffff
+P8-F A start accepted t=225000 first LOAD mask=ffff
+P8-F A first ack tile=0 act=576 wgt=576 t=11775000
+P8-F A checked cycles=93409 valid=128 tail=0
+P8-F tile=0 group=B y=0 x=0 oc_base=0 mask=ffff
+P8-F B start accepted t=935855000 first LOAD mask=ffff
+P8-F B first ack tile=0 act=576 wgt=576 t=947405000
+P8-F B checked cycles=65761 valid=128 tail=0
+P8-F tile=0 group=C y=0 x=0 oc_base=0 mask=ffff
+P8-F C start accepted t=1595005000 first LOAD mask=ffff
+P8-F C first ack tile=0 act=1152 wgt=576 t=1612315000
+P8-F C checked cycles=47329 valid=128 tail=0
+P8-F tile=0 A=93409 B=65761 C=47329 valid=128 tail=0 masked_nonzero8=0
+P8-F tile=1 group=A y=0 x=0 oc_base=248 mask=ffff
+P8-F A start accepted t=2069835000 first LOAD mask=ffff
+P8-F A first ack tile=1 act=576 wgt=576 t=2081385000
+P8-F A checked cycles=93409 valid=128 tail=0
+P8-F tile=1 group=B y=0 x=0 oc_base=248 mask=ffff
+P8-F B start accepted t=3005465000 first LOAD mask=ffff
+P8-F B first ack tile=1 act=576 wgt=576 t=3017015000
+P8-F B checked cycles=65761 valid=128 tail=0
+P8-F tile=1 group=C y=0 x=0 oc_base=248 mask=ffff
+P8-F C start accepted t=3664615000 first LOAD mask=ffff
+P8-F C first ack tile=1 act=1152 wgt=576 t=3681925000
+P8-F C checked cycles=47329 valid=128 tail=0
+P8-F tile=1 A=93409 B=65761 C=47329 valid=128 tail=0 masked_nonzero8=0
+P8-F tile=2 group=A y=0 x=12 oc_base=0 mask=3333
+P8-F A start accepted t=4139445000 first LOAD mask=3333
+P8-F A first ack tile=2 act=576 wgt=576 t=4150995000
+P8-F A checked cycles=93409 valid=64 tail=64
+P8-F tile=2 group=B y=0 x=12 oc_base=0 mask=3333
+P8-F B start accepted t=5075075000 first LOAD mask=3333
+P8-F B first ack tile=2 act=576 wgt=576 t=5086625000
+P8-F B checked cycles=65761 valid=64 tail=64
+P8-F tile=2 group=C y=0 x=12 oc_base=0 mask=3333
+P8-F C start accepted t=5734225000 first LOAD mask=3333
+P8-F C first ack tile=2 act=1152 wgt=576 t=5751535000
+P8-F C checked cycles=47329 valid=64 tail=64
+P8-F tile=2 A=93409 B=65761 C=47329 valid=64 tail=64 masked_nonzero8=1418
+P8-F tile=3 group=A y=0 x=12 oc_base=248 mask=3333
+P8-F A start accepted t=6209055000 first LOAD mask=3333
+P8-F A first ack tile=3 act=576 wgt=576 t=6220605000
+P8-F A checked cycles=93409 valid=64 tail=64
+P8-F tile=3 group=B y=0 x=12 oc_base=248 mask=3333
+P8-F B start accepted t=7144685000 first LOAD mask=3333
+P8-F B first ack tile=3 act=576 wgt=576 t=7156235000
+P8-F B checked cycles=65761 valid=64 tail=64
+P8-F tile=3 group=C y=0 x=12 oc_base=248 mask=3333
+P8-F C start accepted t=7803835000 first LOAD mask=3333
+P8-F C first ack tile=3 act=1152 wgt=576 t=7821145000
+P8-F C checked cycles=47329 valid=64 tail=64
+P8-F tile=3 A=93409 B=65761 C=47329 valid=64 tail=64 masked_nonzero8=1418
+P8-F tile=4 group=A y=12 x=0 oc_base=0 mask=00ff
+P8-F A start accepted t=8278665000 first LOAD mask=00ff
+P8-F A first ack tile=4 act=576 wgt=576 t=8290215000
+P8-F A checked cycles=93409 valid=64 tail=64
+P8-F tile=4 group=B y=12 x=0 oc_base=0 mask=00ff
+P8-F B start accepted t=9214295000 first LOAD mask=00ff
+P8-F B first ack tile=4 act=576 wgt=576 t=9225845000
+P8-F B checked cycles=65761 valid=64 tail=64
+P8-F tile=4 group=C y=12 x=0 oc_base=0 mask=00ff
+P8-F C start accepted t=9873445000 first LOAD mask=00ff
+P8-F C first ack tile=4 act=1152 wgt=576 t=9890755000
+P8-F C checked cycles=47329 valid=64 tail=64
+P8-F tile=4 A=93409 B=65761 C=47329 valid=64 tail=64 masked_nonzero8=1359
+P8-F tile=5 group=A y=12 x=0 oc_base=248 mask=00ff
+P8-F A start accepted t=10348275000 first LOAD mask=00ff
+P8-F A first ack tile=5 act=576 wgt=576 t=10359825000
+P8-F A checked cycles=93409 valid=64 tail=64
+P8-F tile=5 group=B y=12 x=0 oc_base=248 mask=00ff
+P8-F B start accepted t=11283905000 first LOAD mask=00ff
+P8-F B first ack tile=5 act=576 wgt=576 t=11295455000
+P8-F B checked cycles=65761 valid=64 tail=64
+P8-F tile=5 group=C y=12 x=0 oc_base=248 mask=00ff
+P8-F C start accepted t=11943055000 first LOAD mask=00ff
+P8-F C first ack tile=5 act=1152 wgt=576 t=11960365000
+P8-F C checked cycles=47329 valid=64 tail=64
+P8-F tile=5 A=93409 B=65761 C=47329 valid=64 tail=64 masked_nonzero8=1359
+P8-F tile=6 group=A y=12 x=12 oc_base=0 mask=0033
+P8-F A start accepted t=12417885000 first LOAD mask=0033
+P8-F A first ack tile=6 act=576 wgt=576 t=12429435000
+P8-F A checked cycles=93409 valid=32 tail=96
+P8-F tile=6 group=B y=12 x=12 oc_base=0 mask=0033
+P8-F B start accepted t=13353515000 first LOAD mask=0033
+P8-F B first ack tile=6 act=576 wgt=576 t=13365065000
+P8-F B checked cycles=65761 valid=32 tail=96
+P8-F tile=6 group=C y=12 x=12 oc_base=0 mask=0033
+P8-F C start accepted t=14012665000 first LOAD mask=0033
+P8-F C first ack tile=6 act=1152 wgt=576 t=14029975000
+P8-F C checked cycles=47329 valid=32 tail=96
+P8-F tile=6 A=93409 B=65761 C=47329 valid=32 tail=96 masked_nonzero8=1321
+P8-F tile=7 group=A y=12 x=12 oc_base=248 mask=0033
+P8-F A start accepted t=14487495000 first LOAD mask=0033
+P8-F A first ack tile=7 act=576 wgt=576 t=14499045000
+P8-F A checked cycles=93409 valid=32 tail=96
+P8-F tile=7 group=B y=12 x=12 oc_base=248 mask=0033
+P8-F B start accepted t=15423125000 first LOAD mask=0033
+P8-F B first ack tile=7 act=576 wgt=576 t=15434675000
+P8-F B checked cycles=65761 valid=32 tail=96
+P8-F tile=7 group=C y=12 x=12 oc_base=248 mask=0033
+P8-F C start accepted t=16082275000 first LOAD mask=0033
+P8-F C first ack tile=7 act=1152 wgt=576 t=16099585000
+P8-F C checked cycles=47329 valid=32 tail=96
+P8-F tile=7 A=93409 B=65761 C=47329 valid=32 tail=96 masked_nonzero8=1321
+TOTAL P8-F 8 tiles per group A=747272 B=526088 C=378632 valid_INT8=576 tail_reads=448 C_masked_nonzero8=8196
+PERF P8-F 8 tiles A->B saved=221184 reduction_pct=29.5989 speedup=1.4204
+PERF P8-F 8 tiles B->C saved=147456 reduction_pct=28.0288 speedup=1.3894
+PERF P8-F 8 tiles A->C saved=368640 reduction_pct=49.3314 speedup=1.9736
+P8-F B->C activation_writes_saved=147456 saved_minus_activation_write_delta=0
+PASS: P8-F layer3.1.conv1 8-tile A/B/C comparison, report=p8f_layer31_conv1_8tiles.csv
+$finish called at time : 16556870 ns : File "WORKSPACE/experiments/p8f_8tiles/tb/tb_p8f_layer31_8tiles.sv" Line 664
+INFO: xsimkernel Simulation Memory Usage: 30960 KB (Peak: 30960 KB), Simulation CPU Usage: 74889 ms

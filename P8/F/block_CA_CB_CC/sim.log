@@ -1,0 +1,277 @@
+Command: ./simv -l sim.log +P7F_LAYER31_DATA_DIR=VCS_ROOT/resnet18_p8f_layer31_conv2_block_vcs/reference/p7f_layer3_1
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 27 16:58 2026
+P8-F 1024 tiles per group: loading P7-F vectors from VCS_ROOT/resnet18_p8f_layer31_conv2_block_vcs/reference/p7f_layer3_1
+P8-F conv2 block: C/A, C/B, C/C with independent conv1 C readback per group
+P8-F vectors ready
+P8-F tile=0 group=A y=0 x=0 oc_base=0 mask=ffff
+P8-F A start accepted t=225000 first LOAD mask=ffff
+P8-F A first ack tile=0 act=1152 wgt=576 t=17535000
+P8-F block C/A conv1 16/512 group_tiles=16/1024 y=0 x=0 oc=120 cycles=47329
+P8-F block C/A conv1 32/512 group_tiles=32/1024 y=0 x=0 oc=248 cycles=47329
+P8-F block C/A conv1 48/512 group_tiles=48/1024 y=0 x=4 oc=120 cycles=47329
+P8-F block C/A conv1 64/512 group_tiles=64/1024 y=0 x=4 oc=248 cycles=47329
+P8-F block C/A conv1 80/512 group_tiles=80/1024 y=0 x=8 oc=120 cycles=47329
+P8-F block C/A conv1 96/512 group_tiles=96/1024 y=0 x=8 oc=248 cycles=47329
+P8-F block C/A conv1 112/512 group_tiles=112/1024 y=0 x=12 oc=120 cycles=47329
+P8-F block C/A conv1 128/512 group_tiles=128/1024 y=0 x=12 oc=248 cycles=47329
+P8-F block C/A conv1 144/512 group_tiles=144/1024 y=4 x=0 oc=120 cycles=47329
+P8-F block C/A conv1 160/512 group_tiles=160/1024 y=4 x=0 oc=248 cycles=47329
+P8-F block C/A conv1 176/512 group_tiles=176/1024 y=4 x=4 oc=120 cycles=47329
+P8-F block C/A conv1 192/512 group_tiles=192/1024 y=4 x=4 oc=248 cycles=47329
+P8-F block C/A conv1 208/512 group_tiles=208/1024 y=4 x=8 oc=120 cycles=47329
+P8-F block C/A conv1 224/512 group_tiles=224/1024 y=4 x=8 oc=248 cycles=47329
+P8-F block C/A conv1 240/512 group_tiles=240/1024 y=4 x=12 oc=120 cycles=47329
+P8-F block C/A conv1 256/512 group_tiles=256/1024 y=4 x=12 oc=248 cycles=47329
+P8-F block C/A conv1 272/512 group_tiles=272/1024 y=8 x=0 oc=120 cycles=47329
+P8-F block C/A conv1 288/512 group_tiles=288/1024 y=8 x=0 oc=248 cycles=47329
+P8-F block C/A conv1 304/512 group_tiles=304/1024 y=8 x=4 oc=120 cycles=47329
+P8-F block C/A conv1 320/512 group_tiles=320/1024 y=8 x=4 oc=248 cycles=47329
+P8-F block C/A conv1 336/512 group_tiles=336/1024 y=8 x=8 oc=120 cycles=47329
+P8-F block C/A conv1 352/512 group_tiles=352/1024 y=8 x=8 oc=248 cycles=47329
+P8-F block C/A conv1 368/512 group_tiles=368/1024 y=8 x=12 oc=120 cycles=47329
+P8-F block C/A conv1 384/512 group_tiles=384/1024 y=8 x=12 oc=248 cycles=47329
+P8-F block C/A conv1 400/512 group_tiles=400/1024 y=12 x=0 oc=120 cycles=47329
+P8-F block C/A conv1 416/512 group_tiles=416/1024 y=12 x=0 oc=248 cycles=47329
+P8-F block C/A conv1 432/512 group_tiles=432/1024 y=12 x=4 oc=120 cycles=47329
+P8-F block C/A conv1 448/512 group_tiles=448/1024 y=12 x=4 oc=248 cycles=47329
+P8-F block C/A conv1 464/512 group_tiles=464/1024 y=12 x=8 oc=120 cycles=47329
+P8-F block C/A conv1 480/512 group_tiles=480/1024 y=12 x=8 oc=248 cycles=47329
+P8-F block C/A conv1 496/512 group_tiles=496/1024 y=12 x=12 oc=120 cycles=47329
+P8-F block C/A conv1 512/512 group_tiles=512/1024 y=12 x=12 oc=248 cycles=47329
+P8-F block C/A conv1 first_start=0 last_readback=24309227 sum_start_to_done=24232448
+TOTAL P8-F block C/A conv1 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=9437184 pair_FEED=9437184 acks=32768 empty_acks=24576 masked_nonzero8=315520
+P8-F A conv1 -> conv2 HWC handoff checked=50176
+P8-F tile=0 group=A y=0 x=0 oc_base=0 mask=ffff
+P8-F A start accepted t=243092745000 first LOAD mask=ffff
+P8-F A first ack tile=0 act=576 wgt=576 t=243104295000
+P8-F block C/A conv2 16/512 group_tiles=528/1024 y=0 x=0 oc=120 cycles=93409
+P8-F block C/A conv2 32/512 group_tiles=544/1024 y=0 x=0 oc=248 cycles=93409
+P8-F block C/A conv2 48/512 group_tiles=560/1024 y=0 x=4 oc=120 cycles=93409
+P8-F block C/A conv2 64/512 group_tiles=576/1024 y=0 x=4 oc=248 cycles=93409
+P8-F block C/A conv2 80/512 group_tiles=592/1024 y=0 x=8 oc=120 cycles=93409
+P8-F block C/A conv2 96/512 group_tiles=608/1024 y=0 x=8 oc=248 cycles=93409
+P8-F block C/A conv2 112/512 group_tiles=624/1024 y=0 x=12 oc=120 cycles=93409
+P8-F block C/A conv2 128/512 group_tiles=640/1024 y=0 x=12 oc=248 cycles=93409
+P8-F block C/A conv2 144/512 group_tiles=656/1024 y=4 x=0 oc=120 cycles=93409
+P8-F block C/A conv2 160/512 group_tiles=672/1024 y=4 x=0 oc=248 cycles=93409
+P8-F block C/A conv2 176/512 group_tiles=688/1024 y=4 x=4 oc=120 cycles=93409
+P8-F block C/A conv2 192/512 group_tiles=704/1024 y=4 x=4 oc=248 cycles=93409
+P8-F block C/A conv2 208/512 group_tiles=720/1024 y=4 x=8 oc=120 cycles=93409
+P8-F block C/A conv2 224/512 group_tiles=736/1024 y=4 x=8 oc=248 cycles=93409
+P8-F block C/A conv2 240/512 group_tiles=752/1024 y=4 x=12 oc=120 cycles=93409
+P8-F block C/A conv2 256/512 group_tiles=768/1024 y=4 x=12 oc=248 cycles=93409
+P8-F block C/A conv2 272/512 group_tiles=784/1024 y=8 x=0 oc=120 cycles=93409
+P8-F block C/A conv2 288/512 group_tiles=800/1024 y=8 x=0 oc=248 cycles=93409
+P8-F block C/A conv2 304/512 group_tiles=816/1024 y=8 x=4 oc=120 cycles=93409
+P8-F block C/A conv2 320/512 group_tiles=832/1024 y=8 x=4 oc=248 cycles=93409
+P8-F block C/A conv2 336/512 group_tiles=848/1024 y=8 x=8 oc=120 cycles=93409
+P8-F block C/A conv2 352/512 group_tiles=864/1024 y=8 x=8 oc=248 cycles=93409
+P8-F block C/A conv2 368/512 group_tiles=880/1024 y=8 x=12 oc=120 cycles=93409
+P8-F block C/A conv2 384/512 group_tiles=896/1024 y=8 x=12 oc=248 cycles=93409
+P8-F block C/A conv2 400/512 group_tiles=912/1024 y=12 x=0 oc=120 cycles=93409
+P8-F block C/A conv2 416/512 group_tiles=928/1024 y=12 x=0 oc=248 cycles=93409
+P8-F block C/A conv2 432/512 group_tiles=944/1024 y=12 x=4 oc=120 cycles=93409
+P8-F block C/A conv2 448/512 group_tiles=960/1024 y=12 x=4 oc=248 cycles=93409
+P8-F block C/A conv2 464/512 group_tiles=976/1024 y=12 x=8 oc=120 cycles=93409
+P8-F block C/A conv2 480/512 group_tiles=992/1024 y=12 x=8 oc=248 cycles=93409
+P8-F block C/A conv2 496/512 group_tiles=1008/1024 y=12 x=12 oc=120 cycles=93409
+P8-F block C/A conv2 512/512 group_tiles=1024/1024 y=12 x=12 oc=248 cycles=93409
+P8-F block C/A conv2 first_start=24309252 last_readback=72211439 sum_start_to_done=47825408
+TOTAL P8-F block C/A conv2 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184 acks=32768 empty_acks=0 masked_nonzero8=0
+P8-F C/A conv2 nonzero_skip=22182 shortcut_changes=13728 masked_nonzero8=0
+P8-F C/A block tiles=1024 final_INT8=50176 gap=25 block_cycles=72211439
+P8-F tile=0 group=B y=0 x=0 oc_base=0 mask=ffff
+P8-F B start accepted t=722114865000 first LOAD mask=ffff
+P8-F B first ack tile=0 act=1152 wgt=576 t=722132175000
+P8-F block C/B conv1 16/512 group_tiles=16/1024 y=0 x=0 oc=120 cycles=47329
+P8-F block C/B conv1 32/512 group_tiles=32/1024 y=0 x=0 oc=248 cycles=47329
+P8-F block C/B conv1 48/512 group_tiles=48/1024 y=0 x=4 oc=120 cycles=47329
+P8-F block C/B conv1 64/512 group_tiles=64/1024 y=0 x=4 oc=248 cycles=47329
+P8-F block C/B conv1 80/512 group_tiles=80/1024 y=0 x=8 oc=120 cycles=47329
+P8-F block C/B conv1 96/512 group_tiles=96/1024 y=0 x=8 oc=248 cycles=47329
+P8-F block C/B conv1 112/512 group_tiles=112/1024 y=0 x=12 oc=120 cycles=47329
+P8-F block C/B conv1 128/512 group_tiles=128/1024 y=0 x=12 oc=248 cycles=47329
+P8-F block C/B conv1 144/512 group_tiles=144/1024 y=4 x=0 oc=120 cycles=47329
+P8-F block C/B conv1 160/512 group_tiles=160/1024 y=4 x=0 oc=248 cycles=47329
+P8-F block C/B conv1 176/512 group_tiles=176/1024 y=4 x=4 oc=120 cycles=47329
+P8-F block C/B conv1 192/512 group_tiles=192/1024 y=4 x=4 oc=248 cycles=47329
+P8-F block C/B conv1 208/512 group_tiles=208/1024 y=4 x=8 oc=120 cycles=47329
+P8-F block C/B conv1 224/512 group_tiles=224/1024 y=4 x=8 oc=248 cycles=47329
+P8-F block C/B conv1 240/512 group_tiles=240/1024 y=4 x=12 oc=120 cycles=47329
+P8-F block C/B conv1 256/512 group_tiles=256/1024 y=4 x=12 oc=248 cycles=47329
+P8-F block C/B conv1 272/512 group_tiles=272/1024 y=8 x=0 oc=120 cycles=47329
+P8-F block C/B conv1 288/512 group_tiles=288/1024 y=8 x=0 oc=248 cycles=47329
+P8-F block C/B conv1 304/512 group_tiles=304/1024 y=8 x=4 oc=120 cycles=47329
+P8-F block C/B conv1 320/512 group_tiles=320/1024 y=8 x=4 oc=248 cycles=47329
+P8-F block C/B conv1 336/512 group_tiles=336/1024 y=8 x=8 oc=120 cycles=47329
+P8-F block C/B conv1 352/512 group_tiles=352/1024 y=8 x=8 oc=248 cycles=47329
+P8-F block C/B conv1 368/512 group_tiles=368/1024 y=8 x=12 oc=120 cycles=47329
+P8-F block C/B conv1 384/512 group_tiles=384/1024 y=8 x=12 oc=248 cycles=47329
+P8-F block C/B conv1 400/512 group_tiles=400/1024 y=12 x=0 oc=120 cycles=47329
+P8-F block C/B conv1 416/512 group_tiles=416/1024 y=12 x=0 oc=248 cycles=47329
+P8-F block C/B conv1 432/512 group_tiles=432/1024 y=12 x=4 oc=120 cycles=47329
+P8-F block C/B conv1 448/512 group_tiles=448/1024 y=12 x=4 oc=248 cycles=47329
+P8-F block C/B conv1 464/512 group_tiles=464/1024 y=12 x=8 oc=120 cycles=47329
+P8-F block C/B conv1 480/512 group_tiles=480/1024 y=12 x=8 oc=248 cycles=47329
+P8-F block C/B conv1 496/512 group_tiles=496/1024 y=12 x=12 oc=120 cycles=47329
+P8-F block C/B conv1 512/512 group_tiles=512/1024 y=12 x=12 oc=248 cycles=47329
+P8-F block C/B conv1 first_start=0 last_readback=24309227 sum_start_to_done=24232448
+TOTAL P8-F block C/B conv1 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=9437184 pair_FEED=9437184 acks=32768 empty_acks=24576 masked_nonzero8=315520
+P8-F B conv1 -> conv2 HWC handoff checked=50176
+P8-F tile=0 group=B y=0 x=0 oc_base=0 mask=ffff
+P8-F B start accepted t=965207385000 first LOAD mask=ffff
+P8-F B first ack tile=0 act=576 wgt=576 t=965218935000
+P8-F block C/B conv2 16/512 group_tiles=528/1024 y=0 x=0 oc=120 cycles=65761
+P8-F block C/B conv2 32/512 group_tiles=544/1024 y=0 x=0 oc=248 cycles=65761
+P8-F block C/B conv2 48/512 group_tiles=560/1024 y=0 x=4 oc=120 cycles=65761
+P8-F block C/B conv2 64/512 group_tiles=576/1024 y=0 x=4 oc=248 cycles=65761
+P8-F block C/B conv2 80/512 group_tiles=592/1024 y=0 x=8 oc=120 cycles=65761
+P8-F block C/B conv2 96/512 group_tiles=608/1024 y=0 x=8 oc=248 cycles=65761
+P8-F block C/B conv2 112/512 group_tiles=624/1024 y=0 x=12 oc=120 cycles=65761
+P8-F block C/B conv2 128/512 group_tiles=640/1024 y=0 x=12 oc=248 cycles=65761
+P8-F block C/B conv2 144/512 group_tiles=656/1024 y=4 x=0 oc=120 cycles=65761
+P8-F block C/B conv2 160/512 group_tiles=672/1024 y=4 x=0 oc=248 cycles=65761
+P8-F block C/B conv2 176/512 group_tiles=688/1024 y=4 x=4 oc=120 cycles=65761
+P8-F block C/B conv2 192/512 group_tiles=704/1024 y=4 x=4 oc=248 cycles=65761
+P8-F block C/B conv2 208/512 group_tiles=720/1024 y=4 x=8 oc=120 cycles=65761
+P8-F block C/B conv2 224/512 group_tiles=736/1024 y=4 x=8 oc=248 cycles=65761
+P8-F block C/B conv2 240/512 group_tiles=752/1024 y=4 x=12 oc=120 cycles=65761
+P8-F block C/B conv2 256/512 group_tiles=768/1024 y=4 x=12 oc=248 cycles=65761
+P8-F block C/B conv2 272/512 group_tiles=784/1024 y=8 x=0 oc=120 cycles=65761
+P8-F block C/B conv2 288/512 group_tiles=800/1024 y=8 x=0 oc=248 cycles=65761
+P8-F block C/B conv2 304/512 group_tiles=816/1024 y=8 x=4 oc=120 cycles=65761
+P8-F block C/B conv2 320/512 group_tiles=832/1024 y=8 x=4 oc=248 cycles=65761
+P8-F block C/B conv2 336/512 group_tiles=848/1024 y=8 x=8 oc=120 cycles=65761
+P8-F block C/B conv2 352/512 group_tiles=864/1024 y=8 x=8 oc=248 cycles=65761
+P8-F block C/B conv2 368/512 group_tiles=880/1024 y=8 x=12 oc=120 cycles=65761
+P8-F block C/B conv2 384/512 group_tiles=896/1024 y=8 x=12 oc=248 cycles=65761
+P8-F block C/B conv2 400/512 group_tiles=912/1024 y=12 x=0 oc=120 cycles=65761
+P8-F block C/B conv2 416/512 group_tiles=928/1024 y=12 x=0 oc=248 cycles=65761
+P8-F block C/B conv2 432/512 group_tiles=944/1024 y=12 x=4 oc=120 cycles=65761
+P8-F block C/B conv2 448/512 group_tiles=960/1024 y=12 x=4 oc=248 cycles=65761
+P8-F block C/B conv2 464/512 group_tiles=976/1024 y=12 x=8 oc=120 cycles=65761
+P8-F block C/B conv2 480/512 group_tiles=992/1024 y=12 x=8 oc=248 cycles=65761
+P8-F block C/B conv2 496/512 group_tiles=1008/1024 y=12 x=12 oc=120 cycles=65761
+P8-F block C/B conv2 512/512 group_tiles=1024/1024 y=12 x=12 oc=248 cycles=65761
+P8-F block C/B conv2 first_start=24309252 last_readback=58055663 sum_start_to_done=33669632
+TOTAL P8-F block C/B conv2 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184 acks=32768 empty_acks=0 masked_nonzero8=0
+P8-F C/B conv2 nonzero_skip=22182 shortcut_changes=13728 masked_nonzero8=0
+P8-F C/B block tiles=1024 final_INT8=50176 gap=25 block_cycles=58055663
+P8-F tile=0 group=C y=0 x=0 oc_base=0 mask=ffff
+P8-F C start accepted t=1302671745000 first LOAD mask=ffff
+P8-F C first ack tile=0 act=1152 wgt=576 t=1302689055000
+P8-F block C/C conv1 16/512 group_tiles=16/1024 y=0 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 32/512 group_tiles=32/1024 y=0 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 48/512 group_tiles=48/1024 y=0 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 64/512 group_tiles=64/1024 y=0 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 80/512 group_tiles=80/1024 y=0 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 96/512 group_tiles=96/1024 y=0 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 112/512 group_tiles=112/1024 y=0 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 128/512 group_tiles=128/1024 y=0 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 144/512 group_tiles=144/1024 y=4 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 160/512 group_tiles=160/1024 y=4 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 176/512 group_tiles=176/1024 y=4 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 192/512 group_tiles=192/1024 y=4 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 208/512 group_tiles=208/1024 y=4 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 224/512 group_tiles=224/1024 y=4 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 240/512 group_tiles=240/1024 y=4 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 256/512 group_tiles=256/1024 y=4 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 272/512 group_tiles=272/1024 y=8 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 288/512 group_tiles=288/1024 y=8 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 304/512 group_tiles=304/1024 y=8 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 320/512 group_tiles=320/1024 y=8 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 336/512 group_tiles=336/1024 y=8 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 352/512 group_tiles=352/1024 y=8 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 368/512 group_tiles=368/1024 y=8 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 384/512 group_tiles=384/1024 y=8 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 400/512 group_tiles=400/1024 y=12 x=0 oc=120 cycles=47329
+P8-F block C/C conv1 416/512 group_tiles=416/1024 y=12 x=0 oc=248 cycles=47329
+P8-F block C/C conv1 432/512 group_tiles=432/1024 y=12 x=4 oc=120 cycles=47329
+P8-F block C/C conv1 448/512 group_tiles=448/1024 y=12 x=4 oc=248 cycles=47329
+P8-F block C/C conv1 464/512 group_tiles=464/1024 y=12 x=8 oc=120 cycles=47329
+P8-F block C/C conv1 480/512 group_tiles=480/1024 y=12 x=8 oc=248 cycles=47329
+P8-F block C/C conv1 496/512 group_tiles=496/1024 y=12 x=12 oc=120 cycles=47329
+P8-F block C/C conv1 512/512 group_tiles=512/1024 y=12 x=12 oc=248 cycles=47329
+P8-F block C/C conv1 first_start=0 last_readback=24309227 sum_start_to_done=24232448
+TOTAL P8-F block C/C conv1 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=9437184 pair_FEED=9437184 acks=32768 empty_acks=24576 masked_nonzero8=315520
+P8-F C conv1 -> conv2 HWC handoff checked=50176
+P8-F tile=0 group=C y=0 x=0 oc_base=0 mask=ffff
+P8-F C start accepted t=1545764265000 first LOAD mask=ffff
+P8-F C first ack tile=0 act=1152 wgt=576 t=1545781575000
+P8-F block C/C conv2 16/512 group_tiles=528/1024 y=0 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 32/512 group_tiles=544/1024 y=0 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 48/512 group_tiles=560/1024 y=0 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 64/512 group_tiles=576/1024 y=0 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 80/512 group_tiles=592/1024 y=0 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 96/512 group_tiles=608/1024 y=0 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 112/512 group_tiles=624/1024 y=0 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 128/512 group_tiles=640/1024 y=0 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 144/512 group_tiles=656/1024 y=4 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 160/512 group_tiles=672/1024 y=4 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 176/512 group_tiles=688/1024 y=4 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 192/512 group_tiles=704/1024 y=4 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 208/512 group_tiles=720/1024 y=4 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 224/512 group_tiles=736/1024 y=4 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 240/512 group_tiles=752/1024 y=4 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 256/512 group_tiles=768/1024 y=4 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 272/512 group_tiles=784/1024 y=8 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 288/512 group_tiles=800/1024 y=8 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 304/512 group_tiles=816/1024 y=8 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 320/512 group_tiles=832/1024 y=8 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 336/512 group_tiles=848/1024 y=8 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 352/512 group_tiles=864/1024 y=8 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 368/512 group_tiles=880/1024 y=8 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 384/512 group_tiles=896/1024 y=8 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 400/512 group_tiles=912/1024 y=12 x=0 oc=120 cycles=47329
+P8-F block C/C conv2 416/512 group_tiles=928/1024 y=12 x=0 oc=248 cycles=47329
+P8-F block C/C conv2 432/512 group_tiles=944/1024 y=12 x=4 oc=120 cycles=47329
+P8-F block C/C conv2 448/512 group_tiles=960/1024 y=12 x=4 oc=248 cycles=47329
+P8-F block C/C conv2 464/512 group_tiles=976/1024 y=12 x=8 oc=120 cycles=47329
+P8-F block C/C conv2 480/512 group_tiles=992/1024 y=12 x=8 oc=248 cycles=47329
+P8-F block C/C conv2 496/512 group_tiles=1008/1024 y=12 x=12 oc=120 cycles=47329
+P8-F block C/C conv2 512/512 group_tiles=1024/1024 y=12 x=12 oc=248 cycles=47329
+P8-F block C/C conv2 first_start=24309252 last_readback=48618479 sum_start_to_done=24232448
+TOTAL P8-F block C/C conv2 tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=9437184 pair_FEED=9437184 acks=32768 empty_acks=24576 masked_nonzero8=187040
+P8-F C/C conv2 nonzero_skip=22182 shortcut_changes=13728 masked_nonzero8=187040
+P8-F C/C block tiles=1024 final_INT8=50176 gap=25 block_cycles=48618479
+P8-F C/A regression matched 51015dc, block_cycles=72211439
+P8-F conv1 C timing identical on all 512 tiles, sum=24232448 span=24309227
+P8-F conv2 weight_writes_saved=14155776 activation_writes_saved=9437184
+P8-F final A/B/C pairwise HWC matches=50176
+PERF P8-F block conv1_sum_start_to_done C/A=24232448 C/B=24232448 C/C=24232448
+PERF P8-F block C/A->C/B saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block C/B->C/C saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block C/A->C/C saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block conv1_first_start_to_last_readback C/A=24309227 C/B=24309227 C/C=24309227
+PERF P8-F block C/A->C/B saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block C/B->C/C saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block C/A->C/C saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block conv2_sum_start_to_done C/A=47825408 C/B=33669632 C/C=24232448
+PERF P8-F block C/A->C/B saved=14155776 reduction_pct=29.5989 speedup=1.4204
+PERF P8-F block C/B->C/C saved=9437184 reduction_pct=28.0288 speedup=1.3894
+PERF P8-F block C/A->C/C saved=23592960 reduction_pct=49.3314 speedup=1.9736
+PERF P8-F block conv2_first_start_to_last_readback C/A=47902187 C/B=33746411 C/C=24309227
+PERF P8-F block C/A->C/B saved=14155776 reduction_pct=29.5514 speedup=1.4195
+PERF P8-F block C/B->C/C saved=9437184 reduction_pct=27.9650 speedup=1.3882
+PERF P8-F block C/A->C/C saved=23592960 reduction_pct=49.2524 speedup=1.9705
+PERF P8-F block conv1_last_readback_to_conv2_first_start C/A=25 C/B=25 C/C=25
+PERF P8-F block C/A->C/B saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block C/B->C/C saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block C/A->C/C saved=0 reduction_pct=0.0000 speedup=1.0000
+PERF P8-F block block_sum_start_to_done C/A=72057856 C/B=57902080 C/C=48464896
+PERF P8-F block C/A->C/B saved=14155776 reduction_pct=19.6450 speedup=1.2445
+PERF P8-F block C/B->C/C saved=9437184 reduction_pct=16.2985 speedup=1.1947
+PERF P8-F block C/A->C/C saved=23592960 reduction_pct=32.7417 speedup=1.4868
+PERF P8-F block block_first_start_to_last_readback C/A=72211439 C/B=58055663 C/C=48618479
+PERF P8-F block C/A->C/B saved=14155776 reduction_pct=19.6032 speedup=1.2438
+PERF P8-F block C/B->C/C saved=9437184 reduction_pct=16.2554 speedup=1.1941
+PERF P8-F block C/A->C/C saved=23592960 reduction_pct=32.6721 speedup=1.4853
+PASS: P8-F layer3.1 residual block 1024-tile C/A C/B C/C comparison, reports=p8f_layer31_conv2_block.csv,p8f_layer31_conv2_block_cycles.csv
+$finish called from file "VCS_ROOT/resnet18_p8f_layer31_conv2_block_vcs/tb/tb_p8f_layer31_8tiles.sv", line 1022.
+$finish at simulation time        1788856550000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1788856550000 ps
+CPU Time:    945.640 seconds;       Data structure size:   7.5Mb
+Sun Dec 27 17:13:50 2026

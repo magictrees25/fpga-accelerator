@@ -1,0 +1,23 @@
+Time resolution is 1 ps
+P8-D reuse4 y=0 x=0 oc_base=0 tile=0 start_to_done=131425 valid=128 tail=0
+P8-D position y=0 x=0 oc_base=0 tile=0 start_to_done=186721 valid=128 tail=0
+P8-D reuse4 y=4 x=0 oc_base=504 tile=1 start_to_done=131425 valid=96 tail=32
+P8-D position y=4 x=0 oc_base=504 tile=1 start_to_done=186721 valid=96 tail=32
+P8-D reuse4 y=0 x=4 oc_base=0 tile=2 start_to_done=131425 valid=96 tail=32
+P8-D reuse4 y=4 x=4 oc_base=504 tile=3 start_to_done=131425 valid=72 tail=56
+P8-D position y=0 x=4 oc_base=0 tile=2 start_to_done=186721 valid=96 tail=32
+P8-D reuse4 y=4 x=0 oc_base=0 tile=4 start_to_done=131425 valid=96 tail=32
+P8-D position y=4 x=4 oc_base=504 tile=3 start_to_done=186721 valid=72 tail=56
+P8-D reuse4 y=0 x=0 oc_base=504 tile=5 start_to_done=131425 valid=128 tail=0
+P8-D reuse4 y=4 x=4 oc_base=0 tile=6 start_to_done=131425 valid=72 tail=56
+P8-D position y=4 x=0 oc_base=0 tile=4 start_to_done=186721 valid=96 tail=32
+P8-D reuse4 y=0 x=4 oc_base=504 tile=7 start_to_done=131425 valid=96 tail=32
+P8-D position y=0 x=0 oc_base=504 tile=5 start_to_done=186721 valid=128 tail=0
+P8-D position y=4 x=4 oc_base=0 tile=6 start_to_done=186721 valid=72 tail=56
+P8-D position y=0 x=4 oc_base=504 tile=7 start_to_done=186721 valid=96 tail=32
+TOTAL P8-D position cycles=1493768 starts=8 dones=8 prefix_INT32=7168 final_INT32=1024 sync_reads=1024 valid_INT8=784 tail_reads=240
+TOTAL P8-D reuse4 cycles=1051400 starts=8 dones=8 prefix_INT32=7168 final_INT32=1024 sync_reads=1024 valid_INT8=784 tail_reads=240
+PERF P8-D layer4.1.conv1 8 tiles cycles_saved=442368 report=p8d_layer41_conv1_8tiles.csv
+PASS: P8-D layer4.1.conv1 8-tile comparison
+$finish called at time : 14949640 ns : File "PROJECT/tb/tb_fpga_system_top_p8d_layer4_1_conv1_8tiles.sv" Line 420
+INFO: xsimkernel Simulation Memory Usage: 247688 KB (Peak: 247688 KB), Simulation CPU Usage: 37780 ms

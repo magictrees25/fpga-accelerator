@@ -1,0 +1,6 @@
+metric,p8b_cycles,p8c_cycles,cycles_saved,reduction_pct,speedup
+stem_start_to_layer4_0_start,365802731,365802731,0,0.000000,1.000000
+layer4_0_start_to_last_read,74768875,60613099,14155776,18.932712,1.233543
+layer4_0_last_read_to_last_logit,95777936,95777936,0,0.000000,1.000000
+layer4_0_start_to_last_logit,170546811,156391035,14155776,8.300229,1.090515
+stem_start_to_last_logit,536349542,522193766,14155776,2.639282,1.027108

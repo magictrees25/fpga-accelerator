@@ -1,0 +1,78 @@
+Command: ./simv -l sim.log +P7N_LAYER40_DATA_DIR=VCS_ROOT/resnet18_p8bc_p7o_vcs/reference/p7n_layer4_head/layer4_0 +P7N_LAYER41_DATA_DIR=VCS_ROOT/resnet18_p8bc_p7o_vcs/reference/p7n_layer4_head/layer4_1 +P7N_HEAD_DATA_DIR=VCS_ROOT/resnet18_p8bc_p7o_vcs/reference/p7n_layer4_head/head +P7M_LAYER3_CAPTURE=VCS_ROOT/resnet18_p8bc_p7o_vcs/fpga_ai_accelerator/p7m_layer3_1_dut.txt
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 16 12:46 2026
+INFO: P7-I waiting for 25088 actual layer4.1 samples
+INFO: P7-I waiting for 25088 actual layer4.1 samples
+INFO: P7-H layer4.1 waiting for 25088 upstream samples
+INPUT P8-C/P8-D P7-N: 50176 layer3.1 DUT bytes from VCS_ROOT/resnet18_p8bc_p7o_vcs/fpga_ai_accelerator/p7m_layer3_1_dut.txt
+PHASE PASS P8-C block mode=0 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=1048576 activation_writes8=1048576 pair_FEED=524288
+PHASE PASS P8-C block mode=1 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=9437184 activation_writes8=9437184 pair_FEED=4718592
+PHASE PASS P8-C block mode=2 tiles=256 valid=25088 tail=7680 prefixes=229376 final_INT32=32768 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+HANDOFF P8-C/P8-D P7-N shared layer4.0 -> both layer4.1 paths: 25088 live HWC bytes each
+INFO: P7-H conv1 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-H conv1 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-H conv1 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-H conv1 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-H conv1 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-H conv1 checked 160/256 Tiles at (4,0), oc=248
+TOTAL P8-D reuse4_conv1 conv1 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv1 sum_start_to_done=33644800 first_start_to_last_readback=33682923 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+P8-D reuse4_conv1 handed off 25088 live conv1 HWC samples to conv2
+INFO: P7-H conv1 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-H conv1 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-H conv1 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-H conv1, 256 Tiles, 25088 valid readbacks
+INFO: P7-H conv2 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-H conv2 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-H conv2 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-H conv2 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-H conv2 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-H conv2 checked 160/256 Tiles at (4,0), oc=248
+TOTAL P8-D reuse4_conv1 conv2 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv2 sum_start_to_done=47788288 first_start_to_last_readback=47826411 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+BLOCK P8-D reuse4_conv1 tiles=512 conv1_first_start_to_conv2_last_readback=81509355
+HANDOFF P8-D P7-N layer4.1 -> GAP/FC: 25088 live HWC bytes
+INFO: P7-I frame=0 rank=1 class=258 logit=32453
+INFO: P7-I frame=0 rank=2 class=279 logit=26301
+INFO: P7-I frame=0 rank=3 class=270 logit=26086
+INFO: P7-I frame=0 rank=4 class=259 logit=22493
+INFO: P7-I frame=0 rank=5 class=257 logit=21858
+FRAME PASS: P7-I frame=0 512 GAP, 125 FC groups, 32000 pair FEED, 1000/1000 logits, Top-5 correct
+INFO: P7-H conv2 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-H conv2 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-H conv2 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-H conv2, 256 Tiles, 25088 valid readbacks
+INFO: P7-H 512 start/dones, 65536 C loads/acks, 18874368 pair FEED, 8192 post writes
+INFO: P7-H 3545 nonzero identity inputs, 15360 checked and excluded tail readbacks
+INFO: P7-H layer4.1 ready, 25088 valid outputs
+HANDOFF P8-C P7-N layer4.1 -> GAP/FC: 25088 live HWC bytes
+INFO: P7-I frame=0 rank=1 class=258 logit=32453
+INFO: P7-I frame=0 rank=2 class=279 logit=26301
+INFO: P7-I frame=0 rank=3 class=270 logit=26086
+INFO: P7-I frame=0 rank=4 class=259 logit=22493
+INFO: P7-I frame=0 rank=5 class=257 logit=21858
+FRAME PASS: P7-I frame=0 512 GAP, 125 FC groups, 32000 pair FEED, 1000/1000 logits, Top-5 correct
+TOP1 P8-C/P8-D class=258 logit=32453
+TOP2 P8-C/P8-D class=279 logit=26301
+TOP3 P8-C/P8-D class=270 logit=26086
+TOP4 P8-C/P8-D class=259 logit=22493
+TOP5 P8-C/P8-D class=257 logit=21858
+PERF P8-C/P8-D P7-N layer4_0_start_to_last_read P8C=60613099 P8D=60613099 cycles_saved=0
+PERF P8-C/P8-D P7-N layer4_0_last_read_to_layer4_1_start P8C=25 P8D=25 cycles_saved=0
+PERF P8-C/P8-D P7-N layer4_1_conv1_start_to_last_read P8C=47826411 P8D=33682923 cycles_saved=14143488
+PERF P8-C/P8-D P7-N layer4_1_conv1_last_read_to_conv2_start P8C=21 P8D=21 cycles_saved=0
+PERF P8-C/P8-D P7-N layer4_1_conv2_start_to_last_read P8C=47826411 P8D=47826411 cycles_saved=0
+PERF P8-C/P8-D P7-N layer4_1_start_to_last_read P8C=95652843 P8D=81509355 cycles_saved=14143488
+PERF P8-C/P8-D P7-N layer4_1_last_read_to_head_start P8C=7 P8D=7 cycles_saved=0
+PERF P8-C/P8-D P7-N head_start_to_last_gap_write P8C=25188 P8D=25188 cycles_saved=0
+PERF P8-C/P8-D P7-N last_gap_write_to_last_logit P8C=99873 P8D=99873 cycles_saved=0
+PERF P8-C/P8-D P7-N head_start_to_last_logit P8C=125061 P8D=125061 cycles_saved=0
+PERF P8-C/P8-D P7-N layer4_0_start_to_last_logit P8C=156391035 P8D=142247547 cycles_saved=14143488
+PASS: P8-C/P8-D P7-N layer4.0 -> layer4.1 -> GAP/FC: 1000/1000 signed INT32 logits and Top-5 match
+$finish called from file "VCS_ROOT/resnet18_p8bc_p7o_vcs/tb/tb_fpga_system_top_p8cd_p7n_layer4_head.sv", line 279.
+$finish at simulation time        1563910600000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1563910600000 ps
+CPU Time:    760.180 seconds;       Data structure size:  38.9Mb
+Wed Dec 16 12:59:37 2026

@@ -1,0 +1,128 @@
+Command: ./simv -l sim.log +P7F_LAYER31_DATA_DIR=VCS_ROOT/resnet18_p8f_layer31_full_vcs/reference/p7f_layer3_1
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 27 12:41 2026
+P8-F 512 tiles per group: loading P7-F vectors from VCS_ROOT/resnet18_p8f_layer31_full_vcs/reference/p7f_layer3_1
+P8-F vectors ready
+P8-F tile=0 group=A y=0 x=0 oc_base=0 mask=ffff
+P8-F A start accepted t=225000 first LOAD mask=ffff
+P8-F A first ack tile=0 act=576 wgt=576 t=11775000
+P8-F full A 16/512 y=0 x=0 oc=120 cycles=93409
+P8-F full A 32/512 y=0 x=0 oc=248 cycles=93409
+P8-F full A 48/512 y=0 x=4 oc=120 cycles=93409
+P8-F full A 64/512 y=0 x=4 oc=248 cycles=93409
+P8-F full A 80/512 y=0 x=8 oc=120 cycles=93409
+P8-F full A 96/512 y=0 x=8 oc=248 cycles=93409
+P8-F full A 112/512 y=0 x=12 oc=120 cycles=93409
+P8-F full A 128/512 y=0 x=12 oc=248 cycles=93409
+P8-F full A 144/512 y=4 x=0 oc=120 cycles=93409
+P8-F full A 160/512 y=4 x=0 oc=248 cycles=93409
+P8-F full A 176/512 y=4 x=4 oc=120 cycles=93409
+P8-F full A 192/512 y=4 x=4 oc=248 cycles=93409
+P8-F full A 208/512 y=4 x=8 oc=120 cycles=93409
+P8-F full A 224/512 y=4 x=8 oc=248 cycles=93409
+P8-F full A 240/512 y=4 x=12 oc=120 cycles=93409
+P8-F full A 256/512 y=4 x=12 oc=248 cycles=93409
+P8-F full A 272/512 y=8 x=0 oc=120 cycles=93409
+P8-F full A 288/512 y=8 x=0 oc=248 cycles=93409
+P8-F full A 304/512 y=8 x=4 oc=120 cycles=93409
+P8-F full A 320/512 y=8 x=4 oc=248 cycles=93409
+P8-F full A 336/512 y=8 x=8 oc=120 cycles=93409
+P8-F full A 352/512 y=8 x=8 oc=248 cycles=93409
+P8-F full A 368/512 y=8 x=12 oc=120 cycles=93409
+P8-F full A 384/512 y=8 x=12 oc=248 cycles=93409
+P8-F full A 400/512 y=12 x=0 oc=120 cycles=93409
+P8-F full A 416/512 y=12 x=0 oc=248 cycles=93409
+P8-F full A 432/512 y=12 x=4 oc=120 cycles=93409
+P8-F full A 448/512 y=12 x=4 oc=248 cycles=93409
+P8-F full A 464/512 y=12 x=8 oc=120 cycles=93409
+P8-F full A 480/512 y=12 x=8 oc=248 cycles=93409
+P8-F full A 496/512 y=12 x=12 oc=120 cycles=93409
+P8-F full A 512/512 y=12 x=12 oc=248 cycles=93409
+P8-F tile=0 group=B y=0 x=0 oc_base=0 mask=ffff
+P8-F B start accepted t=479022345000 first LOAD mask=ffff
+P8-F B first ack tile=0 act=576 wgt=576 t=479033895000
+P8-F full B 16/512 y=0 x=0 oc=120 cycles=65761
+P8-F full B 32/512 y=0 x=0 oc=248 cycles=65761
+P8-F full B 48/512 y=0 x=4 oc=120 cycles=65761
+P8-F full B 64/512 y=0 x=4 oc=248 cycles=65761
+P8-F full B 80/512 y=0 x=8 oc=120 cycles=65761
+P8-F full B 96/512 y=0 x=8 oc=248 cycles=65761
+P8-F full B 112/512 y=0 x=12 oc=120 cycles=65761
+P8-F full B 128/512 y=0 x=12 oc=248 cycles=65761
+P8-F full B 144/512 y=4 x=0 oc=120 cycles=65761
+P8-F full B 160/512 y=4 x=0 oc=248 cycles=65761
+P8-F full B 176/512 y=4 x=4 oc=120 cycles=65761
+P8-F full B 192/512 y=4 x=4 oc=248 cycles=65761
+P8-F full B 208/512 y=4 x=8 oc=120 cycles=65761
+P8-F full B 224/512 y=4 x=8 oc=248 cycles=65761
+P8-F full B 240/512 y=4 x=12 oc=120 cycles=65761
+P8-F full B 256/512 y=4 x=12 oc=248 cycles=65761
+P8-F full B 272/512 y=8 x=0 oc=120 cycles=65761
+P8-F full B 288/512 y=8 x=0 oc=248 cycles=65761
+P8-F full B 304/512 y=8 x=4 oc=120 cycles=65761
+P8-F full B 320/512 y=8 x=4 oc=248 cycles=65761
+P8-F full B 336/512 y=8 x=8 oc=120 cycles=65761
+P8-F full B 352/512 y=8 x=8 oc=248 cycles=65761
+P8-F full B 368/512 y=8 x=12 oc=120 cycles=65761
+P8-F full B 384/512 y=8 x=12 oc=248 cycles=65761
+P8-F full B 400/512 y=12 x=0 oc=120 cycles=65761
+P8-F full B 416/512 y=12 x=0 oc=248 cycles=65761
+P8-F full B 432/512 y=12 x=4 oc=120 cycles=65761
+P8-F full B 448/512 y=12 x=4 oc=248 cycles=65761
+P8-F full B 464/512 y=12 x=8 oc=120 cycles=65761
+P8-F full B 480/512 y=12 x=8 oc=248 cycles=65761
+P8-F full B 496/512 y=12 x=12 oc=120 cycles=65761
+P8-F full B 512/512 y=12 x=12 oc=248 cycles=65761
+P8-F tile=0 group=C y=0 x=0 oc_base=0 mask=ffff
+P8-F C start accepted t=816486705000 first LOAD mask=ffff
+P8-F C first ack tile=0 act=1152 wgt=576 t=816504015000
+P8-F full C 16/512 y=0 x=0 oc=120 cycles=47329
+P8-F full C 32/512 y=0 x=0 oc=248 cycles=47329
+P8-F full C 48/512 y=0 x=4 oc=120 cycles=47329
+P8-F full C 64/512 y=0 x=4 oc=248 cycles=47329
+P8-F full C 80/512 y=0 x=8 oc=120 cycles=47329
+P8-F full C 96/512 y=0 x=8 oc=248 cycles=47329
+P8-F full C 112/512 y=0 x=12 oc=120 cycles=47329
+P8-F full C 128/512 y=0 x=12 oc=248 cycles=47329
+P8-F full C 144/512 y=4 x=0 oc=120 cycles=47329
+P8-F full C 160/512 y=4 x=0 oc=248 cycles=47329
+P8-F full C 176/512 y=4 x=4 oc=120 cycles=47329
+P8-F full C 192/512 y=4 x=4 oc=248 cycles=47329
+P8-F full C 208/512 y=4 x=8 oc=120 cycles=47329
+P8-F full C 224/512 y=4 x=8 oc=248 cycles=47329
+P8-F full C 240/512 y=4 x=12 oc=120 cycles=47329
+P8-F full C 256/512 y=4 x=12 oc=248 cycles=47329
+P8-F full C 272/512 y=8 x=0 oc=120 cycles=47329
+P8-F full C 288/512 y=8 x=0 oc=248 cycles=47329
+P8-F full C 304/512 y=8 x=4 oc=120 cycles=47329
+P8-F full C 320/512 y=8 x=4 oc=248 cycles=47329
+P8-F full C 336/512 y=8 x=8 oc=120 cycles=47329
+P8-F full C 352/512 y=8 x=8 oc=248 cycles=47329
+P8-F full C 368/512 y=8 x=12 oc=120 cycles=47329
+P8-F full C 384/512 y=8 x=12 oc=248 cycles=47329
+P8-F full C 400/512 y=12 x=0 oc=120 cycles=47329
+P8-F full C 416/512 y=12 x=0 oc=248 cycles=47329
+P8-F full C 432/512 y=12 x=4 oc=120 cycles=47329
+P8-F full C 448/512 y=12 x=4 oc=248 cycles=47329
+P8-F full C 464/512 y=12 x=8 oc=120 cycles=47329
+P8-F full C 480/512 y=12 x=8 oc=248 cycles=47329
+P8-F full C 496/512 y=12 x=12 oc=120 cycles=47329
+P8-F full C 512/512 y=12 x=12 oc=248 cycles=47329
+TOTAL P8-F full A tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184 acks=32768 empty_acks=0 masked_nonzero8=0
+TOTAL P8-F full B tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184 acks=32768 empty_acks=0 masked_nonzero8=0
+TOTAL P8-F full C tiles=512 starts=512 dones=512 prefix_INT32=196608 final_INT32=65536 sync_reads=65536 valid_INT8=50176 tail_reads=15360 weight_writes64=4718592 activation_writes8=9437184 pair_FEED=9437184 acks=32768 empty_acks=24576 masked_nonzero8=315520
+TOTAL P8-F 512 tiles per group A=47825408 B=33669632 C=24232448 valid_INT8=50176 tail_reads=15360 C_masked_nonzero8=315520
+PERF P8-F 512 tiles A->B saved=14155776 reduction_pct=29.5989 speedup=1.4204
+PERF P8-F 512 tiles B->C saved=9437184 reduction_pct=28.0288 speedup=1.3894
+PERF P8-F 512 tiles A->C saved=23592960 reduction_pct=49.3314 speedup=1.9736
+P8-F B->C activation_writes_saved=9437184 saved_minus_activation_write_delta=0
+PERF P8-F full sum_start_to_done A=47825408 B=33669632 C=24232448 saved_ab=14155776 saved_bc=9437184 saved_ac=23592960
+PERF P8-F full first_start_to_last_readback A=47902187 B=33746411 C=24309227 saved_ab=14155776 saved_bc=9437184 saved_ac=23592960
+PASS: P8-F layer3.1.conv1 full 512-tile A/B/C comparison, reports=p8f_layer31_conv1_full.csv,p8f_layer31_conv1_full_cycles.csv
+$finish called from file "VCS_ROOT/resnet18_p8f_layer31_full_vcs/tb/tb_p8f_layer31_8tiles.sv", line 780.
+$finish at simulation time        1059578990000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1059578990000 ps
+CPU Time:    551.120 seconds;       Data structure size:   6.7Mb
+Sun Dec 27 12:50:14 2026

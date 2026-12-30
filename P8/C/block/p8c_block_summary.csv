@@ -1,0 +1,6 @@
+metric,p8b_cycles,p8c_cycles,cycles_saved
+projection_tile_cycles_sum,2941184,2941184,0
+conv1_tile_cycles_sum,23912704,23912704,0
+conv2_tile_cycles_sum,47800576,33644800,14155776
+all_tile_cycles_sum,74654464,60498688,14155776
+block_elapsed_cycles,74768875,60613099,14155776

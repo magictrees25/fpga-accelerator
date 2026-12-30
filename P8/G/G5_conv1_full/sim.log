@@ -1,0 +1,49 @@
+Command: ./simv -l sim.log +P7F_LAYER31_DATA_DIR=VCS_ROOT/resnet18_p8g5_layer31_full_vcs/reference/p7f_layer3_1
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 29 20:15 2026
+P8-G5 layer3.1.conv1 vectors=VCS_ROOT/resnet18_p8g5_layer31_full_vcs/reference/p7f_layer3_1 tiles_per_variant=512
+P8-G5 reuse_1x4 tiles=32/512 origin=(0,0) last_readback_cycle=1519307
+P8-G5 reuse_1x4 tiles=64/512 origin=(0,4) last_readback_cycle=3038635
+P8-G5 reuse_1x4 tiles=96/512 origin=(0,8) last_readback_cycle=4557963
+P8-G5 reuse_1x4 tiles=128/512 origin=(0,12) last_readback_cycle=6077291
+P8-G5 reuse_1x4 tiles=160/512 origin=(4,0) last_readback_cycle=7596619
+P8-G5 reuse_1x4 tiles=192/512 origin=(4,4) last_readback_cycle=9115947
+P8-G5 reuse_1x4 tiles=224/512 origin=(4,8) last_readback_cycle=10635275
+P8-G5 reuse_1x4 tiles=256/512 origin=(4,12) last_readback_cycle=12154603
+P8-G5 reuse_1x4 tiles=288/512 origin=(8,0) last_readback_cycle=13673931
+P8-G5 reuse_1x4 tiles=320/512 origin=(8,4) last_readback_cycle=15193259
+P8-G5 reuse_1x4 tiles=352/512 origin=(8,8) last_readback_cycle=16712587
+P8-G5 reuse_1x4 tiles=384/512 origin=(8,12) last_readback_cycle=18231915
+P8-G5 reuse_1x4 tiles=416/512 origin=(12,0) last_readback_cycle=19751243
+P8-G5 reuse_1x4 tiles=448/512 origin=(12,4) last_readback_cycle=21270571
+P8-G5 reuse_1x4 tiles=480/512 origin=(12,8) last_readback_cycle=22789899
+P8-G5 reuse_1x4 tiles=512/512 origin=(12,12) last_readback_cycle=24309227
+P8-G5 reuse_1x4 valid=50176 tail=15360 activation_writes8=9437184
+P8-G5 reuse_2x2 tiles=32/512 origin=(0,0) last_readback_cycle=1453771
+P8-G5 reuse_2x2 tiles=64/512 origin=(0,4) last_readback_cycle=2907563
+P8-G5 reuse_2x2 tiles=96/512 origin=(0,8) last_readback_cycle=4361355
+P8-G5 reuse_2x2 tiles=128/512 origin=(0,12) last_readback_cycle=5815147
+P8-G5 reuse_2x2 tiles=160/512 origin=(4,0) last_readback_cycle=7268939
+P8-G5 reuse_2x2 tiles=192/512 origin=(4,4) last_readback_cycle=8722731
+P8-G5 reuse_2x2 tiles=224/512 origin=(4,8) last_readback_cycle=10176523
+P8-G5 reuse_2x2 tiles=256/512 origin=(4,12) last_readback_cycle=11630315
+P8-G5 reuse_2x2 tiles=288/512 origin=(8,0) last_readback_cycle=13084107
+P8-G5 reuse_2x2 tiles=320/512 origin=(8,4) last_readback_cycle=14537899
+P8-G5 reuse_2x2 tiles=352/512 origin=(8,8) last_readback_cycle=15991691
+P8-G5 reuse_2x2 tiles=384/512 origin=(8,12) last_readback_cycle=17445483
+P8-G5 reuse_2x2 tiles=416/512 origin=(12,0) last_readback_cycle=18899275
+P8-G5 reuse_2x2 tiles=448/512 origin=(12,4) last_readback_cycle=20353067
+P8-G5 reuse_2x2 tiles=480/512 origin=(12,8) last_readback_cycle=21806859
+P8-G5 reuse_2x2 tiles=512/512 origin=(12,12) last_readback_cycle=23260651
+P8-G5 reuse_2x2 valid=50176 tail=15360 activation_writes8=8388608
+PERF P8-G5 measured sum_start_to_done 1x4=24232448 2x2=23183872 saved_cycles=1048576 reduction_pct=4.327157 speedup=1.045229
+PERF P8-G5 measured first_start_to_last_readback 1x4=24309227 2x2=23260651 saved_cycles=1048576 reduction_pct=4.313490 speedup=1.045079
+PERF P8-G5 measured saved_bytes=1048576 extra_cost=0
+PASS: P8-G5 layer3.1.conv1 full 512-tile 1x4 vs 2x2 comparison
+$finish called from file "VCS_ROOT/resnet18_p8g5_layer31_full_vcs/tb/tb_p8g5_layer31_conv1_full.sv", line 178.
+$finish at simulation time         475699281000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 475699281000 ps
+CPU Time:    183.450 seconds;       Data structure size:   6.5Mb
+Tue Dec 29 20:18:27 2026

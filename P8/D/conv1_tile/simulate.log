@@ -1,0 +1,10 @@
+Time resolution is 1 ps
+PERF P8-D p7h conv1 post=0 start_to_done=186673 weight_loads=128 weight_writes64=73728 activation_writes8=73728 pair_FEED=36864
+PERF P8-D p7h conv2 post=0 start_to_done=186673 weight_loads=128 weight_writes64=73728 activation_writes8=73728 pair_FEED=36864
+SELECT P8-D conv1 by measured weight_writes64 (tie: conv1)
+PERF P8-D position conv1 post=1 start_to_done=186721 weight_loads=128 weight_writes64=73728 activation_writes8=73728 pair_FEED=36864
+PERF P8-D reuse4 conv1 post=1 start_to_done=131425 weight_loads=32 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864
+PERF P8-D matched conv1 post=1 cycles_saved=55296 reduction_pct=29.6142 report=p8d_layer41_tile_perf.csv
+PASS: P8-D layer4.1 tile comparison: 4 runs, 896 prefixes + 128 final INT32 + 128 sync INT8 reads per run
+$finish called at time : 6921 us : File "PROJECT/tb/tb_fpga_system_top_p8d_layer4_1_tile_perf.sv" Line 288
+INFO: xsimkernel Simulation Memory Usage: 248492 KB (Peak: 248492 KB), Simulation CPU Usage: 16656 ms

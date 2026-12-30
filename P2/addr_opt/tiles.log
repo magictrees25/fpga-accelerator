@@ -1,0 +1,8 @@
+Time resolution is 1 ps
+INFO: independent direct convolution Golden for 512 outputs
+INFO: independent direct convolution Golden for 512 outputs
+TILE PASS: P2 OPT id=0 origin=(0,0) channels=0..7; 18432 pairs, 19520 cycles, 512/512 outputs
+PERF: measured compute=19520 cycles, E2E=27011 cycles, logical compute util=23.6066%
+PERF: time conversion uses TB 100MHz; no implementation/board timing claim
+PASS: P2 OPT layer1.0.conv1, 1 Tiles, 18432 pair FEED cycles, 36864 K elements, 64 writes, 512/512 outputs and global stitching correct
+$finish called at time : 270220 ns : File "PROJECT/tb/tb_layer1_p2_opt_common.sv" Line 556

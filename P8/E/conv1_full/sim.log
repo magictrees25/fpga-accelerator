@@ -1,0 +1,33 @@
+Command: ./simv -l sim.log +P7H_LAYER41_DATA_DIR=VCS_ROOT/resnet18_p8e_layer41_vcs/reference/p7h_layer4_1
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 23 20:14 2026
+P8-D/P8-E full 16/256 y=0 x=0 oc=120 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 32/256 y=0 x=0 oc=248 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 48/256 y=0 x=0 oc=376 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 64/256 y=0 x=0 oc=504 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 80/256 y=0 x=4 oc=120 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 96/256 y=0 x=4 oc=248 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 112/256 y=0 x=4 oc=376 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 128/256 y=0 x=4 oc=504 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 144/256 y=4 x=0 oc=120 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 160/256 y=4 x=0 oc=248 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 176/256 y=4 x=0 oc=376 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 192/256 y=4 x=0 oc=504 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 208/256 y=4 x=4 oc=120 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 224/256 y=4 x=4 oc=248 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 240/256 y=4 x=4 oc=376 p8d_cycles=131425 p8e_cycles=94561
+P8-D/P8-E full 256/256 y=4 x=4 oc=504 p8d_cycles=131425 p8e_cycles=94561
+TOTAL P8-D full reuse4 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D full reuse4 sum_start_to_done=33644800 first_start_to_last_readback=33682923 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+TOTAL P8-E full tiles=256 valid_INT8=25088 tail_reads=7680 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 acks=32768 empty_acks=24576 masked_nonzero8=224832
+PERF P8-D/P8-E full sum_start_to_done p8d=33644800 p8e=24207616 saved=9437184 reduction_pct=28.0495
+PERF P8-D/P8-E full first_start_to_last_readback p8d=33682923 p8e=24245739 saved=9437184
+PERF P8-E full activation_writes8=18874368->9437184 weight_writes64=4718592 pair_FEED=9437184 report=p8e_layer41_conv1_full.csv
+PASS: P8-D/P8-E layer4.1.conv1 full 256-tile comparison
+$finish called from file "VCS_ROOT/resnet18_p8e_layer41_vcs/tb/tb_fpga_system_top_p8e_layer4_1_conv1_full.sv", line 121.
+$finish at simulation time         336829480000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 336829480000 ps
+CPU Time:    121.770 seconds;       Data structure size:  25.3Mb
+Wed Dec 23 20:16:02 2026

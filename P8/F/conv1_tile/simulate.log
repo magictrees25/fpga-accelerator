@@ -1,0 +1,16 @@
+Time resolution is 1 ps
+PERF P8-F position start_to_done=93409 acks=64 act_loads=64 weight_loads=64 weight_writes64=36864 activation_writes8=36864 pair_FEED=18432 empty_acks=0
+P8-F position LOAD=73857 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80
+P8-F position model=93409 measured=93409 residual=0
+PERF P8-F reuse4 start_to_done=65761 acks=64 act_loads=64 weight_loads=16 weight_writes64=9216 activation_writes8=36864 pair_FEED=18432 empty_acks=0
+P8-F reuse4 LOAD=46209 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80
+P8-F reuse4 model=65761 measured=65761 residual=0
+PERF P8-F window_reuse4 start_to_done=47329 acks=64 act_loads=16 weight_loads=16 weight_writes64=9216 activation_writes8=18432 pair_FEED=18432 empty_acks=48
+P8-F window_reuse4 LOAD=27777 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80
+P8-F window_reuse4 model=47329 measured=47329 residual=0
+PERF P8-F A->B saved=27648 reduction_pct=29.5989 speedup=1.4204
+PERF P8-F B->C saved=18432 reduction_pct=28.0288 speedup=1.3894
+PERF P8-F A->C saved=46080 reduction_pct=49.3314 speedup=1.9736
+P8-F B->C saved_minus_activation_write_delta=0
+PASS: P8-F layer3.1.conv1 top-left Tile A/B/C, report=p8f_layer31_tile_perf.csv
+$finish called at time : 2069550 ns : File "WORKSPACE/experiments/p8f_tile/P8F/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv" Line 512

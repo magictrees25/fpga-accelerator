@@ -1,0 +1,69 @@
+ECHO 处于关闭状态。
+ECHO 处于关闭状态。
+attempting to launch hw_server
+
+****** Xilinx hw_server v2023.2
+  **** Build date : Oct 13 2023 at 21:31:40
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+INFO: hw_server application started
+INFO: Use Ctrl-C to exit hw_server application
+
+
+
+****** Xilinx hw_server v2023.2
+
+  **** Build date : Oct 13 2023 at 21:31:40
+
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+INFO: hw_server application started
+
+INFO: Use Ctrl-C to exit hw_server application
+
+
+
+
+INFO: To connect to this hw_server instance use url: TCP:127.0.0.1:3121
+
+
+
+  1  APU
+     2  ARM Cortex-A9 MPCore #0 (Running)
+     3  ARM Cortex-A9 MPCore #1 (Running)
+  4  xc7z020
+PS silicon ID=0x30800100
+JTAG boot confirmed. Resetting system.
+Programming XC7Z020
+Initializing PS7 and PL clocks
+F8000910:   00000018
+
+F8000240:   00000000
+
+F8000900:   0000000F
+
+F8000170:   00400800
+
+Loading Cortex-A9 program into OCM
+pc: 00010000
+
+Reading AXI signature at 0x43C0001C
+P9B signature=0x50394231
+Starting Cortex-A9
+P9B normal state=0x50415353 result=0 starts=8 dones=8 completed=8 reads=1024
+ARM matched valid=784 tail=240
+Tile 1 polls=3557
+Tile 2 polls=3557
+Tile 3 polls=3557
+Tile 4 polls=3557
+Tile 5 polls=3557
+Tile 6 polls=3557
+Tile 7 polls=3557
+Tile 8 polls=3557
+JTAG verified=1024/1024
+P9B normal PASS

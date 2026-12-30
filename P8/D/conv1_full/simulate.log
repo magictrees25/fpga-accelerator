@@ -1,0 +1,26 @@
+Time resolution is 1 ps
+P8-D full 1/256 y=0 x=0 oc=0 position_cycles=186721 reuse4_cycles=131425
+P8-D full 16/256 y=0 x=0 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D full 32/256 y=0 x=0 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D full 48/256 y=0 x=0 oc=376 position_cycles=186721 reuse4_cycles=131425
+P8-D full 64/256 y=0 x=0 oc=504 position_cycles=186721 reuse4_cycles=131425
+P8-D full 80/256 y=0 x=4 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D full 96/256 y=0 x=4 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D full 112/256 y=0 x=4 oc=376 position_cycles=186721 reuse4_cycles=131425
+P8-D full 128/256 y=0 x=4 oc=504 position_cycles=186721 reuse4_cycles=131425
+P8-D full 144/256 y=4 x=0 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D full 160/256 y=4 x=0 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D full 176/256 y=4 x=0 oc=376 position_cycles=186721 reuse4_cycles=131425
+P8-D full 192/256 y=4 x=0 oc=504 position_cycles=186721 reuse4_cycles=131425
+P8-D full 208/256 y=4 x=4 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D full 224/256 y=4 x=4 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D full 240/256 y=4 x=4 oc=376 position_cycles=186721 reuse4_cycles=131425
+P8-D full 256/256 y=4 x=4 oc=504 position_cycles=186721 reuse4_cycles=131425
+TOTAL P8-D full position tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D full position sum_start_to_done=47800576 first_start_to_last_readback=47838699 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+TOTAL P8-D full reuse4 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D full reuse4 sum_start_to_done=33644800 first_start_to_last_readback=33682923 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+PERF P8-D full comparison sum_start_to_done_saved=14155776 first_start_to_last_readback_saved=14155776 report=p8d_layer41_conv1_full.csv
+PASS: P8-D layer4.1.conv1 full 256-tile comparison
+$finish called at time : 478387240 ns : File "PROJECT/tb/tb_fpga_system_top_p8d_layer4_1_conv1_full.sv" Line 464
+INFO: xsimkernel Simulation Memory Usage: 247836 KB (Peak: 247836 KB), Simulation CPU Usage: 1117327 ms

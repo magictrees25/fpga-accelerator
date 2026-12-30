@@ -1,0 +1,21 @@
+Time resolution is 1 ps
+START reuse4 tile=0 y=0 x=0 oc=0 P8B_tile=512
+PERF reuse4 tile=0 y=0 x=0 oc=0 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=128 tail=0
+START reuse4 tile=1 y=4 x=0 oc=504 P8B_tile=703
+PERF reuse4 tile=1 y=4 x=0 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=96 tail=32
+START reuse4 tile=2 y=0 x=4 oc=0 P8B_tile=576
+PERF reuse4 tile=2 y=0 x=4 oc=0 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=96 tail=32
+START reuse4 tile=3 y=4 x=4 oc=504 P8B_tile=767
+PERF reuse4 tile=3 y=4 x=4 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=72 tail=56
+START reuse4 tile=4 y=4 x=0 oc=0 P8B_tile=640
+PERF reuse4 tile=4 y=4 x=0 oc=0 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=96 tail=32
+START reuse4 tile=5 y=0 x=0 oc=504 P8B_tile=575
+PERF reuse4 tile=5 y=0 x=0 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=128 tail=0
+START reuse4 tile=6 y=4 x=4 oc=0 P8B_tile=704
+PERF reuse4 tile=6 y=4 x=4 oc=0 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=72 tail=56
+START reuse4 tile=7 y=0 x=4 oc=504 P8B_tile=639
+PERF reuse4 tile=7 y=0 x=4 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296 weight_writes64=18432 activation_writes8=73728 pair_FEED=36864 valid=96 tail=32
+PERF reuse4 8tiles sum_start_to_done=1051400 sum_P8B=1493768 cycles_saved=442368 report=reuse4_8tiles.csv
+PASS: reuse4 layer4.0.conv2 8 tiles: starts=8 dones=8 prefixes=7168 final_INT32=1024 valid_INT8=784 tail_reads=240 sync_reads=1024
+$finish called at time : 10525887 ns : File "PROJECT/tb/tb_fpga_system_top_p8c_layer4_0_conv2_reuse4_8tiles.sv" Line 446
+INFO: xsimkernel Simulation Memory Usage: 49868 KB (Peak: 49868 KB), Simulation CPU Usage: 15811 ms

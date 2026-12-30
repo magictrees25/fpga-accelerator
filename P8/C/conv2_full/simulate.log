@@ -1,0 +1,24 @@
+Time resolution is 1 ps
+PERF reuse4 full 1/256 y=0 x=0 oc=0 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 16/256 y=0 x=0 oc=120 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 32/256 y=0 x=0 oc=248 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 48/256 y=0 x=0 oc=376 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 64/256 y=0 x=0 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 80/256 y=0 x=4 oc=120 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 96/256 y=0 x=4 oc=248 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 112/256 y=0 x=4 oc=376 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 128/256 y=0 x=4 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 144/256 y=4 x=0 oc=120 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 160/256 y=4 x=0 oc=248 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 176/256 y=4 x=0 oc=376 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 192/256 y=4 x=0 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 208/256 y=4 x=4 oc=120 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 224/256 y=4 x=4 oc=248 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 240/256 y=4 x=4 oc=376 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full 256/256 y=4 x=4 oc=504 start_to_done=131425 P8B=186721 cycles_saved=55296
+PERF reuse4 full sum_start_to_done=33644800 sum_P8B=47800576 cycles_saved=14155776 report=reuse4_full.csv
+PERF reuse4 full first_start_to_last_readback=33682923 P8B_elapsed=47838699 elapsed_cycles_saved=14155776
+PERF reuse4 full weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+PASS: reuse4 layer4.0.conv2 full: tiles=256 starts=256 dones=256 prefixes=229376 final_INT32=32768 valid_INT8=25088 tail_reads=7680 sync_reads=32768
+$finish called at time : 336829480 ns : File "PROJECT/tb/tb_fpga_system_top_p8c_layer4_0_conv2_reuse4_full.sv" Line 480
+INFO: xsimkernel Simulation Memory Usage: 49424 KB (Peak: 49424 KB), Simulation CPU Usage: 551968 ms

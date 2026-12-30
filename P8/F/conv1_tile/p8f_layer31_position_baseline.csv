@@ -1,0 +1,2 @@
+variant,conv,origin_y,origin_x,oc_base,pipelined_post,start_to_done,load_acks,act_loads,weight_loads,weight_writes64,activation_writes8,pad_write8,pair_req,pair_FEED,pad_feed8,prefix_int32,final_int32,post_values,sync_int8_reads,errors,empty_acks,load_cycles,start_k_cycles,wait_k_cycles,send_post_cycles,wait_post_cycles
+position,1,0,0,0,1,93409,64,64,64,36864,36864,5888,18432,18432,5888,384,128,128,128,0,0,73857,64,19392,16,80

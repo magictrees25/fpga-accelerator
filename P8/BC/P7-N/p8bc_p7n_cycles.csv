@@ -1,0 +1,7 @@
+metric,p8b_cycles,p8c_cycles,cycles_saved
+layer4_0_start_to_last_read,74768875,60613099,14155776
+layer4_0_last_read_to_layer4_1_start,25,25,0
+layer4_1_start_to_last_read,95652843,95652843,0
+layer4_1_last_read_to_head_start,7,7,0
+head_start_to_last_logit,125061,125061,0
+layer4_0_start_to_last_logit,170546811,156391035,14155776

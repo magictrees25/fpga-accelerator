@@ -1,0 +1,51 @@
+Time resolution is 1 ps
+P8-D block conv1 1/256 y=0 x=0 oc=0 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 16/256 y=0 x=0 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 32/256 y=0 x=0 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 48/256 y=0 x=0 oc=376 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 64/256 y=0 x=0 oc=504 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 80/256 y=0 x=4 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 96/256 y=0 x=4 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 112/256 y=0 x=4 oc=376 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 128/256 y=0 x=4 oc=504 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 144/256 y=4 x=0 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 160/256 y=4 x=0 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 176/256 y=4 x=0 oc=376 position_cycles=186721 reuse4_cycles=131425
+TOTAL P8-D reuse4_conv1 conv1 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv1 sum_start_to_done=33644800 first_start_to_last_readback=33682923 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+P8-D reuse4_conv1 handed off 25088 live conv1 HWC samples to conv2
+P8-D block conv1 192/256 y=4 x=0 oc=504 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 208/256 y=4 x=4 oc=120 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 224/256 y=4 x=4 oc=248 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 240/256 y=4 x=4 oc=376 position_cycles=186721 reuse4_cycles=131425
+P8-D block conv1 256/256 y=4 x=4 oc=504 position_cycles=186721 reuse4_cycles=131425
+TOTAL P8-D position_conv1 conv1 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D position_conv1 conv1 sum_start_to_done=47800576 first_start_to_last_readback=47838699 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+P8-D position_conv1 handed off 25088 live conv1 HWC samples to conv2
+P8-D block conv2 1/256 y=0 x=0 oc=0 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 16/256 y=0 x=0 oc=120 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 32/256 y=0 x=0 oc=248 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 48/256 y=0 x=0 oc=376 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 64/256 y=0 x=0 oc=504 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 80/256 y=0 x=4 oc=120 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 96/256 y=0 x=4 oc=248 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 112/256 y=0 x=4 oc=376 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 128/256 y=0 x=4 oc=504 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 144/256 y=4 x=0 oc=120 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 160/256 y=4 x=0 oc=248 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 176/256 y=4 x=0 oc=376 position_cycles=186673 reuse4_cycles=186673
+TOTAL P8-D reuse4_conv1 conv2 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv2 sum_start_to_done=47788288 first_start_to_last_readback=47826411 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+BLOCK P8-D reuse4_conv1 tiles=512 conv1_first_start_to_conv2_last_readback=81509355
+P8-D block conv2 192/256 y=4 x=0 oc=504 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 208/256 y=4 x=4 oc=120 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 224/256 y=4 x=4 oc=248 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 240/256 y=4 x=4 oc=376 position_cycles=186673 reuse4_cycles=186673
+P8-D block conv2 256/256 y=4 x=4 oc=504 position_cycles=186673 reuse4_cycles=186673
+TOTAL P8-D position_conv1 conv2 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D position_conv1 conv2 sum_start_to_done=47788288 first_start_to_last_readback=47826411 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+BLOCK P8-D position_conv1 tiles=512 conv1_first_start_to_conv2_last_readback=95665131
+PERF P8-D block comparison conv1_cycles_saved=14155776 conv2_cycles_saved=0 block_elapsed_cycles_saved=14155776 report=p8d_layer41_block.csv
+PASS: P8-D layer4.1 residual block 512-tile comparison
+$finish called at time : 956651560 ns : File "PROJECT/tb/tb_fpga_system_top_p8d_layer4_1_block.sv" Line 548
+INFO: xsimkernel Simulation Memory Usage: 250364 KB (Peak: 250364 KB), Simulation CPU Usage: 7736858 ms

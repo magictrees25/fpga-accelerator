@@ -1,0 +1,41 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Sun Dec 27 20:11:56 2026
+# Process ID: 4088
+# Current directory: WORKSPACE/tmp/p9d_smart_sl/sim1
+# Command line: xsim.exe -log full_retry.log -mode tcl -source {xsim.dir/p9d_board/xsim_script.tcl}
+# Log file: WORKSPACE/tmp/p9d_smart_sl/sim1/full_retry.log
+# Journal file: WORKSPACE/tmp/p9d_smart_sl/sim1\xsim.jou
+# Running On: BUILD_HOST, OS: Windows, CPU Frequency: 3500 MHz, CPU Physical cores: 12, Host memory: 17066 MB
+#-----------------------------------------------------------
+source xsim.dir/p9d_board/xsim_script.tcl
+# xsim {p9d_board} -testplusarg FULL -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+P9D completed 16
+P9D completed 32
+P9D completed 48
+P9D completed 64
+P9D completed 80
+P9D completed 96
+P9D completed 112
+P9D completed 128
+P9D completed 144
+P9D completed 160
+P9D completed 176
+P9D completed 192
+P9D completed 208
+P9D completed 224
+P9D completed 240
+P9D completed 256
+P9D AXI: starts=256 dones=256 loads=32768 act=18874368 weights=4718592 reads=32768
+P9D AXI: matched valid=25088 tail=7680 stream_words=7110656
+P9D AXI PASS
+$finish called at time : 1484924920 ns : File "WORKSPACE/tmp/p9d_smart_sl/sim1/tb_smart_sl.sv" Line 99
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:12:27 . Memory (MB): peak = 198.285 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 14484 KB (Peak: 14484 KB), Simulation CPU Usage: 745171 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 27 20:24:26 2026...

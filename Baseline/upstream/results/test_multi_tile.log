@@ -1,0 +1,60 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Wed Oct 14 20:58:07 2026
+# Process ID: 29924
+# Current directory: WORKSPACE/experiments/fpga_ai_baseline/build
+# Command line: xsim.exe -log WORKSPACE/experiments/fpga_ai_baseline/results/test_multi_tile.log -mode tcl -source {xsim.dir/baseline_tb/xsim_script.tcl}
+# Log file: WORKSPACE/experiments/fpga_ai_baseline/results/test_multi_tile.log
+# Journal file: WORKSPACE/experiments/fpga_ai_baseline/build\xsim.jou
+# Running On: BUILD_HOST, OS: Windows, CPU Frequency: 3500 MHz, CPU Physical cores: 12, Host memory: 17066 MB
+#-----------------------------------------------------------
+source xsim.dir/baseline_tb/xsim_script.tcl
+# xsim {baseline_tb} -testplusarg test_dir=WORKSPACE/experiments/fpga_ai_baseline/upstream/verification/tests/test_multi_tile -autoloadwcfg -runall -onfinish quit
+Time resolution is 1 ps
+run -all
+
+========================================
+  Test: WORKSPACE/experiments/fpga_ai_baseline/upstream/verification/tests/test_multi_tile
+========================================
+Loading test vectors...
+  Config: IC=16 OC=16 Spatial=4 Shift=8 ZP=0 ReLU=1
+  Loaded 32 weight words
+  Loaded 16 activation words
+  Loaded 64 expected output values
+Starting inference...
+  FSM: LOAD_DESC
+  FSM: LOAD_WEIGHTS
+  DMA: Loading 32 weight words into SRAM...
+  DMA: Weight load complete
+  FSM: COMPUTE phase
+  AXI: Streaming 16 activation words...
+  AXI: Activation streaming complete
+
+========================================
+  RESULT: PASS (64/64 outputs matched)
+========================================
+
+=== COVERAGE REPORT ===
+  FSM State Visits:
+    IDLE=7 LOAD_DESC=2 LOAD_WEIGHTS=34 LOAD_ACT=16
+    COMPUTE=176 DRAIN=256 QUANT=8 STORE_OUTPUT=8
+    NEXT_TILE=10 NEXT_LAYER=1 DONE=10
+  Overflow events: 0
+  Saturation events: 0
+  Backpressure events: 0
+  Bank conflicts: 0
+  AXI Input: transfers=16 idle=84 backpressure=428 stall=0
+  AXI Output transfers: 8
+  Performance Counters:
+    Total cycles=511  MAC active=176  MAC stall=0
+    AXI rd beats=448  AXI wr beats=8
+    Layers done=1  Tiles done=10  Errors=0
+=======================
+
+TEST PASSED
+$finish called at time : 2687500 ps : File "WORKSPACE/experiments/fpga_ai_baseline/upstream/tb/tb_inference_accelerator.sv" Line 598
+exit 0
+INFO: [Common 17-206] Exiting xsim at Wed Oct 14 20:58:09 2026...

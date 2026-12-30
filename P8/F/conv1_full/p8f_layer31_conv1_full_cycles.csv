@@ -1,0 +1,3 @@
+metric,a_cycles,b_cycles,c_cycles,saved_ab,saved_bc,saved_ac,reduction_ab_pct,reduction_bc_pct,reduction_ac_pct,speedup_ab,speedup_bc,speedup_ac
+sum_start_to_done,47825408,33669632,24232448,14155776,9437184,23592960,29.5989,28.0288,49.3314,1.4204,1.3894,1.9736
+first_start_to_last_readback,47902187,33746411,24309227,14155776,9437184,23592960,29.5514,27.9650,49.2524,1.4195,1.3882,1.9705

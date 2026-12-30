@@ -1,0 +1,119 @@
+Time resolution is 1 ps
+INFO: P7-G layer4.0 waiting for 50176 upstream samples
+INFO: P7-H layer4.1 waiting for 25088 upstream samples
+INFO: P7-I waiting for 25088 actual layer4.1 samples
+INFO: P7-H layer4.1 waiting for 25088 upstream samples
+INFO: P7-I waiting for 25088 actual layer4.1 samples
+INPUT P8-B/P8-C: 50176 shared layer3.1 DUT bytes from PROJECT/fpga_ai_accelerator/p7m_layer3_1_dut.txt
+INFO: P7-G mode=0 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-G mode=0 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-G mode=0 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-G mode=0 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-G mode=0 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-G mode=0 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-G mode=0 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-G mode=0 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-G mode=0 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-G mode=0, 256 Tiles, 25088 valid readbacks
+PHASE PASS P8-C block mode=0 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=1048576 activation_writes8=1048576 pair_FEED=524288
+INFO: P7-G mode=1 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-G mode=1 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-G mode=1 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-G mode=1 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-G mode=1 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-G mode=1 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-G mode=1 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-G mode=1 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-G mode=1 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-G mode=1, 256 Tiles, 25088 valid readbacks
+PHASE PASS P8-C block mode=1 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=9437184 activation_writes8=9437184 pair_FEED=4718592
+INFO: P7-G mode=2 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-G mode=2 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-G mode=2 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-G mode=2 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-G mode=2 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-G mode=2 checked 160/256 Tiles at (4,0), oc=248
+PHASE PASS P8-C block mode=2 tiles=256 valid=25088 tail=7680 prefixes=229376 final_INT32=32768 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+HANDOFF tb_fpga_system_top_p8bc_p7n_layer4_head.p8c layer4.0 -> layer4.1: 25088 DUT bytes
+INFO: P7-H conv1 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-G mode=2 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-H conv1 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-G mode=2 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-H conv1 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-G mode=2 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-G mode=2, 256 Tiles, 25088 valid readbacks
+INFO: P7-G 768 start/dones, 65536 C loads/acks, 14680064 pair FEED, 12288 post writes
+INFO: P7-G 18410 signed negative shortcuts, 23040 checked and excluded tail readbacks
+INFO: P7-G layer4.0 ready, 25088 valid outputs
+HANDOFF tb_fpga_system_top_p8bc_p7n_layer4_head.p8b layer4.0 -> layer4.1: 25088 DUT bytes
+INFO: P7-H conv1 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-H conv1 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-H conv1 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-H conv1 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-H conv1 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-H conv1 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-H conv1 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-H conv1 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-H conv1 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-H conv1 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-H conv1 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-H conv1 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-H conv1, 256 Tiles, 25088 valid readbacks
+INFO: P7-H conv2 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-H conv1 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-H conv2 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-H conv1 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-H conv2 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-H conv1 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-H conv1, 256 Tiles, 25088 valid readbacks
+INFO: P7-H conv2 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-H conv2 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-H conv2 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-H conv2 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-H conv2 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-H conv2 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-H conv2 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-H conv2 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-H conv2 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-H conv2 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-H conv2 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-H conv2 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-H conv2, 256 Tiles, 25088 valid readbacks
+INFO: P7-H 512 start/dones, 65536 C loads/acks, 18874368 pair FEED, 8192 post writes
+INFO: P7-H 3545 nonzero identity inputs, 15360 checked and excluded tail readbacks
+INFO: P7-H layer4.1 ready, 25088 valid outputs
+HANDOFF tb_fpga_system_top_p8bc_p7n_layer4_head.p8c layer4.1 -> GAP/FC: 25088 DUT bytes
+INFO: P7-I frame=0 rank=1 class=258 logit=32453
+INFO: P7-I frame=0 rank=2 class=279 logit=26301
+INFO: P7-I frame=0 rank=3 class=270 logit=26086
+INFO: P7-I frame=0 rank=4 class=259 logit=22493
+INFO: P7-I frame=0 rank=5 class=257 logit=21858
+FRAME PASS: P7-I frame=0 512 GAP, 125 FC groups, 32000 pair FEED, 1000/1000 logits, Top-5 correct
+INFO: P7-H conv2 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-H conv2 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-H conv2 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-H conv2, 256 Tiles, 25088 valid readbacks
+INFO: P7-H 512 start/dones, 65536 C loads/acks, 18874368 pair FEED, 8192 post writes
+INFO: P7-H 3545 nonzero identity inputs, 15360 checked and excluded tail readbacks
+INFO: P7-H layer4.1 ready, 25088 valid outputs
+HANDOFF tb_fpga_system_top_p8bc_p7n_layer4_head.p8b layer4.1 -> GAP/FC: 25088 DUT bytes
+INFO: P7-I frame=0 rank=1 class=258 logit=32453
+INFO: P7-I frame=0 rank=2 class=279 logit=26301
+INFO: P7-I frame=0 rank=3 class=270 logit=26086
+INFO: P7-I frame=0 rank=4 class=259 logit=22493
+INFO: P7-I frame=0 rank=5 class=257 logit=21858
+FRAME PASS: P7-I frame=0 512 GAP, 125 FC groups, 32000 pair FEED, 1000/1000 logits, Top-5 correct
+TOP1 P8-B/P8-C class=258
+TOP2 P8-B/P8-C class=279
+TOP3 P8-B/P8-C class=270
+TOP4 P8-B/P8-C class=259
+TOP5 P8-B/P8-C class=257
+PERF P8-B/P8-C layer4_0_start_to_last_read P8B=74768875 P8C=60613099 cycles_saved=14155776
+PERF P8-B/P8-C layer4_0_last_read_to_layer4_1_start P8B=25 P8C=25 cycles_saved=0
+PERF P8-B/P8-C layer4_1_start_to_last_read P8B=95652843 P8C=95652843 cycles_saved=0
+PERF P8-B/P8-C layer4_1_last_read_to_head_start P8B=7 P8C=7 cycles_saved=0
+PERF P8-B/P8-C head_start_to_last_logit P8B=125061 P8C=125061 cycles_saved=0
+PERF P8-B/P8-C layer4_0_start_to_last_logit P8B=170546811 P8C=156391035 cycles_saved=14155776
+PASS: P8-B/P8-C P7-N layer4.0 -> layer4.1 -> GAP/FC: 1000/1000 signed INT32 logits and Top-5 match
+$finish called at time : 1705468360 ns : File "PROJECT/tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv" Line 189
+INFO: xsimkernel Simulation Memory Usage: 493980 KB (Peak: 493980 KB), Simulation CPU Usage: 9009155 ms

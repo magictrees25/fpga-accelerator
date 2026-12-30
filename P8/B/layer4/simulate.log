@@ -1,0 +1,58 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Thu Dec  3 11:53:41 2026
+# Process ID: 20824
+# Current directory: PROJECT/reports/P8B_layer4_full_20261203_115334_22692
+# Command line: xsim.exe -log simulate.log -mode tcl -source {xsim.dir/p8b_layer4_full/xsim_script.tcl}
+# Log file: PROJECT/reports/P8B_layer4_full_20261203_115334_22692/simulate.log
+# Journal file: PROJECT/reports/P8B_layer4_full_20261203_115334_22692\xsim.jou
+# Running On: BUILD_HOST, OS: Windows, CPU Frequency: 3500 MHz, CPU Physical cores: 12, Host memory: 17066 MB
+#-----------------------------------------------------------
+source xsim.dir/p8b_layer4_full/xsim_script.tcl
+# xsim {p8b_layer4_full} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+WARNING: file ../../../../../reference/p7g_layer4_0/input.mem could not be opened
+INFO: P7-G layer4.0 uses the verified P7-F boundary, smoke=0
+INFO: P8-B layer4.0 full block uses the 5-stage requant pipeline
+INFO: P7-G mode=0 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-G mode=0 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-G mode=0 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-G mode=0 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-G mode=0 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-G mode=0 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-G mode=0 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-G mode=0 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-G mode=0 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-G mode=0, 256 Tiles, 25088 valid readbacks
+INFO: P7-G mode=1 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-G mode=1 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-G mode=1 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-G mode=1 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-G mode=1 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-G mode=1 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-G mode=1 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-G mode=1 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-G mode=1 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-G mode=1, 256 Tiles, 25088 valid readbacks
+INFO: P7-G mode=2 checked 1/256 Tiles at (0,0), oc=0
+INFO: P7-G mode=2 checked 32/256 Tiles at (0,0), oc=248
+INFO: P7-G mode=2 checked 64/256 Tiles at (0,0), oc=504
+INFO: P7-G mode=2 checked 96/256 Tiles at (0,4), oc=248
+INFO: P7-G mode=2 checked 128/256 Tiles at (0,4), oc=504
+INFO: P7-G mode=2 checked 160/256 Tiles at (4,0), oc=248
+INFO: P7-G mode=2 checked 192/256 Tiles at (4,0), oc=504
+INFO: P7-G mode=2 checked 224/256 Tiles at (4,4), oc=248
+INFO: P7-G mode=2 checked 256/256 Tiles at (4,4), oc=504
+PHASE PASS: P7-G mode=2, 256 Tiles, 25088 valid readbacks
+INFO: P7-G 768 start/dones, 65536 C loads/acks, 14680064 pair FEED, 12288 post writes
+INFO: P7-G 18390 signed negative shortcuts, 23040 checked and excluded tail readbacks
+PASS: P7-G layer4.0 full block, 768 Tiles, 25088/25088 final INT8 outputs correct
+$finish called at time : 747689 us : File "PROJECT/tb/tb_fpga_system_top_p7g_layer4_0_block.sv" Line 423
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:14:03 . Memory (MB): peak = 198.312 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 24364 KB (Peak: 24364 KB), Simulation CPU Usage: 841343 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 12:07:45 2026...

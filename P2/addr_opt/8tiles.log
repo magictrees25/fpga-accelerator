@@ -1,0 +1,16 @@
+Time resolution is 1 ps
+INFO: independent direct convolution Golden for 4096 outputs
+INFO: independent direct convolution Golden for 4096 outputs
+TILE PASS: P2 OPT id=0 origin=(0,0) channels=0..7; 18432 pairs, 19520 cycles, 512/512 outputs
+TILE PASS: P2 OPT id=1 origin=(0,0) channels=8..15; 18432 pairs, 19520 cycles, 512/512 outputs
+TILE PASS: P2 OPT id=2 origin=(0,8) channels=0..7; 18432 pairs, 19520 cycles, 512/512 outputs
+TILE PASS: P2 OPT id=3 origin=(0,8) channels=8..15; 18432 pairs, 19520 cycles, 512/512 outputs
+TILE PASS: P2 OPT id=4 origin=(8,0) channels=0..7; 18432 pairs, 19520 cycles, 512/512 outputs
+TILE PASS: P2 OPT id=5 origin=(8,0) channels=8..15; 18432 pairs, 19520 cycles, 512/512 outputs
+TILE PASS: P2 OPT id=6 origin=(8,8) channels=0..7; 18432 pairs, 19520 cycles, 512/512 outputs
+TILE PASS: P2 OPT id=7 origin=(8,8) channels=8..15; 18432 pairs, 19520 cycles, 512/512 outputs
+PERF: measured compute=156160 cycles, E2E=216123 cycles, logical compute util=23.6066%
+PERF: time conversion uses TB 100MHz; no implementation/board timing claim
+PASS: P2 OPT layer1.0.conv1, 8 Tiles, 147456 pair FEED cycles, 294912 K elements, 512 writes, 4096/4096 outputs and global stitching correct
+$finish called at time : 2161340 ns : File "PROJECT/tb/tb_layer1_p2_opt_common.sv" Line 556
+INFO: xsimkernel Simulation Memory Usage: 25984 KB (Peak: 25984 KB), Simulation CPU Usage: 12327 ms

@@ -1,0 +1,25 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Sun Dec 27 17:05:21 2026
+# Process ID: 17920
+# Current directory: WORKSPACE/tmp/p9d_smart_sl/sim1
+# Command line: xsim.exe -log smoke.log -mode tcl -source {xsim.dir/p9d_board/xsim_script.tcl}
+# Log file: WORKSPACE/tmp/p9d_smart_sl/sim1/smoke.log
+# Journal file: WORKSPACE/tmp/p9d_smart_sl/sim1\xsim.jou
+# Running On: BUILD_HOST, OS: Windows, CPU Frequency: 3500 MHz, CPU Physical cores: 12, Host memory: 17066 MB
+#-----------------------------------------------------------
+source xsim.dir/p9d_board/xsim_script.tcl
+# xsim {p9d_board} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+P9D AXI: starts=8 dones=8 loads=1024 act=589824 weights=147456 reads=1024
+P9D AXI: matched valid=784 tail=240 stream_words=222208
+P9D AXI PASS
+$finish called at time : 46404220 ns : File "WORKSPACE/tmp/p9d_smart_sl/sim1/tb_smart_sl.sv" Line 99
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:20 . Memory (MB): peak = 198.582 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 14476 KB (Peak: 14476 KB), Simulation CPU Usage: 19999 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 27 17:05:43 2026...
