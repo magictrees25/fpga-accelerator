@@ -1,0 +1,112 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Thu Dec 31 14:03:33 2026
+| Host         : DESKTOP-HIL0EI7 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/resnetcnn/experiments/p8g_tile/P8G12/reports/p8g12_layer31_ooc_20261231_140228_31720/B/synth_hierarchy.rpt
+| Design       : fpga_system_top_p8g9_layer31_shape_tile
+| Device       : xc7z020clg484-1
+| Speed File   : -1
+| Design State : Synthesized
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                   Instance                  |               Module              | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| fpga_system_top_p8g9_layer31_shape_tile     |                             (top) |       8735 |       8307 |     428 |    0 | 7126 |      6 |      2 |         96 |
+|   (fpga_system_top_p8g9_layer31_shape_tile) |                             (top) |        447 |         19 |     428 |    0 |  569 |      0 |      0 |          0 |
+|   gen_lane[0].u_post                        |                requant_branch_p8b |        144 |        144 |       0 |    0 |  252 |      0 |      0 |          4 |
+|   gen_lane[1].u_post                        |              requant_branch_p8b_0 |        143 |        143 |       0 |    0 |  252 |      0 |      0 |          4 |
+|   gen_lane[2].u_post                        |              requant_branch_p8b_1 |        143 |        143 |       0 |    0 |  252 |      0 |      0 |          4 |
+|   gen_lane[3].u_post                        |              requant_branch_p8b_2 |        143 |        143 |       0 |    0 |  252 |      0 |      0 |          4 |
+|   gen_lane[4].u_post                        |              requant_branch_p8b_3 |        143 |        143 |       0 |    0 |  252 |      0 |      0 |          4 |
+|   gen_lane[5].u_post                        |              requant_branch_p8b_4 |        143 |        143 |       0 |    0 |  252 |      0 |      0 |          4 |
+|   gen_lane[6].u_post                        |              requant_branch_p8b_5 |        143 |        143 |       0 |    0 |  252 |      0 |      0 |          4 |
+|   gen_lane[7].u_post                        |              requant_branch_p8b_6 |        170 |        170 |       0 |    0 |  257 |      0 |      0 |          4 |
+|   u_activation                              |    conv_activation_bram_shared_p5 |          5 |          5 |       0 |    0 |    0 |      0 |      2 |          0 |
+|     gen_act_bank[0].u_mem                   |                    sync_fmap_bram |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     gen_act_bank[1].u_mem                   |                 sync_fmap_bram_71 |          4 |          4 |       0 |    0 |    0 |      0 |      1 |          0 |
+|   u_array                                   |                 systolic_array_p2 |       4440 |       4440 |       0 |    0 | 4224 |      0 |      0 |         64 |
+|     (u_array)                               |                 systolic_array_p2 |       1037 |       1037 |       0 |    0 |  448 |      0 |      0 |          0 |
+|     gen_row[0].gen_col[0].u_pe              |                          mac_unit |         47 |         47 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[0].gen_col[1].u_pe              |                        mac_unit_8 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[0].gen_col[2].u_pe              |                        mac_unit_9 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[0].gen_col[3].u_pe              |                       mac_unit_10 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[0].gen_col[4].u_pe              |                       mac_unit_11 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[0].gen_col[5].u_pe              |                       mac_unit_12 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[0].gen_col[6].u_pe              |                       mac_unit_13 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[0].gen_col[7].u_pe              |                       mac_unit_14 |         42 |         42 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[0].u_pe              |                       mac_unit_15 |        102 |        102 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[1].u_pe              |                       mac_unit_16 |        102 |        102 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[2].u_pe              |                       mac_unit_17 |        102 |        102 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[3].u_pe              |                       mac_unit_18 |        102 |        102 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[4].u_pe              |                       mac_unit_19 |        102 |        102 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[5].u_pe              |                       mac_unit_20 |        102 |        102 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[6].u_pe              |                       mac_unit_21 |        102 |        102 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[1].gen_col[7].u_pe              |                       mac_unit_22 |         98 |         98 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[0].u_pe              |                       mac_unit_23 |         45 |         45 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[1].u_pe              |                       mac_unit_24 |         49 |         49 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[2].u_pe              |                       mac_unit_25 |         49 |         49 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[3].u_pe              |                       mac_unit_26 |         49 |         49 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[4].u_pe              |                       mac_unit_27 |         49 |         49 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[5].u_pe              |                       mac_unit_28 |         49 |         49 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[6].u_pe              |                       mac_unit_29 |         49 |         49 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[2].gen_col[7].u_pe              |                       mac_unit_30 |         45 |         45 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[0].u_pe              |                       mac_unit_31 |         47 |         47 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[1].u_pe              |                       mac_unit_32 |         51 |         51 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[2].u_pe              |                       mac_unit_33 |         51 |         51 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[3].u_pe              |                       mac_unit_34 |         51 |         51 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[4].u_pe              |                       mac_unit_35 |         47 |         47 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[5].u_pe              |                       mac_unit_36 |         47 |         47 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[6].u_pe              |                       mac_unit_37 |         47 |         47 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[3].gen_col[7].u_pe              |                       mac_unit_38 |         43 |         43 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[0].u_pe              |                       mac_unit_39 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[1].u_pe              |                       mac_unit_40 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[2].u_pe              |                       mac_unit_41 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[3].u_pe              |                       mac_unit_42 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[4].u_pe              |                       mac_unit_43 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[5].u_pe              |                       mac_unit_44 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[6].u_pe              |                       mac_unit_45 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[4].gen_col[7].u_pe              |                       mac_unit_46 |         41 |         41 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[0].u_pe              |                       mac_unit_47 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[1].u_pe              |                       mac_unit_48 |         47 |         47 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[2].u_pe              |                       mac_unit_49 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[3].u_pe              |                       mac_unit_50 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[4].u_pe              |                       mac_unit_51 |         50 |         50 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[5].u_pe              |                       mac_unit_52 |         50 |         50 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[6].u_pe              |                       mac_unit_53 |         51 |         51 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[5].gen_col[7].u_pe              |                       mac_unit_54 |         46 |         46 |       0 |    0 |   65 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[0].u_pe              |                       mac_unit_55 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[1].u_pe              |                       mac_unit_56 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[2].u_pe              |                       mac_unit_57 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[3].u_pe              |                       mac_unit_58 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[4].u_pe              |                       mac_unit_59 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[5].u_pe              |                       mac_unit_60 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[6].u_pe              |                       mac_unit_61 |         46 |         46 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[6].gen_col[7].u_pe              |                       mac_unit_62 |         42 |         42 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[0].u_pe              |                       mac_unit_63 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[1].u_pe              |                       mac_unit_64 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[2].u_pe              |                       mac_unit_65 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[3].u_pe              |                       mac_unit_66 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[4].u_pe              |                       mac_unit_67 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[5].u_pe              |                       mac_unit_68 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[6].u_pe              |                       mac_unit_69 |         45 |         45 |       0 |    0 |   57 |      0 |      0 |          1 |
+|     gen_row[7].gen_col[7].u_pe              |                       mac_unit_70 |         41 |         41 |       0 |    0 |   57 |      0 |      0 |          1 |
+|   u_kctrl                                   |              k_tile_controller_p2 |       2521 |       2521 |       0 |    0 |  310 |      0 |      0 |          0 |
+|   u_output                                  |                       output_bram |         73 |         73 |       0 |    0 |    1 |      4 |      0 |          0 |
+|   u_weight                                  | conv_weight_bram_reader_p5_shared |         77 |         77 |       0 |    0 |    1 |      2 |      0 |          0 |
+|     (u_weight)                              | conv_weight_bram_reader_p5_shared |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|     gen_bank[0].u_mem                       |                  sync_weight_bram |         33 |         33 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     gen_bank[1].u_mem                       |                sync_weight_bram_7 |         44 |         44 |       0 |    0 |    0 |      1 |      0 |          0 |
++---------------------------------------------+-----------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+
+

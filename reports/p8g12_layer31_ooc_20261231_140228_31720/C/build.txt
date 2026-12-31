@@ -1,0 +1,14 @@
+Vivado v2023.2 (64-bit)
+SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+Tool Version Limit: 2023.10
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+
+general.maxThreads=2
+XDC=D:/resnetcnn/experiments/p8g_tile/P8G12/fpga_ai_accelerator/fpga_ai_accelerator.srcs/constrs_1/new/fpga_system_top.xdc
+synth_design -mode out_of_context -top fpga_system_top_p8g9_layer31_shape_tile -part xc7z020clg484-1 -generic ACT_REUSE=1 -generic MASK_TAIL_CENTERS=1 -generic SQUARE=1 -generic SKIP_EMPTY_GROUP=1 -generic SKIP_EMPTY_COMPUTE=0 -generic SKIP_EMPTY_OUTPUT=0
+opt_design
+place_design
+route_design

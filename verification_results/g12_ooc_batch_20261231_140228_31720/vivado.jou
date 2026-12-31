@@ -1,0 +1,14 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Thu Dec 31 14:02:30 2026
+# Process ID: 18600
+# Current directory: D:/resnetcnn/experiments/p8g_tile/P8G12/verification_results/g12_ooc_batch_20261231_140228_31720
+# Command line: vivado.exe -mode batch -notrace -log vivado.log -journal vivado.jou -source D:/resnetcnn/experiments/p8g_tile/P8G12/verification/p8g12_layer31_ooc.tcl -tclargs --worker D:/resnetcnn/experiments/p8g_tile/P8G12/reports/p8g12_layer31_ooc_20261231_140228_31720
+# Log file: D:/resnetcnn/experiments/p8g_tile/P8G12/verification_results/g12_ooc_batch_20261231_140228_31720/vivado.log
+# Journal file: D:/resnetcnn/experiments/p8g_tile/P8G12/verification_results/g12_ooc_batch_20261231_140228_31720\vivado.jou
+# Running On: DESKTOP-HIL0EI7, OS: Windows, CPU Frequency: 3500 MHz, CPU Physical cores: 12, Host memory: 17066 MB
+#-----------------------------------------------------------
+source D:/resnetcnn/experiments/p8g_tile/P8G12/verification/p8g12_layer31_ooc.tcl -notrace

@@ -1,0 +1,19 @@
+P8-G12 Vivado 2023.2, part=xc7z020clg484-1, sys_clk=10 ns, work=D:/resnetcnn/experiments/p8g_tile/P8G12/verification_results/g12_ooc_batch_20261231_140228_31720
+B (000) synth_design -mode out_of_context -top fpga_system_top_p8g9_layer31_shape_tile -part xc7z020clg484-1 -generic ACT_REUSE=1 -generic MASK_TAIL_CENTERS=1 -generic SQUARE=1 -generic SKIP_EMPTY_GROUP=0 -generic SKIP_EMPTY_COMPUTE=0 -generic SKIP_EMPTY_OUTPUT=0
+B place_design
+B route_design
+B PASS WNS=0.136 ns WHS=0.094 ns
+C (100) synth_design -mode out_of_context -top fpga_system_top_p8g9_layer31_shape_tile -part xc7z020clg484-1 -generic ACT_REUSE=1 -generic MASK_TAIL_CENTERS=1 -generic SQUARE=1 -generic SKIP_EMPTY_GROUP=1 -generic SKIP_EMPTY_COMPUTE=0 -generic SKIP_EMPTY_OUTPUT=0
+C place_design
+C route_design
+C PASS WNS=0.266 ns WHS=0.127 ns
+D (110) synth_design -mode out_of_context -top fpga_system_top_p8g9_layer31_shape_tile -part xc7z020clg484-1 -generic ACT_REUSE=1 -generic MASK_TAIL_CENTERS=1 -generic SQUARE=1 -generic SKIP_EMPTY_GROUP=1 -generic SKIP_EMPTY_COMPUTE=1 -generic SKIP_EMPTY_OUTPUT=0
+D place_design
+D route_design
+D PASS WNS=0.685 ns WHS=0.095 ns
+E (111) synth_design -mode out_of_context -top fpga_system_top_p8g9_layer31_shape_tile -part xc7z020clg484-1 -generic ACT_REUSE=1 -generic MASK_TAIL_CENTERS=1 -generic SQUARE=1 -generic SKIP_EMPTY_GROUP=1 -generic SKIP_EMPTY_COMPUTE=1 -generic SKIP_EMPTY_OUTPUT=1
+E place_design
+E route_design
+E PASS WNS=0.434 ns WHS=0.144 ns
+Finished: D:/resnetcnn/experiments/p8g_tile/P8G12/reports/p8g12_layer31_ooc_20261231_140228_31720/comparison.csv
+PASS: P8-G12 B/C/D/E OOC internal timing at 100 MHz
