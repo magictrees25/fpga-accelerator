@@ -1,0 +1,99 @@
+Time resolution is 1 ps
+P8-G13a layer3.1.conv2 vectors=D:/resnetcnn/experiments/p8g_tile/P8G13a/reference/p7f_layer3_1 results=D:/resnetcnn/experiments/p8g_tile/P8G13a/reports/p8g13a_layer31_conv2_tile/20261231_173507_12996
+P8-G13a SQUARE=1 ACT_REUSE=1 MASK_TAIL_CENTERS=1 FULL_LAYER=0
+P8-G13a skip settings (load/compute/output) B=000 E=111
+P8-G13a main input G11 E replay=D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_inputs/conv1_from_g11_e.mem, identity shortcut=P7-F input.mem
+P8-G13a G11 E replay verified 50176 HWC entries
+P8-G13a decoded FFFF/3333/00FF/0033/0020/0400/0000=f/5/3/1/1/8/0 pick 0100/0000=110/000
+P8-G13a decoder checks passed: seven masks and two candidate sets
+P8-G13a point=0 origin=(4,4) oc_base=0 mask=ffff t=0
+P8-G13a reuse_2x2 origin=(4,4) oc_base=0 flags=000 mask=ffff start_ns=235 done_ns=453045 last_req_ns=454325
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=53 shortcut_changes=25 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,4) oc_base=0 flags=111 mask=ffff start_ns=454575 done_ns=907385 last_req_ns=908665
+P8-G13a reuse_2x2_full_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2_full_skip nonzero_skip=53 shortcut_changes=25 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a point=0 verified 128 HWC values per variant
+P8-G13a point=1 origin=(4,4) oc_base=248 mask=ffff t=908680000
+P8-G13a reuse_2x2 origin=(4,4) oc_base=248 flags=000 mask=ffff start_ns=908915 done_ns=1361725 last_req_ns=1363005
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=44 shortcut_changes=22 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,4) oc_base=248 flags=111 mask=ffff start_ns=1363255 done_ns=1816065 last_req_ns=1817345
+P8-G13a reuse_2x2_full_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2_full_skip nonzero_skip=44 shortcut_changes=22 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a point=1 verified 128 HWC values per variant
+P8-G13a point=2 origin=(4,12) oc_base=0 mask=3333 t=1817360000
+P8-G13a reuse_2x2 origin=(4,12) oc_base=0 flags=000 mask=3333 start_ns=1817595 done_ns=2270405 last_req_ns=2271685
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=45 shortcut_changes=35 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,12) oc_base=0 flags=111 mask=3333 start_ns=2271935 done_ns=2498345 last_req_ns=2498985
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=3333
+P8-G13a reuse_2x2_full_skip nonzero_skip=45 shortcut_changes=35 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(4,12) oc_base=0 rejected m=2, read m=13 lane=0 value=5 t=2499027000
+P8-G13a point=2 verified 64 HWC values per variant
+P8-G13a point=3 origin=(4,12) oc_base=248 mask=3333 t=2499027000
+P8-G13a reuse_2x2 origin=(4,12) oc_base=248 flags=000 mask=3333 start_ns=2499265 done_ns=2952075 last_req_ns=2953355
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=25 shortcut_changes=19 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,12) oc_base=248 flags=111 mask=3333 start_ns=2953605 done_ns=3180015 last_req_ns=3180655
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=3333
+P8-G13a reuse_2x2_full_skip nonzero_skip=25 shortcut_changes=19 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(4,12) oc_base=248 rejected m=2, read m=13 lane=1 value=5 t=3180697000
+P8-G13a point=3 verified 64 HWC values per variant
+P8-G13a point=4 origin=(12,4) oc_base=0 mask=00ff t=3180697000
+P8-G13a reuse_2x2 origin=(12,4) oc_base=0 flags=000 mask=00ff start_ns=3180935 done_ns=3633745 last_req_ns=3635025
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=42 shortcut_changes=30 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,4) oc_base=0 flags=111 mask=00ff start_ns=3635275 done_ns=3861685 last_req_ns=3862325
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=00ff
+P8-G13a reuse_2x2_full_skip nonzero_skip=42 shortcut_changes=30 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(12,4) oc_base=0 rejected m=8, read m=7 lane=0 value=11 t=3862367000
+P8-G13a point=4 verified 64 HWC values per variant
+P8-G13a point=5 origin=(12,4) oc_base=248 mask=00ff t=3862367000
+P8-G13a reuse_2x2 origin=(12,4) oc_base=248 flags=000 mask=00ff start_ns=3862605 done_ns=4315415 last_req_ns=4316695
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=33 shortcut_changes=24 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,4) oc_base=248 flags=111 mask=00ff start_ns=4316945 done_ns=4543355 last_req_ns=4543995
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=00ff
+P8-G13a reuse_2x2_full_skip nonzero_skip=33 shortcut_changes=24 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(12,4) oc_base=248 rejected m=8, read m=7 lane=1 value=5 t=4544037000
+P8-G13a point=5 verified 64 HWC values per variant
+P8-G13a point=6 origin=(12,12) oc_base=0 mask=0033 t=4544037000
+P8-G13a reuse_2x2 origin=(12,12) oc_base=0 flags=000 mask=0033 start_ns=4544275 done_ns=4997085 last_req_ns=4998365
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=20 shortcut_changes=15 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,12) oc_base=0 flags=111 mask=0033 start_ns=4998615 done_ns=5111825 last_req_ns=5112145
+P8-G13a reuse_2x2_full_skip completed start_to_done=11321 start_to_last_read=11353 acks=16 posts=4 reads=32 mask=0033
+P8-G13a reuse_2x2_full_skip nonzero_skip=20 shortcut_changes=15 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=6433 START_K=16 WAIT_K=4848 SEND_POST=4 WAIT_POST=20 old_data_hits=0
+P8-G13a guard origin=(12,12) oc_base=0 rejected m=2, read m=5 lane=1 value=1 t=5112187000
+P8-G13a point=6 verified 32 HWC values per variant
+P8-G13a point=7 origin=(12,12) oc_base=248 mask=0033 t=5112187000
+P8-G13a reuse_2x2 origin=(12,12) oc_base=248 flags=000 mask=0033 start_ns=5112425 done_ns=5565235 last_req_ns=5566515
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=17 shortcut_changes=12 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,12) oc_base=248 flags=111 mask=0033 start_ns=5566765 done_ns=5679975 last_req_ns=5680295
+P8-G13a reuse_2x2_full_skip completed start_to_done=11321 start_to_last_read=11353 acks=16 posts=4 reads=32 mask=0033
+P8-G13a reuse_2x2_full_skip nonzero_skip=17 shortcut_changes=12 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=6433 START_K=16 WAIT_K=4848 SEND_POST=4 WAIT_POST=20 old_data_hits=0
+P8-G13a guard origin=(12,12) oc_base=248 rejected m=2, read m=5 lane=1 value=12 t=5680337000
+P8-G13a point=7 verified 32 HWC values per variant
+P8-G13a checked 16 Tiles and 576 distinct HWC values per variant
+P8-G13a each variant nonzero_skip=279 shortcut_changes=182
+PASS: P8-G13a conv2 B/E 16 runs, 576 valid HWC per variant, 6 guards
+$finish called at time : 5680337 ns : File "D:/resnetcnn/experiments/p8g_tile/P8G13a/tb/tb_p8g13a_layer31_conv2_tile.sv" Line 172
+INFO: xsimkernel Simulation Memory Usage: 30240 KB (Peak: 30240 KB), Simulation CPU Usage: 43952 ms

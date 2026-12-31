@@ -1,0 +1,64 @@
+P8G12: python -B ../check_p8g13a_conv2_tile.py .
+OK P8G12 RTL, templates, G12 B/E flags, P7-F MEM and 50176 real G11 E conv1 outputs
+B/E model: tile_perf=16 groups=64 segments=800 post_inputs=1600 readback=1600 guard=6
+point(y,x,oc)   skip!=0  changed  wrong_M  B/E predicted cycles
+(4, 4, 0) 53 25 34 [45281, 45281]
+(4, 4, 248) 44 22 30 [45281, 45281]
+(4, 12, 0) 45 35 37 [45281, 22641]
+(4, 12, 248) 25 19 25 [45281, 22641]
+(12, 4, 0) 42 30 36 [45281, 22641]
+(12, 4, 248) 33 24 24 [45281, 22641]
+(12, 12, 0) 20 15 21 [45281, 11321]
+(12, 12, 248) 17 12 12 [45281, 11321]
+guard (4, 12, 0) bad_m,good_m,lane,value (2, 13, 0, 5)
+guard (4, 12, 248) bad_m,good_m,lane,value (2, 13, 1, 5)
+guard (12, 4, 0) bad_m,good_m,lane,value (8, 7, 0, 11)
+guard (12, 4, 248) bad_m,good_m,lane,value (8, 7, 1, 5)
+guard (12, 12, 0) bad_m,good_m,lane,value (2, 5, 1, 1)
+guard (12, 12, 248) bad_m,good_m,lane,value (2, 5, 1, 12)
+OK selected HWC=576 nonzero_skip=279 shortcut_changes=182 wrong_M_differences=219
+PASS preflight only: integer reference + historical checks. No G13a simulation launched.
+
+P8G13a: python -B verification/check_p8g13a_conv2_tile.py . --prepare verification_results/p8g13a_inputs
+OK P8G12 RTL, templates, G12 B/E flags, P7-F MEM and 50176 real G11 E conv1 outputs
+B/E model: tile_perf=16 groups=64 segments=800 post_inputs=1600 readback=1600 guard=6
+point(y,x,oc)   skip!=0  changed  wrong_M  B/E predicted cycles
+(4, 4, 0) 53 25 34 [45281, 45281]
+(4, 4, 248) 44 22 30 [45281, 45281]
+(4, 12, 0) 45 35 37 [45281, 22641]
+(4, 12, 248) 25 19 25 [45281, 22641]
+(12, 4, 0) 42 30 36 [45281, 22641]
+(12, 4, 248) 33 24 24 [45281, 22641]
+(12, 12, 0) 20 15 21 [45281, 11321]
+(12, 12, 248) 17 12 12 [45281, 11321]
+guard (4, 12, 0) bad_m,good_m,lane,value (2, 13, 0, 5)
+guard (4, 12, 248) bad_m,good_m,lane,value (2, 13, 1, 5)
+guard (12, 4, 0) bad_m,good_m,lane,value (8, 7, 0, 11)
+guard (12, 4, 248) bad_m,good_m,lane,value (8, 7, 1, 5)
+guard (12, 12, 0) bad_m,good_m,lane,value (2, 5, 1, 1)
+guard (12, 12, 248) bad_m,good_m,lane,value (2, 5, 1, 12)
+OK selected HWC=576 nonzero_skip=279 shortcut_changes=182 wrong_M_differences=219
+PASS preflight only: integer reference + historical checks. No G13a simulation launched.
+CREATED verification_results\p8g13a_inputs (only conv1_from_g11_e.mem is an activation input)
+
+P8G13a: python -B verification/check_p8g13a_conv2_tile.py . --ready
+OK new file/name check only; compile, elaborate and simulate separately
+OK P8G12 RTL, templates, G12 B/E flags, P7-F MEM and 50176 real G11 E conv1 outputs
+B/E model: tile_perf=16 groups=64 segments=800 post_inputs=1600 readback=1600 guard=6
+point(y,x,oc)   skip!=0  changed  wrong_M  B/E predicted cycles
+(4, 4, 0) 53 25 34 [45281, 45281]
+(4, 4, 248) 44 22 30 [45281, 45281]
+(4, 12, 0) 45 35 37 [45281, 22641]
+(4, 12, 248) 25 19 25 [45281, 22641]
+(12, 4, 0) 42 30 36 [45281, 22641]
+(12, 4, 248) 33 24 24 [45281, 22641]
+(12, 12, 0) 20 15 21 [45281, 11321]
+(12, 12, 248) 17 12 12 [45281, 11321]
+guard (4, 12, 0) bad_m,good_m,lane,value (2, 13, 0, 5)
+guard (4, 12, 248) bad_m,good_m,lane,value (2, 13, 1, 5)
+guard (12, 4, 0) bad_m,good_m,lane,value (8, 7, 0, 11)
+guard (12, 4, 248) bad_m,good_m,lane,value (8, 7, 1, 5)
+guard (12, 12, 0) bad_m,good_m,lane,value (2, 5, 1, 1)
+guard (12, 12, 248) bad_m,good_m,lane,value (2, 5, 1, 12)
+OK selected HWC=576 nonzero_skip=279 shortcut_changes=182 wrong_M_differences=219
+PASS preflight only: integer reference + historical checks. No G13a simulation launched.

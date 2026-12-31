@@ -1,0 +1,167 @@
+P8-G13a run directory: D:/resnetcnn/experiments/p8g_tile/P8G13a/reports/p8g13a_layer31_conv2_tile/20261231_173507_12996
+P8-G13a Vivado 2023.2 repo=D:/resnetcnn/experiments/p8g_tile/P8G13a
+P8-G13a Git HEAD: 2738987
+P8-G13a project: D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_layer31_conv2_tile.sim/p8g13a_layer31_conv2_tile.xpr
+P8-G13a design top: fpga_system_top_p8g9_layer31_shape_tile
+P8-G13a simulation: sim_p8g13a_layer31_conv2_tile (tb_p8g13a_layer31_conv2_tile)
+P8-G13a vectors: D:/resnetcnn/experiments/p8g_tile/P8G13a/reference/p7f_layer3_1
+P8-G13a G11 E replay: D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_inputs/conv1_from_g11_e.mem
+P8-G13a XSim working directory: D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_layer31_conv2_tile.sim/p8g13a_layer31_conv2_tile.sim/sim_p8g13a_layer31_conv2_tile/behav/xsim
+P8-G13a CSV: p8g13a_tile_perf.csv p8g13a_segments.csv p8g13a_groups.csv p8g13a_post_inputs.csv p8g13a_readback.csv p8g13a_guard.csv
+P8-G13a evidence: p8g13a_wave.vcd vivado_xsim.log
+sim_p8g13a_layer31_conv2_tile
+update_compile_order -fileset sources_1
+launch_simulation -simset sim_p8g13a_layer31_conv2_tile -mode behavioral
+Command: launch_simulation  -simset sim_p8g13a_layer31_conv2_tile -mode behavioral
+INFO: [Vivado 12-12493] Simulation top is 'tb_p8g13a_layer31_conv2_tile'
+WARNING: [Vivado 12-13340] Unable to auto find GCC executables from simulator install path! (path not set)
+INFO: [Vivado 12-5682] Launching behavioral simulation in 'D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_layer31_conv2_tile.sim/p8g13a_layer31_conv2_tile.sim/sim_p8g13a_layer31_conv2_tile/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_p8g13a_layer31_conv2_tile'
+INFO: [SIM-utils-72] Using boost library from 'D:/Xilinx/Vivado/2023.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_p8g13a_layer31_conv2_tile' in fileset 'sim_p8g13a_layer31_conv2_tile'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_p8g13a_layer31_conv2_tile'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in 'D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_layer31_conv2_tile.sim/p8g13a_layer31_conv2_tile.sim/sim_p8g13a_layer31_conv2_tile/behav/xsim'
+"xvlog --incr --relax -L uvm -prj tb_p8g13a_layer31_conv2_tile_vlog.prj"
+ECHO 处于关闭状态。
+ECHO 处于关闭状态。
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in 'D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_layer31_conv2_tile.sim/p8g13a_layer31_conv2_tile.sim/sim_p8g13a_layer31_conv2_tile/behav/xsim'
+"xelab --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_p8g13a_layer31_conv2_tile_behav xil_defaultlib.tb_p8g13a_layer31_conv2_tile xil_defaultlib.glbl -log elaborate.log"
+ECHO 处于关闭状态。
+ECHO 处于关闭状态。
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_p8g13a_layer31_conv2_tile_behav xil_defaultlib.tb_p8g13a_layer31_conv2_tile xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+INFO: [USF-XSim-69] 'elaborate' step finished in '1' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in 'D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_layer31_conv2_tile.sim/p8g13a_layer31_conv2_tile.sim/sim_p8g13a_layer31_conv2_tile/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_p8g13a_layer31_conv2_tile_behav -key {Behavioral:sim_p8g13a_layer31_conv2_tile:Functional:tb_p8g13a_layer31_conv2_tile} -tclbatch {tb_p8g13a_layer31_conv2_tile.tcl} -log {simulate.log} -testplusarg "P7F_LAYER31_DATA_DIR=D:/resnetcnn/experiments/p8g_tile/P8G13a/reference/p7f_layer3_1" -testplusarg "P8G13A_M_MEM=D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_inputs/conv1_from_g11_e.mem" -testplusarg "P8G13A_RESULT_DIR=D:/resnetcnn/experiments/p8g_tile/P8G13a/reports/p8g13a_layer31_conv2_tile/20261231_173507_12996""
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+source tb_p8g13a_layer31_conv2_tile.tcl
+# set curr_wave [current_wave_config]
+# if { [string length $curr_wave] == 0 } {
+#   if { [llength [get_objects]] > 0} {
+#     add_wave /
+#     set_property needs_save false [current_wave_config]
+#   } else {
+#      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+#   }
+# }
+# run 0ns
+P8-G13a layer3.1.conv2 vectors=D:/resnetcnn/experiments/p8g_tile/P8G13a/reference/p7f_layer3_1 results=D:/resnetcnn/experiments/p8g_tile/P8G13a/reports/p8g13a_layer31_conv2_tile/20261231_173507_12996
+P8-G13a SQUARE=1 ACT_REUSE=1 MASK_TAIL_CENTERS=1 FULL_LAYER=0
+P8-G13a skip settings (load/compute/output) B=000 E=111
+P8-G13a main input G11 E replay=D:/resnetcnn/experiments/p8g_tile/P8G13a/verification_results/p8g13a_inputs/conv1_from_g11_e.mem, identity shortcut=P7-F input.mem
+P8-G13a G11 E replay verified 50176 HWC entries
+P8-G13a decoded FFFF/3333/00FF/0033/0020/0400/0000=f/5/3/1/1/8/0 pick 0100/0000=110/000
+P8-G13a decoder checks passed: seven masks and two candidate sets
+P8-G13a point=0 origin=(4,4) oc_base=0 mask=ffff t=0
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_p8g13a_layer31_conv2_tile_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 0ns
+launch_simulation: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1348.750 ; gain = 54.113
+::p8g13a_layer31_conv2_tile::trace
+P8-G13a waveform: D:/resnetcnn/experiments/p8g_tile/P8G13a/reports/p8g13a_layer31_conv2_tile/20261231_173507_12996/p8g13a_wave.vcd (123 signals)
+run all
+P8-G13a reuse_2x2 origin=(4,4) oc_base=0 flags=000 mask=ffff start_ns=235 done_ns=453045 last_req_ns=454325
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=53 shortcut_changes=25 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,4) oc_base=0 flags=111 mask=ffff start_ns=454575 done_ns=907385 last_req_ns=908665
+P8-G13a reuse_2x2_full_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2_full_skip nonzero_skip=53 shortcut_changes=25 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a point=0 verified 128 HWC values per variant
+P8-G13a point=1 origin=(4,4) oc_base=248 mask=ffff t=908680000
+P8-G13a reuse_2x2 origin=(4,4) oc_base=248 flags=000 mask=ffff start_ns=908915 done_ns=1361725 last_req_ns=1363005
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=44 shortcut_changes=22 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,4) oc_base=248 flags=111 mask=ffff start_ns=1363255 done_ns=1816065 last_req_ns=1817345
+P8-G13a reuse_2x2_full_skip completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2_full_skip nonzero_skip=44 shortcut_changes=22 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a point=1 verified 128 HWC values per variant
+P8-G13a point=2 origin=(4,12) oc_base=0 mask=3333 t=1817360000
+P8-G13a reuse_2x2 origin=(4,12) oc_base=0 flags=000 mask=3333 start_ns=1817595 done_ns=2270405 last_req_ns=2271685
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=45 shortcut_changes=35 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,12) oc_base=0 flags=111 mask=3333 start_ns=2271935 done_ns=2498345 last_req_ns=2498985
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=3333
+P8-G13a reuse_2x2_full_skip nonzero_skip=45 shortcut_changes=35 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(4,12) oc_base=0 rejected m=2, read m=13 lane=0 value=5 t=2499027000
+P8-G13a point=2 verified 64 HWC values per variant
+P8-G13a point=3 origin=(4,12) oc_base=248 mask=3333 t=2499027000
+P8-G13a reuse_2x2 origin=(4,12) oc_base=248 flags=000 mask=3333 start_ns=2499265 done_ns=2952075 last_req_ns=2953355
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=25 shortcut_changes=19 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(4,12) oc_base=248 flags=111 mask=3333 start_ns=2953605 done_ns=3180015 last_req_ns=3180655
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=3333
+P8-G13a reuse_2x2_full_skip nonzero_skip=25 shortcut_changes=19 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(4,12) oc_base=248 rejected m=2, read m=13 lane=1 value=5 t=3180697000
+P8-G13a point=3 verified 64 HWC values per variant
+P8-G13a point=4 origin=(12,4) oc_base=0 mask=00ff t=3180697000
+P8-G13a reuse_2x2 origin=(12,4) oc_base=0 flags=000 mask=00ff start_ns=3180935 done_ns=3633745 last_req_ns=3635025
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=42 shortcut_changes=30 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,4) oc_base=0 flags=111 mask=00ff start_ns=3635275 done_ns=3861685 last_req_ns=3862325
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=00ff
+P8-G13a reuse_2x2_full_skip nonzero_skip=42 shortcut_changes=30 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(12,4) oc_base=0 rejected m=8, read m=7 lane=0 value=11 t=3862367000
+P8-G13a point=4 verified 64 HWC values per variant
+P8-G13a point=5 origin=(12,4) oc_base=248 mask=00ff t=3862367000
+P8-G13a reuse_2x2 origin=(12,4) oc_base=248 flags=000 mask=00ff start_ns=3862605 done_ns=4315415 last_req_ns=4316695
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=33 shortcut_changes=24 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,4) oc_base=248 flags=111 mask=00ff start_ns=4316945 done_ns=4543355 last_req_ns=4543995
+P8-G13a reuse_2x2_full_skip completed start_to_done=22641 start_to_last_read=22705 acks=32 posts=8 reads=64 mask=00ff
+P8-G13a reuse_2x2_full_skip nonzero_skip=33 shortcut_changes=24 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=12865 START_K=32 WAIT_K=9696 SEND_POST=8 WAIT_POST=40 old_data_hits=0
+P8-G13a guard origin=(12,4) oc_base=248 rejected m=8, read m=7 lane=1 value=5 t=4544037000
+P8-G13a point=5 verified 64 HWC values per variant
+P8-G13a point=6 origin=(12,12) oc_base=0 mask=0033 t=4544037000
+P8-G13a reuse_2x2 origin=(12,12) oc_base=0 flags=000 mask=0033 start_ns=4544275 done_ns=4997085 last_req_ns=4998365
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=20 shortcut_changes=15 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,12) oc_base=0 flags=111 mask=0033 start_ns=4998615 done_ns=5111825 last_req_ns=5112145
+P8-G13a reuse_2x2_full_skip completed start_to_done=11321 start_to_last_read=11353 acks=16 posts=4 reads=32 mask=0033
+P8-G13a reuse_2x2_full_skip nonzero_skip=20 shortcut_changes=15 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=6433 START_K=16 WAIT_K=4848 SEND_POST=4 WAIT_POST=20 old_data_hits=0
+P8-G13a guard origin=(12,12) oc_base=0 rejected m=2, read m=5 lane=1 value=1 t=5112187000
+P8-G13a point=6 verified 32 HWC values per variant
+P8-G13a point=7 origin=(12,12) oc_base=248 mask=0033 t=5112187000
+P8-G13a reuse_2x2 origin=(12,12) oc_base=248 flags=000 mask=0033 start_ns=5112425 done_ns=5565235 last_req_ns=5566515
+P8-G13a reuse_2x2 completed start_to_done=45281 start_to_last_read=45409 acks=64 posts=16 reads=128 mask=ffff
+P8-G13a reuse_2x2 nonzero_skip=17 shortcut_changes=12 skip_preloads=16
+P8-G13a reuse_2x2 LOAD=25729 START_K=64 WAIT_K=19392 SEND_POST=16 WAIT_POST=80 old_data_hits=0
+P8-G13a reuse_2x2_full_skip origin=(12,12) oc_base=248 flags=111 mask=0033 start_ns=5566765 done_ns=5679975 last_req_ns=5680295
+P8-G13a reuse_2x2_full_skip completed start_to_done=11321 start_to_last_read=11353 acks=16 posts=4 reads=32 mask=0033
+P8-G13a reuse_2x2_full_skip nonzero_skip=17 shortcut_changes=12 skip_preloads=16
+P8-G13a reuse_2x2_full_skip LOAD=6433 START_K=16 WAIT_K=4848 SEND_POST=4 WAIT_POST=20 old_data_hits=0
+P8-G13a guard origin=(12,12) oc_base=248 rejected m=2, read m=5 lane=1 value=12 t=5680337000
+P8-G13a point=7 verified 32 HWC values per variant
+P8-G13a checked 16 Tiles and 576 distinct HWC values per variant
+P8-G13a each variant nonzero_skip=279 shortcut_changes=182
+PASS: P8-G13a conv2 B/E 16 runs, 576 valid HWC per variant, 6 guards
+$finish called at time : 5680337 ns : File "D:/resnetcnn/experiments/p8g_tile/P8G13a/tb/tb_p8g13a_layer31_conv2_tile.sv" Line 172
+run: Time (s): cpu = 00:00:07 ; elapsed = 00:00:44 . Memory (MB): peak = 1448.766 ; gain = 6.895
+close_vcd
+::p8g13a_layer31_conv2_tile::archive
