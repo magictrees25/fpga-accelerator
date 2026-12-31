@@ -1,0 +1,134 @@
+{
+    "LVLData": [
+        "SIM"
+    ],
+    "MlibObjs": {},
+    "PrevCompiledModules": {},
+    "CompileStatus": "Successful",
+    "Misc": {
+        "default_output_dir": "csrc",
+        "cwd": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/verification_results/vcs/p8g13b-layer31-full.4JE5EM",
+        "archive_dir": "archive.0",
+        "csrc": "csrc",
+        "csrc_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/verification_results/vcs/p8g13b-layer31-full.4JE5EM/csrc",
+        "daidir_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/verification_results/vcs/p8g13b-layer31-full.4JE5EM/simv.daidir",
+        "daidir": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/verification_results/vcs/p8g13b-layer31-full.4JE5EM/simv.daidir"
+    },
+    "NameTable": {
+        "std": [
+            "std",
+            "reYIK",
+            "module"
+        ],
+        "mac_unit": [
+            "mac_unit",
+            "H9k27",
+            "module"
+        ],
+        "pkg_accelerator": [
+            "pkg_accelerator",
+            "F5rUV",
+            "module"
+        ],
+        "tb_p8g13b_layer31_conv2_full": [
+            "tb_p8g13b_layer31_conv2_full",
+            "NWgvT",
+            "module"
+        ],
+        "p8g13a_conv2_fixture": [
+            "p8g13a_conv2_fixture",
+            "Bd8xZ",
+            "module"
+        ],
+        "requant_branch_p8b": [
+            "requant_branch_p8b",
+            "LrI8t",
+            "module"
+        ],
+        "p8g13b_layer31_conv2_tile_case_0000": [
+            "p8g13b_layer31_conv2_tile_case_0000",
+            "qD62E",
+            "module"
+        ],
+        "...MASTER...": [
+            "SIM",
+            "amcQw",
+            "module"
+        ]
+    },
+    "CompileStrategy": "fullobj",
+    "CompileProcesses": [
+        "cgproc.17649.json"
+    ],
+    "stat": {
+        "CodeGen(%)": 33.85908644146707,
+        "outputSizePerQuad": 39.0,
+        "ru_self_cgstart": {
+            "ru_utime_sec": 0.383571,
+            "ru_nvcsw": 199,
+            "ru_stime_sec": 0.042049000000000003,
+            "ru_maxrss_kb": 63988,
+            "ru_minflt": 16768,
+            "ru_majflt": 0,
+            "ru_nivcsw": 2
+        },
+        "ru_childs_cgstart": {
+            "ru_utime_sec": 0.0,
+            "ru_nvcsw": 0,
+            "ru_stime_sec": 0.0,
+            "ru_maxrss_kb": 0,
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nivcsw": 0
+        },
+        "Frontend(%)": 66.140913558532944,
+        "nMops": 52096,
+        "nQuads": 18377,
+        "totalObjSize": 730316,
+        "ru_self_end": {
+            "ru_utime_sec": 0.57992999999999995,
+            "ru_nvcsw": 346,
+            "ru_stime_sec": 0.053185000000000003,
+            "ru_maxrss_kb": 76644,
+            "ru_minflt": 20491,
+            "ru_majflt": 0,
+            "ru_nivcsw": 2
+        },
+        "mopSpeed": 265309.9679668363,
+        "ru_childs_end": {
+            "ru_utime_sec": 0.0,
+            "ru_nvcsw": 0,
+            "ru_stime_sec": 0.0,
+            "ru_maxrss_kb": 0,
+            "ru_minflt": 0,
+            "ru_majflt": 0,
+            "ru_nivcsw": 0
+        },
+        "mop/quad": 2.8348479077107251,
+        "quadSpeed": 93588.783809247368
+    },
+    "SIMBData": {
+        "bytes": 123587,
+        "out": "amcQwB.o"
+    },
+    "CurCompileUdps": {},
+    "CurCompileModules": [
+        "...MASTER...",
+        "...MASTER...",
+        "std",
+        "std",
+        "pkg_accelerator",
+        "pkg_accelerator",
+        "mac_unit",
+        "mac_unit",
+        "requant_branch_p8b",
+        "requant_branch_p8b",
+        "p8g13a_conv2_fixture",
+        "p8g13a_conv2_fixture",
+        "p8g13b_layer31_conv2_tile_case_0000",
+        "p8g13b_layer31_conv2_tile_case_0000",
+        "tb_p8g13b_layer31_conv2_full",
+        "tb_p8g13b_layer31_conv2_full"
+    ],
+    "PEModules": []
+}

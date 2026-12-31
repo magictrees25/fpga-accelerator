@@ -1,0 +1,42 @@
+{
+    "mac_unit": [
+        "mac_unit",
+        "H9k27",
+        "module"
+    ],
+    "std": [
+        "std",
+        "reYIK",
+        "module"
+    ],
+    "tb_p8g13b_layer31_conv2_full": [
+        "tb_p8g13b_layer31_conv2_full",
+        "NWgvT",
+        "module"
+    ],
+    "p8g13a_conv2_fixture": [
+        "p8g13a_conv2_fixture",
+        "Bd8xZ",
+        "module"
+    ],
+    "pkg_accelerator": [
+        "pkg_accelerator",
+        "F5rUV",
+        "module"
+    ],
+    "requant_branch_p8b": [
+        "requant_branch_p8b",
+        "LrI8t",
+        "module"
+    ],
+    "p8g13b_layer31_conv2_tile_case_0000": [
+        "p8g13b_layer31_conv2_tile_case_0000",
+        "qD62E",
+        "module"
+    ],
+    "...MASTER...": [
+        "SIM",
+        "amcQw",
+        "module"
+    ]
+}

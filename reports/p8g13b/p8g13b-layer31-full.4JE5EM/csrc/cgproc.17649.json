@@ -1,0 +1,135 @@
+{
+    "ObjArchives": [
+        {
+            "archive": "archive.0/_17649_archive_1.a",
+            "objects": [
+                [
+                    "reYIK_d.o",
+                    32494
+                ],
+                [
+                    "F5rUV_d.o",
+                    10342
+                ],
+                [
+                    "H9k27_d.o",
+                    13683
+                ],
+                [
+                    "LrI8t_d.o",
+                    18800
+                ],
+                [
+                    "Bd8xZ_d.o",
+                    35208
+                ],
+                [
+                    "qD62E_d.o",
+                    425196
+                ],
+                [
+                    "NWgvT_d.o",
+                    63279
+                ]
+            ],
+            "size": 599002
+        }
+    ],
+    "Modules": {
+        "...MASTER...": {},
+        "mac_unit": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "std": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_p8g13b_layer31_conv2_full": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8g13a_conv2_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "pkg_accelerator": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_branch_p8b": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8g13b_layer31_conv2_tile_case_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        }
+    },
+    "CompUnits": {
+        "Bd8xZ_d": {
+            "mod": "p8g13a_conv2_fixture",
+            "bytes": 35208,
+            "out": "Bd8xZ_d.o",
+            "checksum": 0,
+            "mode": 4,
+            "archive": "archive.0/_17649_archive_1.a"
+        },
+        "F5rUV_d": {
+            "mod": "pkg_accelerator",
+            "bytes": 10342,
+            "out": "F5rUV_d.o",
+            "checksum": 0,
+            "mode": 4,
+            "archive": "archive.0/_17649_archive_1.a"
+        },
+        "amcQw_d": {
+            "mod": "...MASTER...",
+            "bytes": 7727,
+            "out": "objs/amcQw_d.o",
+            "checksum": 0,
+            "mode": 4
+        },
+        "reYIK_d": {
+            "mod": "std",
+            "bytes": 32494,
+            "out": "reYIK_d.o",
+            "checksum": 0,
+            "mode": 4,
+            "archive": "archive.0/_17649_archive_1.a"
+        },
+        "H9k27_d": {
+            "mod": "mac_unit",
+            "bytes": 13683,
+            "out": "H9k27_d.o",
+            "checksum": 0,
+            "mode": 4,
+            "archive": "archive.0/_17649_archive_1.a"
+        },
+        "LrI8t_d": {
+            "mod": "requant_branch_p8b",
+            "bytes": 18800,
+            "out": "LrI8t_d.o",
+            "checksum": 0,
+            "mode": 4,
+            "archive": "archive.0/_17649_archive_1.a"
+        },
+        "qD62E_d": {
+            "mod": "p8g13b_layer31_conv2_tile_case_0000",
+            "bytes": 425196,
+            "out": "qD62E_d.o",
+            "checksum": 0,
+            "mode": 4,
+            "archive": "archive.0/_17649_archive_1.a"
+        },
+        "NWgvT_d": {
+            "mod": "tb_p8g13b_layer31_conv2_full",
+            "bytes": 63279,
+            "out": "NWgvT_d.o",
+            "checksum": 0,
+            "mode": 4,
+            "archive": "archive.0/_17649_archive_1.a"
+        }
+    },
+    "reusePaths": {}
+}
