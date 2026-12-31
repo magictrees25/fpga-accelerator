@@ -1,0 +1,151 @@
+{
+    "ObjArchives": [
+        {
+            "archive": "archive.0/_154844_archive_1.a",
+            "objects": [
+                [
+                    "reYIK_d.o",
+                    32494
+                ],
+                [
+                    "F5rUV_d.o",
+                    10342
+                ],
+                [
+                    "H9k27_d.o",
+                    13683
+                ],
+                [
+                    "LrI8t_d.o",
+                    18452
+                ],
+                [
+                    "vaWCD_d.o",
+                    21445
+                ],
+                [
+                    "UxFaQ_d.o",
+                    9369
+                ],
+                [
+                    "zMn0x_d.o",
+                    390564
+                ],
+                [
+                    "ccTJW_d.o",
+                    63110
+                ]
+            ],
+            "size": 559459
+        }
+    ],
+    "Modules": {
+        "p8f_layer31_fixture": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        },
+        "p8g11_layer31_tile_case_0000": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        },
+        "...MASTER...": {},
+        "std": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        },
+        "pkg_accelerator": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        },
+        "p8f_layer31_tile_perf": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        },
+        "mac_unit": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        },
+        "requant_branch_p8b": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        },
+        "tb_p8g11_layer31_conv1_full": {
+            "Compiled Times": 1,
+            "Compiled": "Yes"
+        }
+    },
+    "CompUnits": {
+        "ccTJW_d": {
+            "mod": "tb_p8g11_layer31_conv1_full",
+            "checksum": 0,
+            "out": "ccTJW_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 63110,
+            "mode": 4
+        },
+        "amcQw_d": {
+            "mod": "...MASTER...",
+            "checksum": 0,
+            "out": "objs/amcQw_d.o",
+            "bytes": 7909,
+            "mode": 4
+        },
+        "UxFaQ_d": {
+            "mod": "p8f_layer31_tile_perf",
+            "checksum": 0,
+            "out": "UxFaQ_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 9369,
+            "mode": 4
+        },
+        "reYIK_d": {
+            "mod": "std",
+            "checksum": 0,
+            "out": "reYIK_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 32494,
+            "mode": 4
+        },
+        "vaWCD_d": {
+            "mod": "p8f_layer31_fixture",
+            "checksum": 0,
+            "out": "vaWCD_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 21445,
+            "mode": 4
+        },
+        "F5rUV_d": {
+            "mod": "pkg_accelerator",
+            "checksum": 0,
+            "out": "F5rUV_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 10342,
+            "mode": 4
+        },
+        "H9k27_d": {
+            "mod": "mac_unit",
+            "checksum": 0,
+            "out": "H9k27_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 13683,
+            "mode": 4
+        },
+        "LrI8t_d": {
+            "mod": "requant_branch_p8b",
+            "checksum": 0,
+            "out": "LrI8t_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 18452,
+            "mode": 4
+        },
+        "zMn0x_d": {
+            "mod": "p8g11_layer31_tile_case_0000",
+            "checksum": 0,
+            "out": "zMn0x_d.o",
+            "archive": "archive.0/_154844_archive_1.a",
+            "bytes": 390564,
+            "mode": 4
+        }
+    },
+    "reusePaths": {}
+}
