@@ -1,0 +1,155 @@
+{
+    "NameTable": {
+        "std": [
+            "std",
+            "reYIK",
+            "module"
+        ],
+        "requant_branch_p8b": [
+            "requant_branch_p8b",
+            "LrI8t",
+            "module"
+        ],
+        "p8f_layer31_tile_perf": [
+            "p8f_layer31_tile_perf",
+            "UxFaQ",
+            "module"
+        ],
+        "pkg_accelerator": [
+            "pkg_accelerator",
+            "F5rUV",
+            "module"
+        ],
+        "tb_p8g13c_layer31_block": [
+            "tb_p8g13c_layer31_block",
+            "Qps7V",
+            "module"
+        ],
+        "mac_unit": [
+            "mac_unit",
+            "H9k27",
+            "module"
+        ],
+        "fpga_system_top_p8g9_layer31_shape_tile_0000": [
+            "fpga_system_top_p8g9_layer31_shape_tile_0000",
+            "LTIJU",
+            "module"
+        ],
+        "p8g13c_layer31_block_case": [
+            "p8g13c_layer31_block_case",
+            "ctEKF",
+            "module"
+        ],
+        "p8f_layer31_fixture": [
+            "p8f_layer31_fixture",
+            "vaWCD",
+            "module"
+        ],
+        "p8g13a_conv2_fixture": [
+            "p8g13a_conv2_fixture",
+            "Bd8xZ",
+            "module"
+        ],
+        "...MASTER...": [
+            "SIM",
+            "amcQw",
+            "module"
+        ]
+    },
+    "CompileStatus": "Successful",
+    "MlibObjs": {},
+    "PrevCompiledModules": {},
+    "PEModules": [],
+    "LVLData": [
+        "SIM"
+    ],
+    "CurCompileModules": [
+        "...MASTER...",
+        "...MASTER...",
+        "std",
+        "std",
+        "pkg_accelerator",
+        "pkg_accelerator",
+        "mac_unit",
+        "mac_unit",
+        "requant_branch_p8b",
+        "requant_branch_p8b",
+        "fpga_system_top_p8g9_layer31_shape_tile_0000",
+        "fpga_system_top_p8g9_layer31_shape_tile_0000",
+        "p8f_layer31_fixture",
+        "p8f_layer31_fixture",
+        "p8f_layer31_tile_perf",
+        "p8f_layer31_tile_perf",
+        "p8g13a_conv2_fixture",
+        "p8g13a_conv2_fixture",
+        "p8g13c_layer31_block_case",
+        "p8g13c_layer31_block_case",
+        "tb_p8g13c_layer31_block",
+        "tb_p8g13c_layer31_block"
+    ],
+    "CompileStrategy": "fullobj",
+    "stat": {
+        "Frontend(%)": 67.433577583890212,
+        "mopSpeed": 278093.18428542087,
+        "quadSpeed": 94350.555995657647,
+        "ru_self_cgstart": {
+            "ru_utime_sec": 0.56459099999999995,
+            "ru_stime_sec": 0.045803999999999997,
+            "ru_maxrss_kb": 65476,
+            "ru_minflt": 17139,
+            "ru_nvcsw": 205,
+            "ru_majflt": 0,
+            "ru_nivcsw": 3
+        },
+        "nQuads": 25726,
+        "ru_childs_end": {
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.0,
+            "ru_maxrss_kb": 0,
+            "ru_minflt": 0,
+            "ru_nvcsw": 0,
+            "ru_majflt": 0,
+            "ru_nivcsw": 0
+        },
+        "ru_childs_cgstart": {
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.0,
+            "ru_maxrss_kb": 0,
+            "ru_minflt": 0,
+            "ru_nvcsw": 0,
+            "ru_majflt": 0,
+            "ru_nivcsw": 0
+        },
+        "totalObjSize": 980622,
+        "nMops": 75826,
+        "ru_self_end": {
+            "ru_utime_sec": 0.83725499999999997,
+            "ru_stime_sec": 0.057741000000000001,
+            "ru_maxrss_kb": 76380,
+            "ru_minflt": 20467,
+            "ru_nvcsw": 398,
+            "ru_majflt": 0,
+            "ru_nivcsw": 5
+        },
+        "mop/quad": 2.9474461634144444,
+        "outputSizePerQuad": 38.0,
+        "CodeGen(%)": 32.566422416109788
+    },
+    "CurCompileUdps": {},
+    "SIMBData": {
+        "out": "amcQwB.o",
+        "bytes": 110332
+    },
+    "CompileProcesses": [
+        "cgproc.54808.json"
+    ],
+    "Misc": {
+        "cwd": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/verification_results/vcs/p8g13c-layer31-block.f3q4ar",
+        "csrc_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/verification_results/vcs/p8g13c-layer31-block.f3q4ar/csrc",
+        "csrc": "csrc",
+        "daidir": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/verification_results/vcs/p8g13c-layer31-block.f3q4ar/simv.daidir",
+        "daidir_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/verification_results/vcs/p8g13c-layer31-block.f3q4ar/simv.daidir",
+        "default_output_dir": "csrc",
+        "archive_dir": "archive.0"
+    }
+}

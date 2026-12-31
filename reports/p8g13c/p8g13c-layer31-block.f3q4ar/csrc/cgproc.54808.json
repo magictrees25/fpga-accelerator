@@ -1,0 +1,183 @@
+{
+    "Modules": {
+        "...MASTER...": {},
+        "std": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_branch_p8b": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8f_layer31_tile_perf": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "pkg_accelerator": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_p8g13c_layer31_block": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "mac_unit": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "fpga_system_top_p8g9_layer31_shape_tile_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8g13c_layer31_block_case": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8f_layer31_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8g13a_conv2_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        }
+    },
+    "CompUnits": {
+        "Bd8xZ_d": {
+            "checksum": 0,
+            "mod": "p8g13a_conv2_fixture",
+            "out": "Bd8xZ_d.o",
+            "bytes": 25196,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "amcQw_d": {
+            "checksum": 0,
+            "mod": "...MASTER...",
+            "out": "objs/amcQw_d.o",
+            "bytes": 8043,
+            "mode": 4
+        },
+        "reYIK_d": {
+            "checksum": 0,
+            "mod": "std",
+            "out": "reYIK_d.o",
+            "bytes": 32494,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "LTIJU_d": {
+            "checksum": 0,
+            "mod": "fpga_system_top_p8g9_layer31_shape_tile_0000",
+            "out": "LTIJU_d.o",
+            "bytes": 271304,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "F5rUV_d": {
+            "checksum": 0,
+            "mod": "pkg_accelerator",
+            "out": "F5rUV_d.o",
+            "bytes": 10342,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "H9k27_d": {
+            "checksum": 0,
+            "mod": "mac_unit",
+            "out": "H9k27_d.o",
+            "bytes": 13683,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "LrI8t_d": {
+            "checksum": 0,
+            "mod": "requant_branch_p8b",
+            "out": "LrI8t_d.o",
+            "bytes": 18800,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "vaWCD_d": {
+            "checksum": 0,
+            "mod": "p8f_layer31_fixture",
+            "out": "vaWCD_d.o",
+            "bytes": 21150,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "UxFaQ_d": {
+            "checksum": 0,
+            "mod": "p8f_layer31_tile_perf",
+            "out": "UxFaQ_d.o",
+            "bytes": 9369,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "ctEKF_d": {
+            "checksum": 0,
+            "mod": "p8g13c_layer31_block_case",
+            "out": "ctEKF_d.o",
+            "bytes": 420924,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        },
+        "Qps7V_d": {
+            "checksum": 0,
+            "mod": "tb_p8g13c_layer31_block",
+            "out": "Qps7V_d.o",
+            "bytes": 38985,
+            "mode": 4,
+            "archive": "archive.0/_54808_archive_1.a"
+        }
+    },
+    "reusePaths": {},
+    "ObjArchives": [
+        {
+            "size": 862247,
+            "archive": "archive.0/_54808_archive_1.a",
+            "objects": [
+                [
+                    "reYIK_d.o",
+                    32494
+                ],
+                [
+                    "F5rUV_d.o",
+                    10342
+                ],
+                [
+                    "H9k27_d.o",
+                    13683
+                ],
+                [
+                    "LrI8t_d.o",
+                    18800
+                ],
+                [
+                    "LTIJU_d.o",
+                    271304
+                ],
+                [
+                    "vaWCD_d.o",
+                    21150
+                ],
+                [
+                    "UxFaQ_d.o",
+                    9369
+                ],
+                [
+                    "Bd8xZ_d.o",
+                    25196
+                ],
+                [
+                    "ctEKF_d.o",
+                    420924
+                ],
+                [
+                    "Qps7V_d.o",
+                    38985
+                ]
+            ]
+        }
+    ]
+}

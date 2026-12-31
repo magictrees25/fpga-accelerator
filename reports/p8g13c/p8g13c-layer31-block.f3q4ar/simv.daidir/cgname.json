@@ -1,0 +1,57 @@
+{
+    "std": [
+        "std",
+        "reYIK",
+        "module"
+    ],
+    "requant_branch_p8b": [
+        "requant_branch_p8b",
+        "LrI8t",
+        "module"
+    ],
+    "p8f_layer31_tile_perf": [
+        "p8f_layer31_tile_perf",
+        "UxFaQ",
+        "module"
+    ],
+    "pkg_accelerator": [
+        "pkg_accelerator",
+        "F5rUV",
+        "module"
+    ],
+    "tb_p8g13c_layer31_block": [
+        "tb_p8g13c_layer31_block",
+        "Qps7V",
+        "module"
+    ],
+    "mac_unit": [
+        "mac_unit",
+        "H9k27",
+        "module"
+    ],
+    "fpga_system_top_p8g9_layer31_shape_tile_0000": [
+        "fpga_system_top_p8g9_layer31_shape_tile_0000",
+        "LTIJU",
+        "module"
+    ],
+    "p8g13c_layer31_block_case": [
+        "p8g13c_layer31_block_case",
+        "ctEKF",
+        "module"
+    ],
+    "p8f_layer31_fixture": [
+        "p8f_layer31_fixture",
+        "vaWCD",
+        "module"
+    ],
+    "p8g13a_conv2_fixture": [
+        "p8g13a_conv2_fixture",
+        "Bd8xZ",
+        "module"
+    ],
+    "...MASTER...": [
+        "SIM",
+        "amcQw",
+        "module"
+    ]
+}
