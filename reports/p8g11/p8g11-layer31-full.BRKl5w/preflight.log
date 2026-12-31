@@ -1,0 +1,6 @@
+MODEL 512 Tiles per variant: interior=288 right=96 bottom=96 corner=32 HWC=50176
+MODEL reuse_2x2: valid=50176 tail=15360 stale_words=0 sum_start_to_done=23183872 first_start_to_last_readback=23260651
+MODEL reuse_2x2_skip: valid=50176 tail=15360 stale_words=0 sum_start_to_done=20111872 first_start_to_last_readback=20188651
+MODEL reuse_2x2_joint: valid=50176 tail=15360 stale_words=0 sum_start_to_done=17761792 first_start_to_last_readback=17838571
+MODEL reuse_2x2_full_skip: valid=50176 tail=0 stale_words=32 sum_start_to_done=17750272 first_start_to_last_readback=17811691
+Preflight passed. MODEL values only; no G11 simulation data checked.

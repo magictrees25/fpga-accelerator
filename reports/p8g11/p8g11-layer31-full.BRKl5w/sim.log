@@ -1,0 +1,315 @@
+
+Note-[RT_BS] Larger stack needed
+  Note: Bumping stack limit from 8192 to 8204 Kbytes.
+
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 31 12:53 2026
+P8-G11 layer3.1.conv1 vectors=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g11_layer31_full_vcs/reference/p7f_layer3_1 results=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g11_layer31_full_vcs/verification_results/vcs/p8g11-layer31-full.BRKl5w
+P8-G11 SQUARE=1 ACT_REUSE=1 MASK_TAIL_CENTERS=1 tiles_per_variant=512
+P8-G11 skip settings (load/compute/output) B=000 C=100 D=110 E=111
+P8-G11 decoded FFFF/3333/00FF/0033/0020/0400/0000=f/5/3/1/1/8/0 pick 0100/0000=110/000
+P8-G11 decoder checks passed: seven masks and two candidate sets
+P8-G11 start reuse_2x2 tiles=512
+P8-G11 reuse_2x2 tiles=32/512 origin=(0,0) span=1453771
+P8-G11 reuse_2x2 tiles=64/512 origin=(0,4) span=2907563
+P8-G11 reuse_2x2 tiles=96/512 origin=(0,8) span=4361355
+P8-G11 reuse_2x2 tiles=128/512 origin=(0,12) span=5815147
+P8-G11 reuse_2x2 tiles=160/512 origin=(4,0) span=7268939
+P8-G11 reuse_2x2 tiles=192/512 origin=(4,4) span=8722731
+P8-G11 reuse_2x2 tiles=224/512 origin=(4,8) span=10176523
+P8-G11 reuse_2x2 tiles=256/512 origin=(4,12) span=11630315
+P8-G11 reuse_2x2 tiles=288/512 origin=(8,0) span=13084107
+P8-G11 reuse_2x2 tiles=320/512 origin=(8,4) span=14537899
+P8-G11 reuse_2x2 tiles=352/512 origin=(8,8) span=15991691
+P8-G11 reuse_2x2 tiles=384/512 origin=(8,12) span=17445483
+P8-G11 reuse_2x2 tiles=416/512 origin=(12,0) span=18899275
+P8-G11 reuse_2x2 tiles=448/512 origin=(12,4) span=20353067
+P8-G11 reuse_2x2 tiles=480/512 origin=(12,8) span=21806859
+P8-G11 reuse_2x2 tiles=512/512 origin=(12,12) span=23260651
+P8-G11 measured reuse_2x2 tiles=512 resets=1 valid=50176 tail=15360 sum_start_to_done=23183872 first_start_to_last_readback=23260651
+P8-G11 start reuse_2x2_skip tiles=512
+P8-G11 reuse_2x2_skip tiles=32/512 origin=(0,0) span=1453771
+P8-G11 reuse_2x2_skip tiles=64/512 origin=(0,4) span=2907563
+P8-G11 reuse_2x2_skip tiles=96/512 origin=(0,8) span=4361355
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ddffee20002f05f50815e9faed28eccb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ddf71a15e4ef17f601f6f8fa1efbea0a
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f91203010af6f40a17160b15040cddf7
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=09f8f10e21f20102f11701e9d2f0f6fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f8f806fffbfcf807d5fa3609f6ffebec
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fcfe0e0bfcf9f3eb2811e806021dfbe5
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f5ef3bfa05120bacfcf4f61ff4f6fa04
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=2de902f606f6fa06260f0af01dfbe305
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=0d0704ef292d17e700f213eefa290710
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=08fcf7f3fc1aeef4242d020107f11afe
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=e82d1110fd100af2ec17fad600f9121f
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=14fc091418ef061204dd07f9e4cdf1f9
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=19f711fe110b030b10fbe02713da0222
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f8291d0e1d21f00e09edfbea050a12eb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=0f17e7e71b0ffdf9030cfc28f2e7e0ce
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=0406ecea0b0cf803041903da12f2f4f4
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=1200e00bf5f711f2eff925e1eb180a09
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fcff16ee00f906f2010408d4dffdeb19
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f8e7f611fef9fff2ede401f4d7300702
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ffedef00ef04f7fee70cf0c639fefeee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fc0126f50324eff90c080601281015ee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f1fe070be1f7fb020225f3ede5f600fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ec0109e00d00f604012eeee6fffc05ed
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f7f8e1f9ce0cf7eb0ee61109ebf5e102
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fc08faf7e8132ffafc0506ff05f1dd01
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fffde3f4ff05f80b00fcd61802edff1c
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=1ff2f8f9fad218f5fef6e81bf8e2f8d8
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=06f719f3e0f30103f5e400e11e050610
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fc0ce61df707f8e9060b10c835f82025
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f6f8fbf8f6fde00b00260f06ed0af812
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G11 reuse_2x2_skip tiles=128/512 origin=(0,12) span=5405547
+P8-G11 reuse_2x2_skip tiles=160/512 origin=(4,0) span=6859339
+P8-G11 reuse_2x2_skip tiles=192/512 origin=(4,4) span=8313131
+P8-G11 reuse_2x2_skip tiles=224/512 origin=(4,8) span=9766923
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=ddffee20002f05f50815e9faed28eccb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=ddf71a15e4ef17f601f6f8fa1efbea0a
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f91203010af6f40a17160b15040cddf7
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=09f8f10e21f20102f11701e9d2f0f6fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f8f806fffbfcf807d5fa3609f6ffebec
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fcfe0e0bfcf9f3eb2811e806021dfbe5
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f5ef3bfa05120bacfcf4f61ff4f6fa04
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=2de902f606f6fa06260f0af01dfbe305
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=0d0704ef292d17e700f213eefa290710
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=08fcf7f3fc1aeef4242d020107f11afe
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=e82d1110fd100af2ec17fad600f9121f
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=14fc091418ef061204dd07f9e4cdf1f9
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=19f711fe110b030b10fbe02713da0222
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f8291d0e1d21f00e09edfbea050a12eb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=0f17e7e71b0ffdf9030cfc28f2e7e0ce
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=0406ecea0b0cf803041903da12f2f4f4
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=1200e00bf5f711f2eff925e1eb180a09
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fcff16ee00f906f2010408d4dffdeb19
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f8e7f611fef9fff2ede401f4d7300702
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=ffedef00ef04f7fee70cf0c639fefeee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fc0126f50324eff90c080601281015ee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f1fe070be1f7fb020225f3ede5f600fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=ec0109e00d00f604012eeee6fffc05ed
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f7f8e1f9ce0cf7eb0ee61109ebf5e102
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fc08faf7e8132ffafc0506ff05f1dd01
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fffde3f4ff05f80b00fcd61802edff1c
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=1ff2f8f9fad218f5fef6e81bf8e2f8d8
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=06f719f3e0f30103f5e400e11e050610
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fc0ce61df707f8e9060b10c835f82025
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=f6f8fbf8f6fde00b00260f06ed0af812
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0007 wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G11 reuse_2x2_skip tiles=256/512 origin=(4,12) span=10811115
+P8-G11 reuse_2x2_skip tiles=288/512 origin=(8,0) span=12264907
+P8-G11 reuse_2x2_skip tiles=320/512 origin=(8,4) span=13718699
+P8-G11 reuse_2x2_skip tiles=352/512 origin=(8,8) span=15172491
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ddffee20002f05f50815e9faed28eccb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ddf71a15e4ef17f601f6f8fa1efbea0a
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f91203010af6f40a17160b15040cddf7
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=09f8f10e21f20102f11701e9d2f0f6fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f8f806fffbfcf807d5fa3609f6ffebec
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fcfe0e0bfcf9f3eb2811e806021dfbe5
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f5ef3bfa05120bacfcf4f61ff4f6fa04
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=2de902f606f6fa06260f0af01dfbe305
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=0d0704ef292d17e700f213eefa290710
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=08fcf7f3fc1aeef4242d020107f11afe
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=e82d1110fd100af2ec17fad600f9121f
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=14fc091418ef061204dd07f9e4cdf1f9
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=19f711fe110b030b10fbe02713da0222
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f8291d0e1d21f00e09edfbea050a12eb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=0f17e7e71b0ffdf9030cfc28f2e7e0ce
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=0406ecea0b0cf803041903da12f2f4f4
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=1200e00bf5f711f2eff925e1eb180a09
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fcff16ee00f906f2010408d4dffdeb19
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f8e7f611fef9fff2ede401f4d7300702
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ffedef00ef04f7fee70cf0c639fefeee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fc0126f50324eff90c080601281015ee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f1fe070be1f7fb020225f3ede5f600fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=ec0109e00d00f604012eeee6fffc05ed
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f7f8e1f9ce0cf7eb0ee61109ebf5e102
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fc08faf7e8132ffafc0506ff05f1dd01
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fffde3f4ff05f80b00fcd61802edff1c
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=1ff2f8f9fad218f5fef6e81bf8e2f8d8
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=06f719f3e0f30103f5e400e11e050610
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fc0ce61df707f8e9060b10c835f82025
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=f6f8fbf8f6fde00b00260f06ed0af812
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0000 wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G11 reuse_2x2_skip tiles=384/512 origin=(8,12) span=16216683
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=ddffee20002f05f50815e9faed28eccb
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=ddf71a15e4ef17f601f6f8fa1efbea0a
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f91203010af6f40a17160b15040cddf7
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=09f8f10e21f20102f11701e9d2f0f6fc
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f8f806fffbfcf807d5fa3609f6ffebec
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=fcfe0e0bfcf9f3eb2811e806021dfbe5
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f5ef3bfa05120bacfcf4f61ff4f6fa04
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=2de902f606f6fa06260f0af01dfbe305
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=0d0704ef292d17e700f213eefa290710
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=08fcf7f3fc1aeef4242d020107f11afe
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=e82d1110fd100af2ec17fad600f9121f
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=14fc091418ef061204dd07f9e4cdf1f9
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=19f711fe110b030b10fbe02713da0222
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f8291d0e1d21f00e09edfbea050a12eb
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=0f17e7e71b0ffdf9030cfc28f2e7e0ce
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=0406ecea0b0cf803041903da12f2f4f4
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=1200e00bf5f711f2eff925e1eb180a09
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=fcff16ee00f906f2010408d4dffdeb19
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f8e7f611fef9fff2ede401f4d7300702
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=ffedef00ef04f7fee70cf0c639fefeee
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=fc0126f50324eff90c080601281015ee
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f1fe070be1f7fb020225f3ede5f600fc
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=ec0109e00d00f604012eeee6fffc05ed
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f7f8e1f9ce0cf7eb0ee61109ebf5e102
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=fc08faf7e8132ffafc0506ff05f1dd01
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=fffde3f4ff05f80b00fcd61802edff1c
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=1ff2f8f9fad218f5fef6e81bf8e2f8d8
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=06f719f3e0f30103f5e400e11e050610
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=fc0ce61df707f8e9060b10c835f82025
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=f6f8fbf8f6fde00b00260f06ed0af812
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0000 wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G11 reuse_2x2_skip tiles=416/512 origin=(12,0) span=17260875
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=ddffee20002f05f50815e9faed28eccb
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=ddf71a15e4ef17f601f6f8fa1efbea0a
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f91203010af6f40a17160b15040cddf7
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=09f8f10e21f20102f11701e9d2f0f6fc
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f8f806fffbfcf807d5fa3609f6ffebec
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=fcfe0e0bfcf9f3eb2811e806021dfbe5
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f5ef3bfa05120bacfcf4f61ff4f6fa04
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=2de902f606f6fa06260f0af01dfbe305
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=0d0704ef292d17e700f213eefa290710
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=08fcf7f3fc1aeef4242d020107f11afe
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=e82d1110fd100af2ec17fad600f9121f
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=14fc091418ef061204dd07f9e4cdf1f9
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=19f711fe110b030b10fbe02713da0222
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f8291d0e1d21f00e09edfbea050a12eb
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=0f17e7e71b0ffdf9030cfc28f2e7e0ce
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=0406ecea0b0cf803041903da12f2f4f4
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=1200e00bf5f711f2eff925e1eb180a09
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=fcff16ee00f906f2010408d4dffdeb19
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f8e7f611fef9fff2ede401f4d7300702
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=ffedef00ef04f7fee70cf0c639fefeee
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=fc0126f50324eff90c080601281015ee
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f1fe070be1f7fb020225f3ede5f600fc
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=ec0109e00d00f604012eeee6fffc05ed
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f7f8e1f9ce0cf7eb0ee61109ebf5e102
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=fc08faf7e8132ffafc0506ff05f1dd01
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=fffde3f4ff05f80b00fcd61802edff1c
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=1ff2f8f9fad218f5fef6e81bf8e2f8d8
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=06f719f3e0f30103f5e400e11e050610
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=fc0ce61df707f8e9060b10c835f82025
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=f6f8fbf8f6fde00b00260f06ed0af812
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=000f wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G11 reuse_2x2_skip tiles=448/512 origin=(12,4) span=18305067
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=ddffee20002f05f50815e9faed28eccb
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=ddf71a15e4ef17f601f6f8fa1efbea0a
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f91203010af6f40a17160b15040cddf7
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=09f8f10e21f20102f11701e9d2f0f6fc
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f8f806fffbfcf807d5fa3609f6ffebec
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=fcfe0e0bfcf9f3eb2811e806021dfbe5
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f5ef3bfa05120bacfcf4f61ff4f6fa04
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=2de902f606f6fa06260f0af01dfbe305
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=0d0704ef292d17e700f213eefa290710
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=08fcf7f3fc1aeef4242d020107f11afe
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=e82d1110fd100af2ec17fad600f9121f
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=14fc091418ef061204dd07f9e4cdf1f9
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=19f711fe110b030b10fbe02713da0222
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f8291d0e1d21f00e09edfbea050a12eb
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=0f17e7e71b0ffdf9030cfc28f2e7e0ce
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=0406ecea0b0cf803041903da12f2f4f4
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=1200e00bf5f711f2eff925e1eb180a09
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=fcff16ee00f906f2010408d4dffdeb19
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f8e7f611fef9fff2ede401f4d7300702
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=ffedef00ef04f7fee70cf0c639fefeee
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=fc0126f50324eff90c080601281015ee
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f1fe070be1f7fb020225f3ede5f600fc
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=ec0109e00d00f604012eeee6fffc05ed
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f7f8e1f9ce0cf7eb0ee61109ebf5e102
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=fc08faf7e8132ffafc0506ff05f1dd01
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=fffde3f4ff05f80b00fcd61802edff1c
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=1ff2f8f9fad218f5fef6e81bf8e2f8d8
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=06f719f3e0f30103f5e400e11e050610
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=fc0ce61df707f8e9060b10c835f82025
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=f6f8fbf8f6fde00b00260f06ed0af812
+P8-G11 reuse_2x2_skip first old data g=2 m=8 ct=0 k=0 act=0017 wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G11 reuse_2x2_skip tiles=480/512 origin=(12,8) span=19349259
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=ed050c22fae605fb080afacaf3f104f1
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=ddffee20002f05f50815e9faed28eccb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=ddf71a15e4ef17f601f6f8fa1efbea0a
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f91203010af6f40a17160b15040cddf7
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=09f8f10e21f20102f11701e9d2f0f6fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f8f806fffbfcf807d5fa3609f6ffebec
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=fcfe0e0bfcf9f3eb2811e806021dfbe5
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f5ef3bfa05120bacfcf4f61ff4f6fa04
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=2de902f606f6fa06260f0af01dfbe305
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=0d0704ef292d17e700f213eefa290710
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=08fcf7f3fc1aeef4242d020107f11afe
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=e82d1110fd100af2ec17fad600f9121f
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=14fc091418ef061204dd07f9e4cdf1f9
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=19f711fe110b030b10fbe02713da0222
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f8291d0e1d21f00e09edfbea050a12eb
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=0f17e7e71b0ffdf9030cfc28f2e7e0ce
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=0406ecea0b0cf803041903da12f2f4f4
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=1200e00bf5f711f2eff925e1eb180a09
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=fcff16ee00f906f2010408d4dffdeb19
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f8e7f611fef9fff2ede401f4d7300702
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=ffedef00ef04f7fee70cf0c639fefeee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=fc0126f50324eff90c080601281015ee
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f1fe070be1f7fb020225f3ede5f600fc
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=ec0109e00d00f604012eeee6fffc05ed
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f7f8e1f9ce0cf7eb0ee61109ebf5e102
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=fc08faf7e8132ffafc0506ff05f1dd01
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=fffde3f4ff05f80b00fcd61802edff1c
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=1ff2f8f9fad218f5fef6e81bf8e2f8d8
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=06f719f3e0f30103f5e400e11e050610
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=fc0ce61df707f8e9060b10c835f82025
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=f6f8fbf8f6fde00b00260f06ed0af812
+P8-G11 reuse_2x2_skip first old data g=1 m=2 ct=0 k=0 act=0115 wgt=fefa07d88e0efaddd3f336b9eedc0403
+P8-G11 reuse_2x2_skip tiles=512/512 origin=(12,12) span=20188651
+P8-G11 measured reuse_2x2_skip tiles=512 resets=1 valid=50176 tail=15360 sum_start_to_done=20111872 first_start_to_last_readback=20188651
+P8-G11 start reuse_2x2_joint tiles=512
+P8-G11 reuse_2x2_joint tiles=32/512 origin=(0,0) span=1453771
+P8-G11 reuse_2x2_joint tiles=64/512 origin=(0,4) span=2907563
+P8-G11 reuse_2x2_joint tiles=96/512 origin=(0,8) span=4361355
+P8-G11 reuse_2x2_joint tiles=128/512 origin=(0,12) span=5092203
+P8-G11 reuse_2x2_joint tiles=160/512 origin=(4,0) span=6545995
+P8-G11 reuse_2x2_joint tiles=192/512 origin=(4,4) span=7999787
+P8-G11 reuse_2x2_joint tiles=224/512 origin=(4,8) span=9453579
+P8-G11 reuse_2x2_joint tiles=256/512 origin=(4,12) span=10184427
+P8-G11 reuse_2x2_joint tiles=288/512 origin=(8,0) span=11638219
+P8-G11 reuse_2x2_joint tiles=320/512 origin=(8,4) span=13092011
+P8-G11 reuse_2x2_joint tiles=352/512 origin=(8,8) span=14545803
+P8-G11 reuse_2x2_joint tiles=384/512 origin=(8,12) span=15276651
+P8-G11 reuse_2x2_joint tiles=416/512 origin=(12,0) span=16007499
+P8-G11 reuse_2x2_joint tiles=448/512 origin=(12,4) span=16738347
+P8-G11 reuse_2x2_joint tiles=480/512 origin=(12,8) span=17469195
+P8-G11 reuse_2x2_joint tiles=512/512 origin=(12,12) span=17838571
+P8-G11 measured reuse_2x2_joint tiles=512 resets=1 valid=50176 tail=15360 sum_start_to_done=17761792 first_start_to_last_readback=17838571
+P8-G11 start reuse_2x2_full_skip tiles=512
+P8-G11 reuse_2x2_full_skip tiles=32/512 origin=(0,0) span=1453771
+P8-G11 reuse_2x2_full_skip tiles=64/512 origin=(0,4) span=2907563
+P8-G11 reuse_2x2_full_skip tiles=96/512 origin=(0,8) span=4361355
+P8-G11 reuse_2x2_full_skip tiles=128/512 origin=(0,12) span=5088619
+P8-G11 reuse_2x2_full_skip tiles=160/512 origin=(4,0) span=6542411
+P8-G11 reuse_2x2_full_skip tiles=192/512 origin=(4,4) span=7996203
+P8-G11 reuse_2x2_full_skip tiles=224/512 origin=(4,8) span=9449995
+P8-G11 reuse_2x2_full_skip tiles=256/512 origin=(4,12) span=10177259
+P8-G11 reuse_2x2_full_skip tiles=288/512 origin=(8,0) span=11631051
+P8-G11 reuse_2x2_full_skip tiles=320/512 origin=(8,4) span=13084843
+P8-G11 reuse_2x2_full_skip tiles=352/512 origin=(8,8) span=14538635
+P8-G11 reuse_2x2_full_skip tiles=384/512 origin=(8,12) span=15265899
+P8-G11 reuse_2x2_full_skip tiles=416/512 origin=(12,0) span=15993163
+P8-G11 reuse_2x2_full_skip tiles=448/512 origin=(12,4) span=16720427
+P8-G11 reuse_2x2_full_skip tiles=480/512 origin=(12,8) span=17447691
+P8-G11 reuse_2x2_full_skip tiles=512/512 origin=(12,12) span=17811691
+P8-G11 measured reuse_2x2_full_skip tiles=512 resets=1 valid=50176 tail=0 sum_start_to_done=17750272 first_start_to_last_readback=17811691
+PASS: P8-G11 layer3.1.conv1 continuous 512-tile B/C/D/E comparison
+$finish called from file "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g11_layer31_full_vcs/tb/tb_p8g11_layer31_conv1_full.sv", line 234.
+$finish at simulation time         790996641000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 790996641000 ps
+CPU Time:    408.340 seconds;       Data structure size:   6.6Mb
+Thu Dec 31 13:00:05 2026

@@ -1,0 +1,13 @@
+MODEL 512 Tiles per variant: interior=288 right=96 bottom=96 corner=32 HWC=50176
+MODEL reuse_2x2: valid=50176 tail=15360 stale_words=0 sum_start_to_done=23183872 first_start_to_last_readback=23260651
+MODEL reuse_2x2_skip: valid=50176 tail=15360 stale_words=0 sum_start_to_done=20111872 first_start_to_last_readback=20188651
+MODEL reuse_2x2_joint: valid=50176 tail=15360 stale_words=0 sum_start_to_done=17761792 first_start_to_last_readback=17838571
+MODEL reuse_2x2_full_skip: valid=50176 tail=0 stale_words=32 sum_start_to_done=17750272 first_start_to_last_readback=17811691
+MEASURED reuse_2x2: tiles=512 reset_releases=1 valid_reads=50176 tail_reads=15360 stale_words=0 stale_hits=0 sum_start_to_done=23183872 read_cycles=66048 gap_cycles=10731 first_start_to_last_readback=23260651
+MEASURED reuse_2x2_skip: tiles=512 reset_releases=1 valid_reads=50176 tail_reads=15360 stale_words=0 stale_hits=2211840 sum_start_to_done=20111872 read_cycles=66048 gap_cycles=10731 first_start_to_last_readback=20188651
+MEASURED reuse_2x2_joint: tiles=512 reset_releases=1 valid_reads=50176 tail_reads=15360 stale_words=0 stale_hits=0 sum_start_to_done=17761792 read_cycles=66048 gap_cycles=10731 first_start_to_last_readback=17838571
+MEASURED reuse_2x2_full_skip: tiles=512 reset_releases=1 valid_reads=50176 tail_reads=0 stale_words=32 stale_hits=0 sum_start_to_done=17750272 read_cycles=50688 gap_cycles=10731 first_start_to_last_readback=17811691
+Verified CSV rows: {'tile_perf': 2048, 'segments': 115712, 'groups': 8192, 'readback': 246784, 'layer_cycles': 4}
+MEASURED B->E sum_start_to_done: saved=5433600 reduction=23.436982% speedup=1.306114x
+MEASURED B->E first_start_to_last_readback: saved=5448960 reduction=23.425656% speedup=1.305920x
+PASS: P8-G11 VCS log and all five CSV files verified
