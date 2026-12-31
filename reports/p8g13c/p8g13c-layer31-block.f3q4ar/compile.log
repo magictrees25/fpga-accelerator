@@ -1,0 +1,79 @@
+Command: vcs -full64 -sverilog -top tb_p8g13c_layer31_block -o simv -l compile.log \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/pkg_accelerator.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/sync_fmap_bram.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/sync_weight_bram.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/conv_activation_bram_shared_p5.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/conv_weight_bram_reader_p5_shared.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/k_tile_controller_p2.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/mac_unit.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/systolic_array_p2.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/output_bram.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/requant_branch_p8b.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/fpga_system_top_p8g9_layer31_shape_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/p8g11_layer31_tile_case.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/p8g13a_conv2_fixture.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/p8g13b_layer31_conv2_tile_case.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/tb_p8g13c_layer31_block.sv \
+
+                         Chronologic VCS (TM)
+         Version L-2016.06_Full64 -- Thu Dec 31 23:09:20 2026
+               Copyright (c) 1991-2016 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/pkg_accelerator.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/sync_fmap_bram.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/sync_weight_bram.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/conv_activation_bram_shared_p5.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/conv_weight_bram_reader_p5_shared.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/k_tile_controller_p2.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/mac_unit.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/systolic_array_p2.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/output_bram.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/requant_branch_p8b.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/rtl/fpga_system_top_p8g9_layer31_shape_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/p8g11_layer31_tile_case.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/p8g13a_conv2_fixture.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/p8g13b_layer31_conv2_tile_case.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/tb_p8g13c_layer31_block.sv'
+Top Level Modules:
+       tb_p8g13c_layer31_block
+TimeScale is 1 ns / 1 ps
+Starting vcs inline pass...
+
+10 unique modules to generate
+10 modules and 0 UDP read. 
+recompiling package std
+recompiling package pkg_accelerator
+recompiling module mac_unit
+recompiling module requant_branch_p8b
+recompiling module fpga_system_top_p8g9_layer31_shape_tile
+recompiling package p8f_layer31_fixture
+recompiling package p8f_layer31_tile_perf
+recompiling package p8g13a_conv2_fixture
+recompiling module p8g13c_layer31_block_case
+recompiling module tb_p8g13c_layer31_block
+All of 10 modules done
+rm -f _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod -x ../simv; fi
+g++  -o ../simv   -Wl,-rpath-link=./ -Wl,-rpath='$ORIGIN'/simv.daidir/ -Wl,-rpath=./simv.daidir/ \
+-Wl,-rpath='$ORIGIN'/simv.daidir//scsim.db.dir  -rdynamic   amcQwB.o objs/amcQw_d.o \
+_54808_archive_1.so  SIM_l.o       rmapats_mop.o rmapats.o rmar.o  rmar_llvm_0_1.o \
+rmar_llvm_0_0.o          /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libzerosoft_rt_stubs.so \
+/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvirsim.so /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/liberrorinf.so \
+/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libsnpsmalloc.so    /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvcsnew.so \
+/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libsimprofile.so /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libuclinative.so \
+-Wl,-whole-archive /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvcsucli.so \
+-Wl,-no-whole-archive          /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/vcs_save_restore_new.o \
+-ldl  -lc -lm -lpthread -ldl 
+../simv up to date
+CPU time: .998 seconds to compile + .559 seconds to elab + .239 seconds to link

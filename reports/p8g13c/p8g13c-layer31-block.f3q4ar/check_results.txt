@@ -1,0 +1,18 @@
+OK G9 RTL fingerprint, P7-F manifest and all eight MEM hashes
+OK conv1 integer reference: 50176 HWC, four partial sums each
+OK full integer reference: 50176 HWC, 4 sums each, 22182 nonzero X, 13728 changed
+OK p8g11 history: 1024 B/E Tiles and both layer totals
+OK p8g13b history: 1024 B/E Tiles and both layer totals
+MODEL B/B: conv1_tiles=512 conv2_tiles=512 conv1_span=23260651 conv2_span=23260651 handoff_cycles=25 block_sum_start_to_done=46367744 block_first_start_to_last_readback=46521327 mid_valid=50176 conv2_input_valid=50176 final_valid=50176
+MODEL E/E: conv1_tiles=512 conv2_tiles=512 conv1_span=17811691 conv2_span=17811691 handoff_cycles=25 block_sum_start_to_done=35500544 block_first_start_to_last_readback=35623407 mid_valid=50176 conv2_input_valid=50176 final_valid=50176
+MODEL B/B->E/E block_sum_start_to_done: saved=10867200 reduction=23.436982% speedup=1.306114x
+MODEL B/B->E/E block_first_start_to_last_readback: saved=10897920 reduction=23.425643% speedup=1.305920x
+PASS: P8-G13c preflight (predictions only)
+OK conv1 B/B vs E/E: 50176 HWC values per pair. CSV rows {'tile_perf': 1024, 'segments': 57856, 'groups': 4096, 'readback': 115712, 'layer_cycles': 2}
+OK conv2 B/B vs E/E: 50176 HWC values per pair. CSV rows {'tile_perf': 1024, 'segments': 57856, 'groups': 4096, 'readback': 115712, 'layer_cycles': 2, 'post_inputs': 115712}
+OK actual conv2 activation writes vs same-run conv1 readback: 50176 HWC per pair
+MEASURED B/B: conv1_tiles=512 conv2_tiles=512 conv1_span=23260651 conv2_span=23260651 handoff_cycles=25 block_sum_start_to_done=46367744 block_first_start_to_last_readback=46521327 mid_valid=50176 conv2_input_valid=50176 final_valid=50176
+MEASURED E/E: conv1_tiles=512 conv2_tiles=512 conv1_span=17811691 conv2_span=17811691 handoff_cycles=25 block_sum_start_to_done=35500544 block_first_start_to_last_readback=35623407 mid_valid=50176 conv2_input_valid=50176 final_valid=50176
+MEASURED B/B->E/E block_sum_start_to_done: saved=10867200 reduction=23.436982% speedup=1.306114x
+MEASURED B/B->E/E block_first_start_to_last_readback: saved=10897920 reduction=23.425643% speedup=1.305920x
+PASS: P8-G13c VCS log and all 13 CSV files verified

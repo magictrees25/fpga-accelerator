@@ -1,0 +1,90 @@
+
+Note-[RT_BS] Larger stack needed
+  Note: Bumping stack limit from 8192 to 8195 Kbytes.
+
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 31 23:09 2026
+P8-G13c layer3.1 B/B=000/000 E/E=111/111 vectors=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/reference/p7f_layer3_1 results=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/verification_results/vcs/p8g13c-layer31-block.f3q4ar
+P8-G13c live conv1 readback -> conv2, identity shortcut=P7-F input.mem
+P8-G13c reuse_2x2 conv1 start tiles=512
+P8-G13c reuse_2x2 conv1 tiles=32/512 origin=(0,0) span=1453771
+P8-G13c reuse_2x2 conv1 tiles=64/512 origin=(0,4) span=2907563
+P8-G13c reuse_2x2 conv1 tiles=96/512 origin=(0,8) span=4361355
+P8-G13c reuse_2x2 conv1 tiles=128/512 origin=(0,12) span=5815147
+P8-G13c reuse_2x2 conv1 tiles=160/512 origin=(4,0) span=7268939
+P8-G13c reuse_2x2 conv1 tiles=192/512 origin=(4,4) span=8722731
+P8-G13c reuse_2x2 conv1 tiles=224/512 origin=(4,8) span=10176523
+P8-G13c reuse_2x2 conv1 tiles=256/512 origin=(4,12) span=11630315
+P8-G13c reuse_2x2 conv1 tiles=288/512 origin=(8,0) span=13084107
+P8-G13c reuse_2x2 conv1 tiles=320/512 origin=(8,4) span=14537899
+P8-G13c reuse_2x2 conv1 tiles=352/512 origin=(8,8) span=15991691
+P8-G13c reuse_2x2 conv1 tiles=384/512 origin=(8,12) span=17445483
+P8-G13c reuse_2x2 conv1 tiles=416/512 origin=(12,0) span=18899275
+P8-G13c reuse_2x2 conv1 tiles=448/512 origin=(12,4) span=20353067
+P8-G13c reuse_2x2 conv1 tiles=480/512 origin=(12,8) span=21806859
+P8-G13c reuse_2x2 conv1 tiles=512/512 origin=(12,12) span=23260651
+P8-G13c reuse_2x2 conv1 measured tiles=512 resets=1 valid=50176 tail=15360 sum=23183872 span=23260651
+P8-G13c reuse_2x2 conv2 start tiles=512
+P8-G13c reuse_2x2 conv2 tiles=32/512 origin=(0,0) span=1453771
+P8-G13c reuse_2x2 conv2 tiles=64/512 origin=(0,4) span=2907563
+P8-G13c reuse_2x2 conv2 tiles=96/512 origin=(0,8) span=4361355
+P8-G13c reuse_2x2 conv2 tiles=128/512 origin=(0,12) span=5815147
+P8-G13c reuse_2x2 conv2 tiles=160/512 origin=(4,0) span=7268939
+P8-G13c reuse_2x2 conv2 tiles=192/512 origin=(4,4) span=8722731
+P8-G13c reuse_2x2 conv2 tiles=224/512 origin=(4,8) span=10176523
+P8-G13c reuse_2x2 conv2 tiles=256/512 origin=(4,12) span=11630315
+P8-G13c reuse_2x2 conv2 tiles=288/512 origin=(8,0) span=13084107
+P8-G13c reuse_2x2 conv2 tiles=320/512 origin=(8,4) span=14537899
+P8-G13c reuse_2x2 conv2 tiles=352/512 origin=(8,8) span=15991691
+P8-G13c reuse_2x2 conv2 tiles=384/512 origin=(8,12) span=17445483
+P8-G13c reuse_2x2 conv2 tiles=416/512 origin=(12,0) span=18899275
+P8-G13c reuse_2x2 conv2 tiles=448/512 origin=(12,4) span=20353067
+P8-G13c reuse_2x2 conv2 tiles=480/512 origin=(12,8) span=21806859
+P8-G13c reuse_2x2 conv2 tiles=512/512 origin=(12,12) span=23260651
+P8-G13c reuse_2x2 conv2 measured tiles=512 resets=1 valid=50176 tail=15360 sum=23183872 span=23260651
+P8-G13c reuse_2x2 block handoff=25 mid=50176 conv2_input=50176 final=50176 sum=46367744 span=46521327
+P8-G13c reuse_2x2_full_skip conv1 start tiles=512
+P8-G13c reuse_2x2_full_skip conv1 tiles=32/512 origin=(0,0) span=1453771
+P8-G13c reuse_2x2_full_skip conv1 tiles=64/512 origin=(0,4) span=2907563
+P8-G13c reuse_2x2_full_skip conv1 tiles=96/512 origin=(0,8) span=4361355
+P8-G13c reuse_2x2_full_skip conv1 tiles=128/512 origin=(0,12) span=5088619
+P8-G13c reuse_2x2_full_skip conv1 tiles=160/512 origin=(4,0) span=6542411
+P8-G13c reuse_2x2_full_skip conv1 tiles=192/512 origin=(4,4) span=7996203
+P8-G13c reuse_2x2_full_skip conv1 tiles=224/512 origin=(4,8) span=9449995
+P8-G13c reuse_2x2_full_skip conv1 tiles=256/512 origin=(4,12) span=10177259
+P8-G13c reuse_2x2_full_skip conv1 tiles=288/512 origin=(8,0) span=11631051
+P8-G13c reuse_2x2_full_skip conv1 tiles=320/512 origin=(8,4) span=13084843
+P8-G13c reuse_2x2_full_skip conv1 tiles=352/512 origin=(8,8) span=14538635
+P8-G13c reuse_2x2_full_skip conv1 tiles=384/512 origin=(8,12) span=15265899
+P8-G13c reuse_2x2_full_skip conv1 tiles=416/512 origin=(12,0) span=15993163
+P8-G13c reuse_2x2_full_skip conv1 tiles=448/512 origin=(12,4) span=16720427
+P8-G13c reuse_2x2_full_skip conv1 tiles=480/512 origin=(12,8) span=17447691
+P8-G13c reuse_2x2_full_skip conv1 tiles=512/512 origin=(12,12) span=17811691
+P8-G13c reuse_2x2_full_skip conv1 measured tiles=512 resets=1 valid=50176 tail=0 sum=17750272 span=17811691
+P8-G13c reuse_2x2_full_skip conv2 start tiles=512
+P8-G13c reuse_2x2_full_skip conv2 tiles=32/512 origin=(0,0) span=1453771
+P8-G13c reuse_2x2_full_skip conv2 tiles=64/512 origin=(0,4) span=2907563
+P8-G13c reuse_2x2_full_skip conv2 tiles=96/512 origin=(0,8) span=4361355
+P8-G13c reuse_2x2_full_skip conv2 tiles=128/512 origin=(0,12) span=5088619
+P8-G13c reuse_2x2_full_skip conv2 tiles=160/512 origin=(4,0) span=6542411
+P8-G13c reuse_2x2_full_skip conv2 tiles=192/512 origin=(4,4) span=7996203
+P8-G13c reuse_2x2_full_skip conv2 tiles=224/512 origin=(4,8) span=9449995
+P8-G13c reuse_2x2_full_skip conv2 tiles=256/512 origin=(4,12) span=10177259
+P8-G13c reuse_2x2_full_skip conv2 tiles=288/512 origin=(8,0) span=11631051
+P8-G13c reuse_2x2_full_skip conv2 tiles=320/512 origin=(8,4) span=13084843
+P8-G13c reuse_2x2_full_skip conv2 tiles=352/512 origin=(8,8) span=14538635
+P8-G13c reuse_2x2_full_skip conv2 tiles=384/512 origin=(8,12) span=15265899
+P8-G13c reuse_2x2_full_skip conv2 tiles=416/512 origin=(12,0) span=15993163
+P8-G13c reuse_2x2_full_skip conv2 tiles=448/512 origin=(12,4) span=16720427
+P8-G13c reuse_2x2_full_skip conv2 tiles=480/512 origin=(12,8) span=17447691
+P8-G13c reuse_2x2_full_skip conv2 tiles=512/512 origin=(12,12) span=17811691
+P8-G13c reuse_2x2_full_skip conv2 measured tiles=512 resets=1 valid=50176 tail=0 sum=17750272 span=17811691
+P8-G13c reuse_2x2_full_skip block handoff=25 mid=50176 conv2_input=50176 final=50176 sum=35500544 span=35623407
+PASS: P8-G13c layer3.1 B/B E/E 2048 Tiles, 50176 HWC per layer, 25-cycle handoff
+$finish called from file "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13c_layer31_block_vcs/tb/tb_p8g13c_layer31_block.sv", line 357.
+$finish at simulation time         821447841000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 821447841000 ps
+CPU Time:    403.390 seconds;       Data structure size:  13.6Mb
+Thu Dec 31 23:16:07 2026
