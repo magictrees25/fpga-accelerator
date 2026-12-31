@@ -1,0 +1,59 @@
+
+Note-[RT_BS] Larger stack needed
+  Note: Bumping stack limit from 8192 to 8204 Kbytes.
+
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Dec 31 21:42 2026
+P8-G13b layer3.1.conv2 vectors=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/reference/p7f_layer3_1 results=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/verification_results/vcs/p8g13b-layer31-full.4JE5EM
+P8-G13b SQUARE=1 ACT_REUSE=1 MASK_TAIL_CENTERS=1 tiles_per_variant=512
+P8-G13b skip settings (load/compute/output) B=000 E=111
+P8-G13b G11 E replay=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/verification_results/p8g13a_inputs/conv1_from_g11_e.mem, identity shortcut=P7-F input.mem
+P8-G13a G11 E replay verified 50176 HWC entries
+P8-G13b decoded FFFF/3333/00FF/0033/0020/0400/0000=f/5/3/1/1/8/0 pick 0100/0000=110/000
+P8-G13b decoder checks passed: seven masks and two candidate sets
+P8-G13b start reuse_2x2 tiles=512
+P8-G13b reuse_2x2 tiles=32/512 origin=(0,0) span=1453771
+P8-G13b reuse_2x2 tiles=64/512 origin=(0,4) span=2907563
+P8-G13b reuse_2x2 tiles=96/512 origin=(0,8) span=4361355
+P8-G13b reuse_2x2 tiles=128/512 origin=(0,12) span=5815147
+P8-G13b reuse_2x2 tiles=160/512 origin=(4,0) span=7268939
+P8-G13b reuse_2x2 tiles=192/512 origin=(4,4) span=8722731
+P8-G13b reuse_2x2 tiles=224/512 origin=(4,8) span=10176523
+P8-G13b reuse_2x2 tiles=256/512 origin=(4,12) span=11630315
+P8-G13b reuse_2x2 tiles=288/512 origin=(8,0) span=13084107
+P8-G13b reuse_2x2 tiles=320/512 origin=(8,4) span=14537899
+P8-G13b reuse_2x2 tiles=352/512 origin=(8,8) span=15991691
+P8-G13b reuse_2x2 tiles=384/512 origin=(8,12) span=17445483
+P8-G13b reuse_2x2 tiles=416/512 origin=(12,0) span=18899275
+P8-G13b reuse_2x2 tiles=448/512 origin=(12,4) span=20353067
+P8-G13b reuse_2x2 tiles=480/512 origin=(12,8) span=21806859
+P8-G13b reuse_2x2 tiles=512/512 origin=(12,12) span=23260651
+P8-G13b reuse_2x2 nonzero_skip=22182 shortcut_changes=13728 skip_preloads=8192 stale_words=0
+P8-G13b measured reuse_2x2 tiles=512 resets=1 valid=50176 tail=15360 sum_start_to_done=23183872 first_start_to_last_readback=23260651
+P8-G13b start reuse_2x2_full_skip tiles=512
+P8-G13b reuse_2x2_full_skip tiles=32/512 origin=(0,0) span=1453771
+P8-G13b reuse_2x2_full_skip tiles=64/512 origin=(0,4) span=2907563
+P8-G13b reuse_2x2_full_skip tiles=96/512 origin=(0,8) span=4361355
+P8-G13b reuse_2x2_full_skip tiles=128/512 origin=(0,12) span=5088619
+P8-G13b reuse_2x2_full_skip tiles=160/512 origin=(4,0) span=6542411
+P8-G13b reuse_2x2_full_skip tiles=192/512 origin=(4,4) span=7996203
+P8-G13b reuse_2x2_full_skip tiles=224/512 origin=(4,8) span=9449995
+P8-G13b reuse_2x2_full_skip tiles=256/512 origin=(4,12) span=10177259
+P8-G13b reuse_2x2_full_skip tiles=288/512 origin=(8,0) span=11631051
+P8-G13b reuse_2x2_full_skip tiles=320/512 origin=(8,4) span=13084843
+P8-G13b reuse_2x2_full_skip tiles=352/512 origin=(8,8) span=14538635
+P8-G13b reuse_2x2_full_skip tiles=384/512 origin=(8,12) span=15265899
+P8-G13b reuse_2x2_full_skip tiles=416/512 origin=(12,0) span=15993163
+P8-G13b reuse_2x2_full_skip tiles=448/512 origin=(12,4) span=16720427
+P8-G13b reuse_2x2_full_skip tiles=480/512 origin=(12,8) span=17447691
+P8-G13b reuse_2x2_full_skip tiles=512/512 origin=(12,12) span=17811691
+P8-G13b reuse_2x2_full_skip nonzero_skip=22182 shortcut_changes=13728 skip_preloads=8192 stale_words=32
+P8-G13b measured reuse_2x2_full_skip tiles=512 resets=1 valid=50176 tail=0 sum_start_to_done=17750272 first_start_to_last_readback=17811691
+PASS: P8-G13b layer3.1.conv2 continuous 512-tile B/E comparison
+$finish called from file "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13b_layer31_full_vcs/tb/tb_p8g13b_layer31_conv2_full.sv", line 214.
+$finish at simulation time         410723921000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 410723921000 ps
+CPU Time:    165.410 seconds;       Data structure size:   6.5Mb
+Thu Dec 31 21:45:40 2026

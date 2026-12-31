@@ -1,0 +1,10 @@
+OK G9 RTL, P7-F input hashes and 50176 G11 E conv1 replay values
+OK full integer reference: 50176 HWC, 4 sums each, 22182 nonzero X, 13728 changed
+OK historical cross-check p8g11_tile_perf.csv: 1024 B/E Tiles
+OK historical cross-check p8g13a_tile_perf.csv: 16 B/E Tiles
+MODEL full=288 right=96 bottom=96 corner=32 Tiles per variant
+MODEL reuse_2x2: tiles=512 valid_reads=50176 tail_reads=15360 stale_hits=0 gap_cycles=10731 nonzero_skip=22182 shortcut_changes=13728 skip_preloads=8192 stale_words=0 sum_start_to_done=23183872 read_cycles=66048 reset_releases=1 first_start_to_last_readback=23260651
+MODEL reuse_2x2_full_skip: tiles=512 valid_reads=50176 tail_reads=0 stale_hits=0 gap_cycles=10731 nonzero_skip=22182 shortcut_changes=13728 skip_preloads=8192 stale_words=32 sum_start_to_done=17750272 read_cycles=50688 reset_releases=1 first_start_to_last_readback=17811691
+MODEL B->E sum_start_to_done: saved=5433600 reduction=23.436982% speedup=1.306114x
+MODEL B->E first_start_to_last_readback: saved=5448960 reduction=23.425656% speedup=1.305920x
+PASS: P8-G13b preflight (predictions only)
