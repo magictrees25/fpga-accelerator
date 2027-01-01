@@ -1,0 +1,2 @@
+variant,tiles,reset_releases,valid_reads,tail_reads,stale_words,stale_hits,sum_start_to_done,read_cycles,gap_cycles,first_start_to_last_readback,nonzero_skip,shortcut_changes,skip_preloads
+reuse_2x2,512,1,50176,15360,0,0,23183872,66048,10731,23260651,22213,13737,8192

@@ -1,0 +1,2 @@
+variant,conv1_tiles,conv2_tiles,conv1_first_start_ns,conv1_last_read_ns,conv2_first_start_ns,conv2_last_read_ns,conv1_span,conv2_span,handoff_cycles,block_sum_start_to_done,block_first_start_to_last_readback,mid_valid,conv2_input_valid,final_valid
+reuse_2x2_full_skip,512,512,2700499645,2878616555,2878616805,3056733715,17811691,17811691,25,35500544,35623407,50176,50176,50176

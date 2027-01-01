@@ -1,0 +1,360 @@
+Command: ./simv -l sim.log +P7N_LAYER40_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7n_layer4_head/layer4_0 +P7N_LAYER41_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7n_layer4_head/layer4_1 +P7N_HEAD_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7n_layer4_head/head +P7J_STEM_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7j_stem +P7K_LAYER1_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7k_stem_layer1 +P7L_LAYER20_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7l_layer2/layer2_0 +P7L_LAYER21_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7l_layer2/layer2_1 +P7M_LAYER30_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7m_layer3/layer3_0 +P7M_LAYER31_DATA_DIR=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7m_layer3/layer3_1
+Chronologic VCS simulator copyright 1991-2016
+Contains Synopsys proprietary information.
+Compiler version L-2016.06_Full64; Runtime version L-2016.06_Full64;  Jan  1 09:37 2027
+INFO: P7-C layer2.0 waiting for layer1.1 DUT readback
+INFO: P7-D layer2.1 waiting for 100352 actual layer2.0 outputs
+INFO: P7-E layer3.0 waiting for 100352 upstream samples
+INFO: P7-I waiting for 25088 actual layer4.1 samples
+INFO: P7-I waiting for 25088 actual layer4.1 samples
+INFO: P7-J quantized RGB to Stem, smoke=0
+INFO: P7-C layer1.0 -> layer1.1 using one DUT, data=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7k_stem_layer1
+INFO: P7-C waiting for 200704 live Stem samples
+INFO: P7-J stem checked 1/1568 tiles
+INFO: P7-J stem checked 64/1568 tiles
+INFO: P7-J stem checked 128/1568 tiles
+INFO: P7-J stem checked 192/1568 tiles
+INFO: P7-J stem checked 256/1568 tiles
+INFO: P7-J stem checked 320/1568 tiles
+INFO: P7-J stem checked 384/1568 tiles
+INFO: P7-J stem checked 448/1568 tiles
+INFO: P7-J stem checked 512/1568 tiles
+INFO: P7-J stem checked 576/1568 tiles
+INFO: P7-J stem checked 640/1568 tiles
+INFO: P7-J stem checked 704/1568 tiles
+INFO: P7-J stem checked 768/1568 tiles
+INFO: P7-J stem checked 832/1568 tiles
+INFO: P7-J stem checked 896/1568 tiles
+INFO: P7-J stem checked 960/1568 tiles
+INFO: P7-J stem checked 1024/1568 tiles
+INFO: P7-J stem checked 1088/1568 tiles
+INFO: P7-J stem checked 1152/1568 tiles
+INFO: P7-J stem checked 1216/1568 tiles
+INFO: P7-J stem checked 1280/1568 tiles
+INFO: P7-J stem checked 1344/1568 tiles
+INFO: P7-J stem checked 1408/1568 tiles
+INFO: P7-J stem checked 1472/1568 tiles
+INFO: P7-J stem checked 1536/1568 tiles
+INFO: P7-J stem checked 1568/1568 tiles
+INFO: P7-J Stem complete, 1568 tiles, 200704 actual MaxPool values ready
+HANDOFF P8-G13d G_BB Stem -> layer1.0: 200704 live HWC bytes
+INFO: P7-C layer1.0.conv1 checked 98/392 Tiles
+INFO: P7-C layer1.0.conv1 checked 196/392 Tiles
+INFO: P7-C layer1.0.conv1 checked 294/392 Tiles
+LAYER PASS: P7-C layer1.0.conv1 392 Tiles, 200704 INT32 + 200704 INT8 readbacks
+INFO: P7-C layer1.0.conv2 checked 98/392 Tiles
+INFO: P7-C layer1.0.conv2 checked 196/392 Tiles
+INFO: P7-C layer1.0.conv2 checked 294/392 Tiles
+LAYER PASS: P7-C layer1.0.conv2 392 Tiles, 200704 INT32 + 200704 INT8 readbacks
+INFO: P7-C layer1.1.conv1 checked 98/392 Tiles
+INFO: P7-C layer1.1.conv1 checked 196/392 Tiles
+INFO: P7-C layer1.1.conv1 checked 294/392 Tiles
+LAYER PASS: P7-C layer1.1.conv1 392 Tiles, 200704 INT32 + 200704 INT8 readbacks
+INFO: P7-C layer1.1.conv2 checked 98/392 Tiles
+INFO: P7-C layer1.1.conv2 checked 196/392 Tiles
+INFO: P7-C layer1.1.conv2 checked 294/392 Tiles
+LAYER PASS: P7-C layer1.1.conv2 392 Tiles, 200704 INT32 + 200704 INT8 readbacks
+INFO: layer1.1 consumed 2367488 non-padding main bytes and 25088 skip words from layer1.0 DUT readback
+INFO: 28901376 FEED pairs, 802816 INT32 accumulators and 802816 INT8 lane readbacks
+INFO: layer1.0 consumed 2367488 non-padding main bytes and 25088 identity shortcut words from Stem DUT
+INFO: P7-C first two blocks complete. Layer1.1 DUT readback ready for layer2.0.
+HANDOFF P8-G13d G_BB layer1.1 -> layer2.0: 200704 live HWC bytes
+INFO: P7-C layer2.0 received 200704 INT8 elements from layer1.1 DUT readback
+INFO: layer2.0 input 56x56x64 -> output 28x28x128, chain=1 smoke=0 data=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/reference/p7l_layer2/layer2_0
+TILE PASS: layer2.0 mode=0 id=0 origin=(0,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=32 origin=(0,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=64 origin=(0,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=96 origin=(0,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=128 origin=(4,4) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=160 origin=(4,12) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=192 origin=(4,20) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=224 origin=(8,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=256 origin=(8,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=288 origin=(8,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=320 origin=(8,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=352 origin=(12,4) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=384 origin=(12,12) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=416 origin=(12,20) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=448 origin=(16,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=480 origin=(16,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=512 origin=(16,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=544 origin=(16,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=576 origin=(20,4) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=608 origin=(20,12) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=640 origin=(20,20) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=672 origin=(24,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=704 origin=(24,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=736 origin=(24,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=768 origin=(24,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=0 id=783 origin=(24,24) OC=120..127, 16 chunks, 128/128 INT32 and post/readbacks
+PHASE PASS: layer2.0 mode=0, 784 Tiles, 100352/100352 outputs and readbacks
+TILE PASS: layer2.0 mode=1 id=784 origin=(0,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=816 origin=(0,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=848 origin=(0,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=880 origin=(0,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=912 origin=(4,4) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=944 origin=(4,12) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=976 origin=(4,20) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1008 origin=(8,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1040 origin=(8,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1072 origin=(8,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1104 origin=(8,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1136 origin=(12,4) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1168 origin=(12,12) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1200 origin=(12,20) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1232 origin=(16,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1264 origin=(16,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1296 origin=(16,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1328 origin=(16,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1360 origin=(20,4) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1392 origin=(20,12) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1424 origin=(20,20) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1456 origin=(24,0) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1488 origin=(24,8) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1520 origin=(24,16) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1552 origin=(24,24) OC=0..7, 16 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=1 id=1567 origin=(24,24) OC=120..127, 16 chunks, 128/128 INT32 and post/readbacks
+PHASE PASS: layer2.0 mode=1, 784 Tiles, 100352/100352 outputs and readbacks
+TILE PASS: layer2.0 mode=2 id=1568 origin=(0,0) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1600 origin=(0,8) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1632 origin=(0,16) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1664 origin=(0,24) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1696 origin=(4,4) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1728 origin=(4,12) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1760 origin=(4,20) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1792 origin=(8,0) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1824 origin=(8,8) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1856 origin=(8,16) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1888 origin=(8,24) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1920 origin=(12,4) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1952 origin=(12,12) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=1984 origin=(12,20) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2016 origin=(16,0) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2048 origin=(16,8) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2080 origin=(16,16) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2112 origin=(16,24) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2144 origin=(20,4) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2176 origin=(20,12) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2208 origin=(20,20) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2240 origin=(24,0) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2272 origin=(24,8) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2304 origin=(24,16) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2336 origin=(24,24) OC=0..7, 32 chunks, 128/128 INT32 and post/readbacks
+TILE PASS: layer2.0 mode=2 id=2351 origin=(24,24) OC=120..127, 32 chunks, 128/128 INT32 and post/readbacks
+PHASE PASS: layer2.0 mode=2, 784 Tiles, 100352/100352 outputs and readbacks
+INFO: layer2.0 2352 starts/dones, 50176 load acks/K segments, 11239424 pair FEED, 37632 raw + 37632 post writes
+INFO: signed shortcut negatives=44767, changed cached lanes=234441, padding scalar loads/FEED=850944/850944
+HANDOFF P8-G13d G_BB layer2.0 -> layer2.1: 100352 live HWC bytes
+INFO: P7-D layer2.1.conv1 checked 1/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 32/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 64/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 96/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 128/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 160/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 192/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 224/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 256/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 288/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 320/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 352/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 384/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 416/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 448/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 480/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 512/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 544/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 576/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 608/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 640/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 672/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 704/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 736/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 768/784 Tiles
+INFO: P7-D layer2.1.conv1 checked 784/784 Tiles
+LAYER PASS: P7-D layer2.1.conv1, 784 Tiles, 100352 readbacks
+INFO: P7-D layer2.1.conv2 checked 1/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 32/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 64/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 96/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 128/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 160/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 192/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 224/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 256/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 288/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 320/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 352/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 384/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 416/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 448/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 480/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 512/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 544/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 576/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 608/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 640/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 672/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 704/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 736/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 768/784 Tiles
+INFO: P7-D layer2.1.conv2 checked 784/784 Tiles
+LAYER PASS: P7-D layer2.1.conv2, 784 Tiles, 100352 readbacks
+PASS: P7-D layer2.1 full block, 1568 Tiles, 100352/100352 final INT8 outputs correct
+HANDOFF P8-G13d G_BB layer2.1 -> layer3.0: 100352 live HWC bytes
+INFO: P7-E mode=0 checked 1/512 Tiles at (0,0), oc=0
+INFO: P7-E mode=0 checked 32/512 Tiles at (0,0), oc=248
+INFO: P7-E mode=0 checked 64/512 Tiles at (0,4), oc=248
+INFO: P7-E mode=0 checked 96/512 Tiles at (0,8), oc=248
+INFO: P7-E mode=0 checked 128/512 Tiles at (0,12), oc=248
+INFO: P7-E mode=0 checked 160/512 Tiles at (4,0), oc=248
+INFO: P7-E mode=0 checked 192/512 Tiles at (4,4), oc=248
+INFO: P7-E mode=0 checked 224/512 Tiles at (4,8), oc=248
+INFO: P7-E mode=0 checked 256/512 Tiles at (4,12), oc=248
+INFO: P7-E mode=0 checked 288/512 Tiles at (8,0), oc=248
+INFO: P7-E mode=0 checked 320/512 Tiles at (8,4), oc=248
+INFO: P7-E mode=0 checked 352/512 Tiles at (8,8), oc=248
+INFO: P7-E mode=0 checked 384/512 Tiles at (8,12), oc=248
+INFO: P7-E mode=0 checked 416/512 Tiles at (12,0), oc=248
+INFO: P7-E mode=0 checked 448/512 Tiles at (12,4), oc=248
+INFO: P7-E mode=0 checked 480/512 Tiles at (12,8), oc=248
+INFO: P7-E mode=0 checked 512/512 Tiles at (12,12), oc=248
+PHASE PASS: P7-E mode=0, 512 Tiles, 50176 valid readbacks
+INFO: P7-E mode=1 checked 1/512 Tiles at (0,0), oc=0
+INFO: P7-E mode=1 checked 32/512 Tiles at (0,0), oc=248
+INFO: P7-E mode=1 checked 64/512 Tiles at (0,4), oc=248
+INFO: P7-E mode=1 checked 96/512 Tiles at (0,8), oc=248
+INFO: P7-E mode=1 checked 128/512 Tiles at (0,12), oc=248
+INFO: P7-E mode=1 checked 160/512 Tiles at (4,0), oc=248
+INFO: P7-E mode=1 checked 192/512 Tiles at (4,4), oc=248
+INFO: P7-E mode=1 checked 224/512 Tiles at (4,8), oc=248
+INFO: P7-E mode=1 checked 256/512 Tiles at (4,12), oc=248
+INFO: P7-E mode=1 checked 288/512 Tiles at (8,0), oc=248
+INFO: P7-E mode=1 checked 320/512 Tiles at (8,4), oc=248
+INFO: P7-E mode=1 checked 352/512 Tiles at (8,8), oc=248
+INFO: P7-E mode=1 checked 384/512 Tiles at (8,12), oc=248
+INFO: P7-E mode=1 checked 416/512 Tiles at (12,0), oc=248
+INFO: P7-E mode=1 checked 448/512 Tiles at (12,4), oc=248
+INFO: P7-E mode=1 checked 480/512 Tiles at (12,8), oc=248
+INFO: P7-E mode=1 checked 512/512 Tiles at (12,12), oc=248
+PHASE PASS: P7-E mode=1, 512 Tiles, 50176 valid readbacks
+INFO: P7-E mode=2 checked 1/512 Tiles at (0,0), oc=0
+INFO: P7-E mode=2 checked 32/512 Tiles at (0,0), oc=248
+INFO: P7-E mode=2 checked 64/512 Tiles at (0,4), oc=248
+INFO: P7-E mode=2 checked 96/512 Tiles at (0,8), oc=248
+INFO: P7-E mode=2 checked 128/512 Tiles at (0,12), oc=248
+INFO: P7-E mode=2 checked 160/512 Tiles at (4,0), oc=248
+INFO: P7-E mode=2 checked 192/512 Tiles at (4,4), oc=248
+INFO: P7-E mode=2 checked 224/512 Tiles at (4,8), oc=248
+INFO: P7-E mode=2 checked 256/512 Tiles at (4,12), oc=248
+INFO: P7-E mode=2 checked 288/512 Tiles at (8,0), oc=248
+INFO: P7-E mode=2 checked 320/512 Tiles at (8,4), oc=248
+INFO: P7-E mode=2 checked 352/512 Tiles at (8,8), oc=248
+INFO: P7-E mode=2 checked 384/512 Tiles at (8,12), oc=248
+INFO: P7-E mode=2 checked 416/512 Tiles at (12,0), oc=248
+INFO: P7-E mode=2 checked 448/512 Tiles at (12,4), oc=248
+INFO: P7-E mode=2 checked 480/512 Tiles at (12,8), oc=248
+INFO: P7-E mode=2 checked 512/512 Tiles at (12,12), oc=248
+PHASE PASS: P7-E mode=2, 512 Tiles, 50176 valid readbacks
+INFO: P7-E 23827 signed negative shortcuts, 46080 checked and excluded tail readbacks
+INFO: P7-E layer3.0 ready, 50176 valid outputs
+HANDOFF P8-G13d G_BB layer3.0 -> layer3.1: 50176 live HWC bytes
+P8-G13c reuse_2x2 conv1 start tiles=512
+P8-G13c reuse_2x2 conv1 tiles=32/512 origin=(0,0) span=1453771
+P8-G13c reuse_2x2 conv1 tiles=64/512 origin=(0,4) span=2907563
+P8-G13c reuse_2x2 conv1 tiles=96/512 origin=(0,8) span=4361355
+P8-G13c reuse_2x2 conv1 tiles=128/512 origin=(0,12) span=5815147
+P8-G13c reuse_2x2 conv1 tiles=160/512 origin=(4,0) span=7268939
+P8-G13c reuse_2x2 conv1 tiles=192/512 origin=(4,4) span=8722731
+P8-G13c reuse_2x2 conv1 tiles=224/512 origin=(4,8) span=10176523
+P8-G13c reuse_2x2 conv1 tiles=256/512 origin=(4,12) span=11630315
+P8-G13c reuse_2x2 conv1 tiles=288/512 origin=(8,0) span=13084107
+P8-G13c reuse_2x2 conv1 tiles=320/512 origin=(8,4) span=14537899
+P8-G13c reuse_2x2 conv1 tiles=352/512 origin=(8,8) span=15991691
+P8-G13c reuse_2x2 conv1 tiles=384/512 origin=(8,12) span=17445483
+P8-G13c reuse_2x2 conv1 tiles=416/512 origin=(12,0) span=18899275
+P8-G13c reuse_2x2 conv1 tiles=448/512 origin=(12,4) span=20353067
+P8-G13c reuse_2x2 conv1 tiles=480/512 origin=(12,8) span=21806859
+P8-G13c reuse_2x2 conv1 tiles=512/512 origin=(12,12) span=23260651
+P8-G13c reuse_2x2 conv1 measured tiles=512 resets=1 valid=50176 tail=15360 sum=23183872 span=23260651
+P8-G13c reuse_2x2 conv2 start tiles=512
+P8-G13c reuse_2x2 conv2 tiles=32/512 origin=(0,0) span=1453771
+P8-G13c reuse_2x2 conv2 tiles=64/512 origin=(0,4) span=2907563
+P8-G13c reuse_2x2 conv2 tiles=96/512 origin=(0,8) span=4361355
+P8-G13c reuse_2x2 conv2 tiles=128/512 origin=(0,12) span=5815147
+P8-G13c reuse_2x2 conv2 tiles=160/512 origin=(4,0) span=7268939
+P8-G13c reuse_2x2 conv2 tiles=192/512 origin=(4,4) span=8722731
+P8-G13c reuse_2x2 conv2 tiles=224/512 origin=(4,8) span=10176523
+P8-G13c reuse_2x2 conv2 tiles=256/512 origin=(4,12) span=11630315
+P8-G13c reuse_2x2 conv2 tiles=288/512 origin=(8,0) span=13084107
+P8-G13c reuse_2x2 conv2 tiles=320/512 origin=(8,4) span=14537899
+P8-G13c reuse_2x2 conv2 tiles=352/512 origin=(8,8) span=15991691
+P8-G13c reuse_2x2 conv2 tiles=384/512 origin=(8,12) span=17445483
+P8-G13c reuse_2x2 conv2 tiles=416/512 origin=(12,0) span=18899275
+P8-G13c reuse_2x2 conv2 tiles=448/512 origin=(12,4) span=20353067
+P8-G13c reuse_2x2 conv2 tiles=480/512 origin=(12,8) span=21806859
+P8-G13c reuse_2x2 conv2 tiles=512/512 origin=(12,12) span=23260651
+P8-G13c reuse_2x2 conv2 measured tiles=512 resets=1 valid=50176 tail=15360 sum=23183872 span=23260651
+P8-G13c reuse_2x2 block handoff=25 mid=50176 conv2_input=50176 final=50176 sum=46367744 span=46521327
+P8-G13d G_BB live layer3.1 X=50176 M=50176 conv2_input=50176 Y=50176 tiles=1024
+HANDOFF P8-G13d G_BB layer3.1 -> layer4.0: 50176 live HWC bytes
+PHASE PASS P8-C block mode=0 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=1048576 activation_writes8=1048576 pair_FEED=524288
+PHASE PASS P8-C block mode=1 tiles=256 valid=25088 tail=7680 prefixes=98304 final_INT32=32768 weight_loads=16384 weight_writes64=9437184 activation_writes8=9437184 pair_FEED=4718592
+PHASE PASS P8-C block mode=2 tiles=256 valid=25088 tail=7680 prefixes=229376 final_INT32=32768 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+HANDOFF P8-D/P8-E P7-O shared layer4.0 -> layer4.1: 25088 live HWC bytes each
+HANDOFF P8-E conv1 -> conv2: 25088 live HWC bytes
+TOTAL P8-D reuse4_conv1 conv1 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv1 sum_start_to_done=33644800 first_start_to_last_readback=33682923 weight_loads=8192 weight_writes64=4718592 activation_writes8=18874368 pair_FEED=9437184
+P8-D reuse4_conv1 handed off 25088 live conv1 HWC samples to conv2
+TOTAL P8-D reuse4_conv1 conv2 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv2 sum_start_to_done=47788288 first_start_to_last_readback=47826411 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+BLOCK P8-E P7-N tiles=512 valid_INT8=25088 tail_reads=7680
+HANDOFF P8-E P7-O layer4.1 -> GAP/FC: 25088 live HWC bytes
+INFO: P7-I frame=0 rank=1 class=258 logit=32453
+INFO: P7-I frame=0 rank=2 class=279 logit=26301
+INFO: P7-I frame=0 rank=3 class=270 logit=26086
+INFO: P7-I frame=0 rank=4 class=259 logit=22493
+INFO: P7-I frame=0 rank=5 class=257 logit=21858
+FRAME PASS: P7-I frame=0 512 GAP, 125 FC groups, 32000 pair FEED, 1000/1000 logits, Top-5 correct
+TOTAL P8-D reuse4_conv1 conv2 tiles=256 starts=256 dones=256 prefix_INT32=229376 final_INT32=32768 sync_reads=32768 valid_INT8=25088 tail_reads=7680
+PERF P8-D reuse4_conv1 conv2 sum_start_to_done=47788288 first_start_to_last_readback=47826411 weight_loads=32768 weight_writes64=18874368 activation_writes8=18874368 pair_FEED=9437184
+BLOCK P8-D reuse4_conv1 tiles=512 conv1_first_start_to_conv2_last_readback=81509355
+HANDOFF P8-D P7-O layer4.1 -> GAP/FC: 25088 live HWC bytes
+INFO: P7-I frame=0 rank=1 class=258 logit=32453
+INFO: P7-I frame=0 rank=2 class=279 logit=26301
+INFO: P7-I frame=0 rank=3 class=270 logit=26086
+INFO: P7-I frame=0 rank=4 class=259 logit=22493
+INFO: P7-I frame=0 rank=5 class=257 logit=21858
+FRAME PASS: P7-I frame=0 512 GAP, 125 FC groups, 32000 pair FEED, 1000/1000 logits, Top-5 correct
+TOP1 P8-D/P8-E class=258 logit=32453
+TOP2 P8-D/P8-E class=279 logit=26301
+TOP3 P8-D/P8-E class=270 logit=26086
+TOP4 P8-D/P8-E class=259 logit=22493
+TOP5 P8-D/P8-E class=257 logit=21858
+PERF P8-D/P8-E P7-O layer4_0_start_to_last_read P8D=60613099 P8E=60613099 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O layer4_0_last_read_to_layer4_1_start P8D=25 P8E=25 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O layer4_1_conv1_start_to_last_read P8D=33682923 P8E=24245739 cycles_saved=9437184 reduction_pct=28.0177
+PERF P8-D/P8-E P7-O layer4_1_conv1_last_read_to_conv2_start P8D=21 P8E=21 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O layer4_1_conv2_start_to_last_read P8D=47826411 P8E=47826411 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O layer4_1_start_to_last_read P8D=81509355 P8E=72072171 cycles_saved=9437184 reduction_pct=11.5780
+PERF P8-D/P8-E P7-O layer4_1_last_read_to_head_start P8D=7 P8E=7 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O head_start_to_last_gap_write P8D=25188 P8E=25188 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O last_gap_write_to_last_logit P8D=99873 P8E=99873 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O head_start_to_last_logit P8D=125061 P8E=125061 cycles_saved=0 reduction_pct=0.0000
+PERF P8-D/P8-E P7-O layer4_0_start_to_last_logit P8D=142247547 P8E=132810363 cycles_saved=9437184 reduction_pct=6.6343
+P8-G13d G_BB coverage tiles=1568+1568+2352+1568+1536+1024+768+512 HWC=752640 GAP=512 FC=125
+P8-G13d G_BB boundary Stem -> layer1.0 samples=200704 last=21376639 next=21383624 gap=6985
+P8-G13d G_BB boundary layer1.1 -> layer2.0 samples=200704 last=63788690 next=63788715 gap=25
+P8-G13d G_BB boundary layer2.0 -> layer2.1 samples=100352 last=121697286 next=121697311 gap=25
+P8-G13d G_BB boundary layer2.1 -> layer3.0 samples=100352 last=195164362 next=195164387 gap=25
+P8-G13d G_BB boundary layer3.0 -> layer3.1 samples=50176 last=270048462 next=270048487 gap=25
+P8-G13d G_BB boundary layer3.1 -> layer4.0 samples=50176 last=316569814 next=316569839 gap=25
+P8-G13d G_BB boundary layer4.0 -> layer4.1 samples=25088 last=377182938 next=377182963 gap=25
+P8-G13d G_BB boundary layer4.1 -> GAP/FC samples=25088 last=449255134 next=449255141 gap=7
+P8-G13d G_BB edges_ns stem=14775 s30=1951658645 r30=2700499395 s31=2700499645 r31=3165712915 s40=3165713165 last_logit=4493816795
+PASS: P8-G13d G_BB full network 10896 Tiles, 8 live handoffs, 1000/1000 INT32 logits
+$finish called from file "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13d_p7o_full_network.sv", line 234.
+$finish at simulation time        4588188650000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 4588188650000 ps
+CPU Time:   4826.350 seconds;       Data structure size:  89.9Mb
+Fri Jan  1 10:58:06 2027

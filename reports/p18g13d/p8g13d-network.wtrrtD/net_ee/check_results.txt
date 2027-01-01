@@ -1,0 +1,16 @@
+OK  F3 reference: 38 RTL + 18 TB + 86 MEM (9 dirs), G12 driver inputs
+OK  F_CC live-transfer records=8 HWC=752640 logits=1000 block=48618479 network=451477354
+OK  F_AA live-transfer records=8 HWC=752640 logits=1000 block=95804399 network=498663274
+OK conv1 integer reference: 50176 HWC, four partial sums each
+OK full integer reference: 50176 HWC, 4 sums each, 22213 nonzero X, 13737 changed
+OK P7-M: masked bytes conv1=317088 conv2=186272; both block timings match G13c
+PASS: P8-G13d preflight (predictions only)
+OK conv1: 50176 HWC values. CSV rows {'tile_perf': 512, 'segments': 25088, 'groups': 2048, 'readback': 50176, 'layer_cycles': 1}
+OK conv2: 50176 HWC values. CSV rows {'tile_perf': 512, 'segments': 25088, 'groups': 2048, 'readback': 50176, 'layer_cycles': 1, 'post_inputs': 50176}
+OK actual conv2 activation writes vs same-run conv1 readback: 50176 HWC per pair
+OK  G_EE live-transfer records=8 HWC=752640 logits=1000 block=35623407 network=438482282
+OK G_EE 25/25/25 cycle handoffs, 1024 layer3.1 Tiles, all block and network records
+HISTORICAL F_CC conv1=24309227 conv2=24309227 block=48618479 network=451477354
+MEASURED G_EE conv1=17811691 conv2=17811691 block=35623407 network=438482282
+MEASURED F_CC->G_EE saved=12995072 reduction=2.878344% speedup=1.029636x
+PASS: P8-G13d VCS network audit G_EE

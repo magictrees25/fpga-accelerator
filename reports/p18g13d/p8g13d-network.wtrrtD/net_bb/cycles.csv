@@ -1,0 +1,9 @@
+metric,cycles
+stem_start_to_layer4_0_start,316569839
+layer4_0_start_to_last_logit,132810363
+stem_start_to_last_logit,449380202
+stem_start_to_layer3_0_start,195164387
+layer3_0_start_to_last_read,74884075
+layer3_0_last_read_to_layer3_1_start,25
+layer3_1_start_to_last_read,46521327
+layer3_1_last_read_to_layer4_0_start,25

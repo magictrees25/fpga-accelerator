@@ -1,0 +1,699 @@
+Command: vcs -full64 -sverilog -top tb_p8g13d_p7o_full_network_ee -o simv -l compile.log \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/pkg_accelerator.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_fmap_bram.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_weight_bram.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_bram_shared_p5.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader_p5_shared.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/mac_unit.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array_p2.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller_p2.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/output_bram.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p8b.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p7b.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7g_layer4_0_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8c_layer4_0_block_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7i_classification_head.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_addr_gen.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_outmem.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_conv1_7x7_tile_p1.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_residual_p7.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7j_stem_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_line_buffer_p3.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p3.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_1x1.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_3x3s2.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem_p2.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_p5_multimode.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7_residual_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7b_downsample_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7e_layer3_0_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8e_layer4_1_conv1_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8g9_layer31_shape_tile.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7g_layer4_0_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8c_layer4_0_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7h_layer4_1_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7i_classification_head.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7j_stem.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7c_layer1_chain.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7b_layer2_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7d_layer2_1_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7e_layer3_0_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_conv1_8tiles.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_conv1_8tiles.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8cd_p7n_layer4_head.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8de_p7n_layer4_head.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g11_layer31_tile_case.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13a_conv2_fixture.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13b_layer31_conv2_tile_case.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13c_layer31_block.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13d_layer31_chain.sv \
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13d_p7o_full_network.sv \
+
+                         Chronologic VCS (TM)
+         Version L-2016.06_Full64 -- Fri Jan  1 10:58:56 2027
+               Copyright (c) 1991-2016 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/pkg_accelerator.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_fmap_bram.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_weight_bram.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_bram_shared_p5.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader_p5_shared.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/mac_unit.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array_p2.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller_p2.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/output_bram.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p8b.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p7b.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7g_layer4_0_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8c_layer4_0_block_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7i_classification_head.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_addr_gen.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_outmem.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_conv1_7x7_tile_p1.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_residual_p7.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7j_stem_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_line_buffer_p3.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p3.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_1x1.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_3x3s2.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem_p2.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_p5_multimode.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7_residual_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7b_downsample_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7e_layer3_0_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8e_layer4_1_conv1_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8g9_layer31_shape_tile.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7g_layer4_0_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8c_layer4_0_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7h_layer4_1_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7i_classification_head.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7j_stem.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7c_layer1_chain.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7b_layer2_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7d_layer2_1_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7e_layer3_0_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_conv1_8tiles.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_conv1_8tiles.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8cd_p7n_layer4_head.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8de_p7n_layer4_head.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g11_layer31_tile_case.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13a_conv2_fixture.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13b_layer31_conv2_tile_case.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13c_layer31_block.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13d_layer31_chain.sv'
+Parsing design file '/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13d_p7o_full_network.sv'
+Top Level Modules:
+       tb_p8g13d_p7o_full_network_ee
+TimeScale is 1 ns / 1 ps
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][0]),  .wgt_in (wgt_bcast[0][0]),  .act_out (act_wire[0][(0 + 1)]),  .wgt_out (wgt_out_unused[0][0]),  .acc_out (pe_acc[0][0]),  .overflow (pe_ovf[0][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][1]),  .wgt_in (wgt_bcast[0][1]),  .act_out (act_wire[0][(1 + 1)]),  .wgt_out (wgt_out_unused[0][1]),  .acc_out (pe_acc[0][1]),  .overflow (pe_ovf[0][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][2]),  .wgt_in (wgt_bcast[0][2]),  .act_out (act_wire[0][(2 + 1)]),  .wgt_out (wgt_out_unused[0][2]),  .acc_out (pe_acc[0][2]),  .overflow (pe_ovf[0][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][3]),  .wgt_in (wgt_bcast[0][3]),  .act_out (act_wire[0][(3 + 1)]),  .wgt_out (wgt_out_unused[0][3]),  .acc_out (pe_acc[0][3]),  .overflow (pe_ovf[0][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][4]),  .wgt_in (wgt_bcast[0][4]),  .act_out (act_wire[0][(4 + 1)]),  .wgt_out (wgt_out_unused[0][4]),  .acc_out (pe_acc[0][4]),  .overflow (pe_ovf[0][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][5]),  .wgt_in (wgt_bcast[0][5]),  .act_out (act_wire[0][(5 + 1)]),  .wgt_out (wgt_out_unused[0][5]),  .acc_out (pe_acc[0][5]),  .overflow (pe_ovf[0][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][6]),  .wgt_in (wgt_bcast[0][6]),  .act_out (act_wire[0][(6 + 1)]),  .wgt_out (wgt_out_unused[0][6]),  .acc_out (pe_acc[0][6]),  .overflow (pe_ovf[0][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[0][7]),  .wgt_in (wgt_bcast[0][7]),  .act_out (act_wire[0][(7 + 1)]),  .wgt_out (wgt_out_unused[0][7]),  .acc_out (pe_acc[0][7]),  .overflow (pe_ovf[0][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][0]),  .wgt_in (wgt_bcast[1][0]),  .act_out (act_wire[1][(0 + 1)]),  .wgt_out (wgt_out_unused[1][0]),  .acc_out (pe_acc[1][0]),  .overflow (pe_ovf[1][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][1]),  .wgt_in (wgt_bcast[1][1]),  .act_out (act_wire[1][(1 + 1)]),  .wgt_out (wgt_out_unused[1][1]),  .acc_out (pe_acc[1][1]),  .overflow (pe_ovf[1][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][2]),  .wgt_in (wgt_bcast[1][2]),  .act_out (act_wire[1][(2 + 1)]),  .wgt_out (wgt_out_unused[1][2]),  .acc_out (pe_acc[1][2]),  .overflow (pe_ovf[1][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][3]),  .wgt_in (wgt_bcast[1][3]),  .act_out (act_wire[1][(3 + 1)]),  .wgt_out (wgt_out_unused[1][3]),  .acc_out (pe_acc[1][3]),  .overflow (pe_ovf[1][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][4]),  .wgt_in (wgt_bcast[1][4]),  .act_out (act_wire[1][(4 + 1)]),  .wgt_out (wgt_out_unused[1][4]),  .acc_out (pe_acc[1][4]),  .overflow (pe_ovf[1][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][5]),  .wgt_in (wgt_bcast[1][5]),  .act_out (act_wire[1][(5 + 1)]),  .wgt_out (wgt_out_unused[1][5]),  .acc_out (pe_acc[1][5]),  .overflow (pe_ovf[1][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][6]),  .wgt_in (wgt_bcast[1][6]),  .act_out (act_wire[1][(6 + 1)]),  .wgt_out (wgt_out_unused[1][6]),  .acc_out (pe_acc[1][6]),  .overflow (pe_ovf[1][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[1][7]),  .wgt_in (wgt_bcast[1][7]),  .act_out (act_wire[1][(7 + 1)]),  .wgt_out (wgt_out_unused[1][7]),  .acc_out (pe_acc[1][7]),  .overflow (pe_ovf[1][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][0]),  .wgt_in (wgt_bcast[2][0]),  .act_out (act_wire[2][(0 + 1)]),  .wgt_out (wgt_out_unused[2][0]),  .acc_out (pe_acc[2][0]),  .overflow (pe_ovf[2][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][1]),  .wgt_in (wgt_bcast[2][1]),  .act_out (act_wire[2][(1 + 1)]),  .wgt_out (wgt_out_unused[2][1]),  .acc_out (pe_acc[2][1]),  .overflow (pe_ovf[2][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][2]),  .wgt_in (wgt_bcast[2][2]),  .act_out (act_wire[2][(2 + 1)]),  .wgt_out (wgt_out_unused[2][2]),  .acc_out (pe_acc[2][2]),  .overflow (pe_ovf[2][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][3]),  .wgt_in (wgt_bcast[2][3]),  .act_out (act_wire[2][(3 + 1)]),  .wgt_out (wgt_out_unused[2][3]),  .acc_out (pe_acc[2][3]),  .overflow (pe_ovf[2][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][4]),  .wgt_in (wgt_bcast[2][4]),  .act_out (act_wire[2][(4 + 1)]),  .wgt_out (wgt_out_unused[2][4]),  .acc_out (pe_acc[2][4]),  .overflow (pe_ovf[2][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][5]),  .wgt_in (wgt_bcast[2][5]),  .act_out (act_wire[2][(5 + 1)]),  .wgt_out (wgt_out_unused[2][5]),  .acc_out (pe_acc[2][5]),  .overflow (pe_ovf[2][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][6]),  .wgt_in (wgt_bcast[2][6]),  .act_out (act_wire[2][(6 + 1)]),  .wgt_out (wgt_out_unused[2][6]),  .acc_out (pe_acc[2][6]),  .overflow (pe_ovf[2][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[2][7]),  .wgt_in (wgt_bcast[2][7]),  .act_out (act_wire[2][(7 + 1)]),  .wgt_out (wgt_out_unused[2][7]),  .acc_out (pe_acc[2][7]),  .overflow (pe_ovf[2][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][0]),  .wgt_in (wgt_bcast[3][0]),  .act_out (act_wire[3][(0 + 1)]),  .wgt_out (wgt_out_unused[3][0]),  .acc_out (pe_acc[3][0]),  .overflow (pe_ovf[3][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][1]),  .wgt_in (wgt_bcast[3][1]),  .act_out (act_wire[3][(1 + 1)]),  .wgt_out (wgt_out_unused[3][1]),  .acc_out (pe_acc[3][1]),  .overflow (pe_ovf[3][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][2]),  .wgt_in (wgt_bcast[3][2]),  .act_out (act_wire[3][(2 + 1)]),  .wgt_out (wgt_out_unused[3][2]),  .acc_out (pe_acc[3][2]),  .overflow (pe_ovf[3][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][3]),  .wgt_in (wgt_bcast[3][3]),  .act_out (act_wire[3][(3 + 1)]),  .wgt_out (wgt_out_unused[3][3]),  .acc_out (pe_acc[3][3]),  .overflow (pe_ovf[3][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][4]),  .wgt_in (wgt_bcast[3][4]),  .act_out (act_wire[3][(4 + 1)]),  .wgt_out (wgt_out_unused[3][4]),  .acc_out (pe_acc[3][4]),  .overflow (pe_ovf[3][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][5]),  .wgt_in (wgt_bcast[3][5]),  .act_out (act_wire[3][(5 + 1)]),  .wgt_out (wgt_out_unused[3][5]),  .acc_out (pe_acc[3][5]),  .overflow (pe_ovf[3][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][6]),  .wgt_in (wgt_bcast[3][6]),  .act_out (act_wire[3][(6 + 1)]),  .wgt_out (wgt_out_unused[3][6]),  .acc_out (pe_acc[3][6]),  .overflow (pe_ovf[3][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[3][7]),  .wgt_in (wgt_bcast[3][7]),  .act_out (act_wire[3][(7 + 1)]),  .wgt_out (wgt_out_unused[3][7]),  .acc_out (pe_acc[3][7]),  .overflow (pe_ovf[3][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][0]),  .wgt_in (wgt_bcast[4][0]),  .act_out (act_wire[4][(0 + 1)]),  .wgt_out (wgt_out_unused[4][0]),  .acc_out (pe_acc[4][0]),  .overflow (pe_ovf[4][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][1]),  .wgt_in (wgt_bcast[4][1]),  .act_out (act_wire[4][(1 + 1)]),  .wgt_out (wgt_out_unused[4][1]),  .acc_out (pe_acc[4][1]),  .overflow (pe_ovf[4][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][2]),  .wgt_in (wgt_bcast[4][2]),  .act_out (act_wire[4][(2 + 1)]),  .wgt_out (wgt_out_unused[4][2]),  .acc_out (pe_acc[4][2]),  .overflow (pe_ovf[4][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][3]),  .wgt_in (wgt_bcast[4][3]),  .act_out (act_wire[4][(3 + 1)]),  .wgt_out (wgt_out_unused[4][3]),  .acc_out (pe_acc[4][3]),  .overflow (pe_ovf[4][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][4]),  .wgt_in (wgt_bcast[4][4]),  .act_out (act_wire[4][(4 + 1)]),  .wgt_out (wgt_out_unused[4][4]),  .acc_out (pe_acc[4][4]),  .overflow (pe_ovf[4][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][5]),  .wgt_in (wgt_bcast[4][5]),  .act_out (act_wire[4][(5 + 1)]),  .wgt_out (wgt_out_unused[4][5]),  .acc_out (pe_acc[4][5]),  .overflow (pe_ovf[4][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][6]),  .wgt_in (wgt_bcast[4][6]),  .act_out (act_wire[4][(6 + 1)]),  .wgt_out (wgt_out_unused[4][6]),  .acc_out (pe_acc[4][6]),  .overflow (pe_ovf[4][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[4][7]),  .wgt_in (wgt_bcast[4][7]),  .act_out (act_wire[4][(7 + 1)]),  .wgt_out (wgt_out_unused[4][7]),  .acc_out (pe_acc[4][7]),  .overflow (pe_ovf[4][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][0]),  .wgt_in (wgt_bcast[5][0]),  .act_out (act_wire[5][(0 + 1)]),  .wgt_out (wgt_out_unused[5][0]),  .acc_out (pe_acc[5][0]),  .overflow (pe_ovf[5][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][1]),  .wgt_in (wgt_bcast[5][1]),  .act_out (act_wire[5][(1 + 1)]),  .wgt_out (wgt_out_unused[5][1]),  .acc_out (pe_acc[5][1]),  .overflow (pe_ovf[5][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][2]),  .wgt_in (wgt_bcast[5][2]),  .act_out (act_wire[5][(2 + 1)]),  .wgt_out (wgt_out_unused[5][2]),  .acc_out (pe_acc[5][2]),  .overflow (pe_ovf[5][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][3]),  .wgt_in (wgt_bcast[5][3]),  .act_out (act_wire[5][(3 + 1)]),  .wgt_out (wgt_out_unused[5][3]),  .acc_out (pe_acc[5][3]),  .overflow (pe_ovf[5][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][4]),  .wgt_in (wgt_bcast[5][4]),  .act_out (act_wire[5][(4 + 1)]),  .wgt_out (wgt_out_unused[5][4]),  .acc_out (pe_acc[5][4]),  .overflow (pe_ovf[5][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][5]),  .wgt_in (wgt_bcast[5][5]),  .act_out (act_wire[5][(5 + 1)]),  .wgt_out (wgt_out_unused[5][5]),  .acc_out (pe_acc[5][5]),  .overflow (pe_ovf[5][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][6]),  .wgt_in (wgt_bcast[5][6]),  .act_out (act_wire[5][(6 + 1)]),  .wgt_out (wgt_out_unused[5][6]),  .acc_out (pe_acc[5][6]),  .overflow (pe_ovf[5][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[5][7]),  .wgt_in (wgt_bcast[5][7]),  .act_out (act_wire[5][(7 + 1)]),  .wgt_out (wgt_out_unused[5][7]),  .acc_out (pe_acc[5][7]),  .overflow (pe_ovf[5][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][0]),  .wgt_in (wgt_bcast[6][0]),  .act_out (act_wire[6][(0 + 1)]),  .wgt_out (wgt_out_unused[6][0]),  .acc_out (pe_acc[6][0]),  .overflow (pe_ovf[6][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][1]),  .wgt_in (wgt_bcast[6][1]),  .act_out (act_wire[6][(1 + 1)]),  .wgt_out (wgt_out_unused[6][1]),  .acc_out (pe_acc[6][1]),  .overflow (pe_ovf[6][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][2]),  .wgt_in (wgt_bcast[6][2]),  .act_out (act_wire[6][(2 + 1)]),  .wgt_out (wgt_out_unused[6][2]),  .acc_out (pe_acc[6][2]),  .overflow (pe_ovf[6][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][3]),  .wgt_in (wgt_bcast[6][3]),  .act_out (act_wire[6][(3 + 1)]),  .wgt_out (wgt_out_unused[6][3]),  .acc_out (pe_acc[6][3]),  .overflow (pe_ovf[6][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][4]),  .wgt_in (wgt_bcast[6][4]),  .act_out (act_wire[6][(4 + 1)]),  .wgt_out (wgt_out_unused[6][4]),  .acc_out (pe_acc[6][4]),  .overflow (pe_ovf[6][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][5]),  .wgt_in (wgt_bcast[6][5]),  .act_out (act_wire[6][(5 + 1)]),  .wgt_out (wgt_out_unused[6][5]),  .acc_out (pe_acc[6][5]),  .overflow (pe_ovf[6][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][6]),  .wgt_in (wgt_bcast[6][6]),  .act_out (act_wire[6][(6 + 1)]),  .wgt_out (wgt_out_unused[6][6]),  .acc_out (pe_acc[6][6]),  .overflow (pe_ovf[6][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[6][7]),  .wgt_in (wgt_bcast[6][7]),  .act_out (act_wire[6][(7 + 1)]),  .wgt_out (wgt_out_unused[6][7]),  .acc_out (pe_acc[6][7]),  .overflow (pe_ovf[6][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][0]),  .wgt_in (wgt_bcast[7][0]),  .act_out (act_wire[7][(0 + 1)]),  .wgt_out (wgt_out_unused[7][0]),  .acc_out (pe_acc[7][0]),  .overflow (pe_ovf[7][0]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][1]),  .wgt_in (wgt_bcast[7][1]),  .act_out (act_wire[7][(1 + 1)]),  .wgt_out (wgt_out_unused[7][1]),  .acc_out (pe_acc[7][1]),  .overflow (pe_ovf[7][1]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][2]),  .wgt_in (wgt_bcast[7][2]),  .act_out (act_wire[7][(2 + 1)]),  .wgt_out (wgt_out_unused[7][2]),  .acc_out (pe_acc[7][2]),  .overflow (pe_ovf[7][2]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][3]),  .wgt_in (wgt_bcast[7][3]),  .act_out (act_wire[7][(3 + 1)]),  .wgt_out (wgt_out_unused[7][3]),  .acc_out (pe_acc[7][3]),  .overflow (pe_ovf[7][3]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][4]),  .wgt_in (wgt_bcast[7][4]),  .act_out (act_wire[7][(4 + 1)]),  .wgt_out (wgt_out_unused[7][4]),  .acc_out (pe_acc[7][4]),  .overflow (pe_ovf[7][4]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][5]),  .wgt_in (wgt_bcast[7][5]),  .act_out (act_wire[7][(5 + 1)]),  .wgt_out (wgt_out_unused[7][5]),  .acc_out (pe_acc[7][5]),  .overflow (pe_ovf[7][5]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][6]),  .wgt_in (wgt_bcast[7][6]),  .act_out (act_wire[7][(6 + 1)]),  .wgt_out (wgt_out_unused[7][6]),  .acc_out (pe_acc[7][6]),  .overflow (pe_ovf[7][6]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+
+Warning-[TFIPC] Too few instance port connections
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv, 146
+"mac_unit u_pe( .clk (clk),  .rst_n (rst_n),  .clear_acc (clear_acc),  .enable (enable),  .act_in (act_wire[7][7]),  .wgt_in (wgt_bcast[7][7]),  .act_out (act_wire[7][(7 + 1)]),  .wgt_out (wgt_out_unused[7][7]),  .acc_out (pe_acc[7][7]),  .overflow (pe_ovf[7][7]));"
+  The above instance has fewer port connections than the module definition.
+  Please use '+lint=TFIPC-L' to print out detailed information of unconnected 
+  ports.
+
+Starting vcs inline pass...
+
+30 unique modules to generate
+30 modules and 0 UDP read. 
+recompiling package std
+recompiling package pkg_accelerator
+recompiling module conv_activation_bram_shared_p5
+recompiling module conv_weight_bram_reader_p5_shared
+recompiling module mac_unit
+recompiling module systolic_array_p2
+recompiling module k_tile_controller_p2
+recompiling module output_bram
+recompiling module requant_branch_p8b
+recompiling module requant_branch_p7b
+recompiling module fpga_system_top_p8c_layer4_0_block_tile
+recompiling module k_tile_controller
+recompiling module systolic_array
+recompiling module requant_residual_p7
+recompiling module fpga_system_top_p7_residual_tile
+recompiling module fpga_system_top_p7b_downsample_tile
+recompiling module fpga_system_top_p8g9_layer31_shape_tile
+recompiling module tb_fpga_system_top_p7b_layer2_block
+recompiling module tb_fpga_system_top_p7d_layer2_1_block
+recompiling module tb_fpga_system_top_p7e_layer3_0_block
+recompiling package p8d_layer41_block_fixture
+recompiling module p8d_layer41_block_stage
+recompiling package p8d_layer41_conv1_8tiles_fixture
+recompiling module p8cd_p7n_head
+recompiling module tb_fpga_system_top_p8de_p7n_layer4_head
+recompiling package p8f_layer31_fixture
+recompiling package p8f_layer31_tile_perf
+recompiling package p8g13a_conv2_fixture
+recompiling module p8g13d_layer31_chain
+recompiling module tb_p8g13d_p7o_full_network_ee
+All of 30 modules done
+rm -f _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod -x ../simv; fi
+g++  -o ../simv   -Wl,-rpath-link=./ -Wl,-rpath='$ORIGIN'/simv.daidir/ -Wl,-rpath=./simv.daidir/ \
+-Wl,-rpath='$ORIGIN'/simv.daidir//scsim.db.dir  -rdynamic   amcQwB.o objs/amcQw_d.o \
+_16859_archive_1.so  SIM_l.o       rmapats_mop.o rmapats.o rmar.o  rmar_llvm_0_1.o \
+rmar_llvm_0_0.o          /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libzerosoft_rt_stubs.so \
+/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvirsim.so /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/liberrorinf.so \
+/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libsnpsmalloc.so    /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvcsnew.so \
+/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libsimprofile.so /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libuclinative.so \
+-Wl,-whole-archive /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvcsucli.so \
+-Wl,-no-whole-archive          /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/vcs_save_restore_new.o \
+-ldl  -lc -lm -lpthread -ldl 
+../simv up to date
+CPU time: 2.340 seconds to compile + .559 seconds to elab + .275 seconds to link

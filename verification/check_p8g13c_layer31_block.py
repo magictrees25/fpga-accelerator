@@ -168,18 +168,18 @@ def preflight():
     print("PASS: P8-G13c preflight (predictions only)")
     return data, models
 
-def read_layer(folder, layer, model, data, cases):
+def read_layer(folder, layer, model, data, cases, variants=BE, prefix="p8g13c_"):
     """Check the exact event order and rebuild each layer's HWC from real responses."""
     columns = g11.HEADERS if layer == 1 else g13b.COLUMNS
     totals, outputs, counts = {}, {}, {}
     with ExitStack() as stack:
         readers = {}
         for kind, header in columns.items():
-            path = folder / f"p8g13c_conv{layer}_{kind}.csv"
+            path = folder / f"{prefix}conv{layer}_{kind}.csv"
             stream = stack.enter_context(path.open(newline="", encoding="utf-8-sig"))
             readers[kind] = csv.DictReader(stream)
             require(readers[kind].fieldnames == header, f"unexpected header in {path.name}")
-        for name in BE:
+        for name in variants:
             actual, outputs[name] = [], {}
             for case in cases:
                 perf, segments, groups = model[name, case]
@@ -221,8 +221,11 @@ def read_layer(folder, layer, model, data, cases):
         for kind, reader in readers.items():
             require(next(reader, None) is None, f"extra conv{layer} {kind} records")
             counts[kind] = reader.line_num-1
-    require(outputs[B] == outputs[E], f"conv{layer} B/B vs E/E mismatch")
-    print(f"OK conv{layer} B/B vs E/E: {len(outputs[B])} HWC values per pair. CSV rows {counts}")
+    if len(variants) == 2:
+        require(outputs[B] == outputs[E], f"conv{layer} B/B vs E/E mismatch")
+        print(f"OK conv{layer} B/B vs E/E: {len(outputs[B])} HWC values per pair. CSV rows {counts}")
+    else:
+        print(f"OK conv{layer}: {len(outputs[variants[0]])} HWC values. CSV rows {counts}")
     return totals, outputs
 
 
@@ -243,35 +246,35 @@ def first_use(model, cases, name):
     return first
 
 
-def check_handoff(folder, mid, model, cases):
-    path = folder / "p8g13c_handoff.csv"
-    seen = {name: set() for name in BE}
-    first = {name: first_use(model, cases, name) for name in BE}
+def check_handoff(folder, mid, model, cases, variants=BE, prefix="p8g13c_"):
+    path = folder / (prefix + "handoff.csv")
+    seen = {name: set() for name in variants}
+    first = {name: first_use(model, cases, name) for name in variants}
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         require(reader.fieldnames == HANDOFF_HEADER, "handoff header")
         for row in reader:
             name, i = row["variant"], int(row["hwc"])
-            require(name in BE and i in mid[name] and i not in seen[name] and
+            require(name in variants and i in mid[name] and i not in seen[name] and
                     None not in row and None not in row.values(), f"bad handoff key {name} HWC={i}")
             g11.compare_counts(row, dict(conv1_value=mid[name][i], conv2_input=mid[name][i],
                                          first_tile=first[name][i-i%ref.C]), f"{name} handoff HWC={i}")
             seen[name].add(i)
-    for name in BE:
+    for name in variants:
         require(len(seen[name]) == len(first[name])*ref.C, f"{name}: incomplete activation coverage")
         if cases == CASES:
             require(seen[name] == set(mid[name]), f"{name}: missing conv1 -> conv2 handoff")
-    print(f"OK actual conv2 activation writes vs same-run conv1 readback: {len(seen[B])} HWC per pair")
+    print(f"OK actual conv2 activation writes vs same-run conv1 readback: {len(seen[variants[0]])} HWC per pair")
     return seen
 
 
-def check_block_times(folder, totals, seen, cases):
+def check_block_times(folder, totals, seen, cases, variants=BE, prefix="p8g13c_"):
     blocks = {}
     previous_end = -1
-    with (folder / "p8g13c_block_cycles.csv").open(newline="", encoding="utf-8-sig") as stream:
+    with (folder / (prefix + "block_cycles.csv")).open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
         require(reader.fieldnames == BLOCK, "block timing header")
-        for name in BE:
+        for name in variants:
             record = g11.next_row(reader, name)
             want = block_totals(totals, name)
             want["conv2_input_valid"] = len(seen[name])
@@ -287,7 +290,7 @@ def check_block_times(folder, totals, seen, cases):
             blocks[name] = {k: int(record[k]) for k in want}
         require(next(reader, None) is None, "extra block timing rows")
     if cases == CASES:
-        require(sum(r["conv1_tiles"]+r["conv2_tiles"] for r in blocks.values()) == 2048,
+        require(sum(r["conv1_tiles"]+r["conv2_tiles"] for r in blocks.values()) == 1024*len(variants),
                 "missing block Tiles")
     return blocks
 

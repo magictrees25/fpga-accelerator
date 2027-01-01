@@ -1,0 +1,4 @@
+variant,source,conv1_cycles,conv2_cycles,block31_cycles,network_cycles,baseline,saved_vs_base,reduction_pct,speedup
+F_CC,historical,24309227,24309227,48618479,451477354,F_CC,0,0.000000,1.000000
+G_BB,measured,23260651,23260651,46521327,449380202,F_CC,2097152,0.464509,1.004667
+G_EE,measured,17811691,17811691,35623407,438482282,F_CC,12995072,2.878344,1.029636

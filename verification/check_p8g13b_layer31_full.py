@@ -49,7 +49,7 @@ def check_inputs():
     return data, mid
 
 
-def check_reference(data, mid):
+def check_reference(data, mid, expected_residual=(22182, 13728)):
     """Recompute the four partial sums and the residual result at every HWC address."""
     channels = conv2.C
     changed = []
@@ -69,9 +69,9 @@ def check_reference(data, mid):
         value = conv2.relu(q + data["input"][i])
         require(value == data["output"][PLANE + i], f"conv2 reference HWC {i}")
         changed.append(int(value != conv2.relu(q)))
-    require(sum(v != 0 for v in data["input"]) == 22182 and sum(changed) == 13728,
-            "residual signature mismatch")
-    print("OK full integer reference: 50176 HWC, 4 sums each, 22182 nonzero X, 13728 changed")
+    nonzero, altered = sum(v != 0 for v in data["input"]), sum(changed)
+    require((nonzero, altered) == expected_residual, "residual signature mismatch")
+    print(f"OK full integer reference: 50176 HWC, 4 sums each, {nonzero} nonzero X, {altered} changed")
     return changed
 
 

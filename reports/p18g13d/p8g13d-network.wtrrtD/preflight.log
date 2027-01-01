@@ -1,0 +1,13 @@
+OK  F3 reference: 38 RTL + 18 TB + 86 MEM (9 dirs), G12 driver inputs
+OK  F_CC live-transfer records=8 HWC=752640 logits=1000 block=48618479 network=451477354
+OK  F_AA live-transfer records=8 HWC=752640 logits=1000 block=95804399 network=498663274
+OK conv1 integer reference: 50176 HWC, four partial sums each
+OK full integer reference: 50176 HWC, 4 sums each, 22213 nonzero X, 13737 changed
+OK P7-M: masked bytes conv1=317088 conv2=186272; both block timings match G13c
+PASS: P8-G13d preflight (predictions only)
+HISTORICAL F_CC conv1=24309227 conv2=24309227 block=48618479 network=451477354
+PREDICTION G_BB conv1=23260651 conv2=23260651 block=46521327 network=449380202
+PREDICTION G_EE conv1=17811691 conv2=17811691 block=35623407 network=438482282
+PREDICTION F_CC->G_BB saved=2097152 reduction=0.464509% speedup=1.004667x
+PREDICTION G_BB->G_EE saved=10897920 reduction=2.425100% speedup=1.024854x
+PREDICTION F_CC->G_EE saved=12995072 reduction=2.878344% speedup=1.029636x

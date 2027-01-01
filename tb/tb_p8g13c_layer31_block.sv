@@ -4,7 +4,9 @@
 // output buffers and coverage. The only writer of the conv2 input plane is
 // the active sweep, using its own checked conv1 read responses.
 module p8g13c_layer31_block_case #(
-    parameter bit SKIP = 0
+    parameter bit SKIP = 0,
+    parameter int EXPECTED_NONZERO_SKIP = 22182,
+    parameter int EXPECTED_SHORTCUT_CHANGES = 13728
 ) (
     input logic clk, run_block,
     input int perf1, segments1, groups1, reads1, cycles1,
@@ -201,7 +203,8 @@ module p8g13c_layer31_block_case #(
             $fflush(cycles1);
         end else begin
             if (final_count != PLANE || input_count != PLANE ||
-                nonzero_skip != 22182 || shortcut_changes != 13728 || skip_preloads != TILES*POSITIONS)
+                nonzero_skip != EXPECTED_NONZERO_SKIP || shortcut_changes != EXPECTED_SHORTCUT_CHANGES ||
+                skip_preloads != TILES*POSITIONS)
                 $fatal(1, "P8-G13c %s incomplete conv2 input, output or residual coverage", VARIANT);
             $fdisplay(cycles2, "%s,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
                       VARIANT, tiles, releases, valid_count, tail_count, stale_words, stale_hits,
