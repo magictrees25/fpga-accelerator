@@ -1,0 +1,519 @@
+{
+    "CompUnits": {
+        "amcQw_d": {
+            "mode": 4,
+            "out": "objs/amcQw_d.o",
+            "mod": "...MASTER...",
+            "bytes": 8399,
+            "checksum": 0
+        },
+        "zCfVh_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "zCfVh_d.o",
+            "mod": "output_bram_0001",
+            "bytes": 12546,
+            "checksum": 0
+        },
+        "Rsmi6_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "Rsmi6_d.o",
+            "mod": "fpga_system_top_p8c_layer4_0_block_tile_0000",
+            "bytes": 63630,
+            "checksum": 0
+        },
+        "Vpv6f_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "Vpv6f_d.o",
+            "mod": "p8cd_p7n_head",
+            "bytes": 125612,
+            "checksum": 0
+        },
+        "H9k27_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "H9k27_d.o",
+            "mod": "mac_unit",
+            "bytes": 13675,
+            "checksum": 0
+        },
+        "UrTjb_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "UrTjb_d.o",
+            "mod": "tb_p8g13d_p7o_full_network_bb",
+            "bytes": 281935,
+            "checksum": 0
+        },
+        "reYIK_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "reYIK_d.o",
+            "mod": "std",
+            "bytes": 32494,
+            "checksum": 0
+        },
+        "bqs4M_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "bqs4M_d.o",
+            "mod": "k_tile_controller",
+            "bytes": 16875,
+            "checksum": 0
+        },
+        "F5rUV_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "F5rUV_d.o",
+            "mod": "pkg_accelerator",
+            "bytes": 10334,
+            "checksum": 0
+        },
+        "DKrtK_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "DKrtK_d.o",
+            "mod": "conv_weight_bram_reader_p5_shared_0000",
+            "bytes": 26563,
+            "checksum": 0
+        },
+        "j1U7Q_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "j1U7Q_d.o",
+            "mod": "systolic_array_p2_0000",
+            "bytes": 150441,
+            "checksum": 0
+        },
+        "wzpvM_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "wzpvM_d.o",
+            "mod": "conv_activation_bram_shared_p5_0000_0000",
+            "bytes": 19495,
+            "checksum": 0
+        },
+        "Bd8xZ_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "Bd8xZ_d.o",
+            "mod": "p8g13a_conv2_fixture",
+            "bytes": 25196,
+            "checksum": 0
+        },
+        "vaWCD_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "vaWCD_d.o",
+            "mod": "p8f_layer31_fixture",
+            "bytes": 21376,
+            "checksum": 0
+        },
+        "NCLat_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "NCLat_d.o",
+            "mod": "k_tile_controller_p2",
+            "bytes": 24228,
+            "checksum": 0
+        },
+        "LrI8t_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "LrI8t_d.o",
+            "mod": "requant_branch_p8b",
+            "bytes": 18800,
+            "checksum": 0
+        },
+        "DFWbY_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "DFWbY_d.o",
+            "mod": "requant_branch_p7b",
+            "bytes": 18965,
+            "checksum": 0
+        },
+        "AyL6g_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "AyL6g_d.o",
+            "mod": "requant_branch_p7b_0000",
+            "bytes": 18970,
+            "checksum": 0
+        },
+        "I2C5C_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "I2C5C_d.o",
+            "mod": "requant_residual_p7",
+            "bytes": 17143,
+            "checksum": 0
+        },
+        "UxFaQ_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "UxFaQ_d.o",
+            "mod": "p8f_layer31_tile_perf",
+            "bytes": 9361,
+            "checksum": 0
+        },
+        "gi6tx_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "gi6tx_d.o",
+            "mod": "p8d_layer41_conv1_8tiles_fixture",
+            "bytes": 22503,
+            "checksum": 0
+        },
+        "yfDnc_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "yfDnc_d.o",
+            "mod": "systolic_array_0000",
+            "bytes": 124079,
+            "checksum": 0
+        },
+        "CE3LN_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "CE3LN_d.o",
+            "mod": "fpga_system_top_p7_residual_tile_0000",
+            "bytes": 111224,
+            "checksum": 0
+        },
+        "FnTZf_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "FnTZf_d.o",
+            "mod": "tb_fpga_system_top_p7d_layer2_1_block",
+            "bytes": 102783,
+            "checksum": 0
+        },
+        "uWePs_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "uWePs_d.o",
+            "mod": "fpga_system_top_p7b_downsample_tile_0000",
+            "bytes": 51585,
+            "checksum": 0
+        },
+        "RHKrr_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "RHKrr_d.o",
+            "mod": "p8d_layer41_block_stage_0001",
+            "bytes": 130177,
+            "checksum": 0
+        },
+        "LTIJU_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "LTIJU_d.o",
+            "mod": "fpga_system_top_p8g9_layer31_shape_tile_0000",
+            "bytes": 99134,
+            "checksum": 0
+        },
+        "QRNtc_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "QRNtc_d.o",
+            "mod": "tb_fpga_system_top_p7b_layer2_block_0000",
+            "bytes": 213566,
+            "checksum": 0
+        },
+        "F9Cz9_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "F9Cz9_d.o",
+            "mod": "tb_fpga_system_top_p7e_layer3_0_block",
+            "bytes": 146753,
+            "checksum": 0
+        },
+        "sIaTz_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "sIaTz_d.o",
+            "mod": "p8d_layer41_block_fixture",
+            "bytes": 23730,
+            "checksum": 0
+        },
+        "iMRpU_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "iMRpU_d.o",
+            "mod": "tb_fpga_system_top_p8de_p7n_layer4_head_0000",
+            "bytes": 427535,
+            "checksum": 0
+        },
+        "S5J2r_d": {
+            "archive": "archive.0/_1567_archive_1.a",
+            "mode": 4,
+            "out": "S5J2r_d.o",
+            "mod": "p8g13d_layer31_chain",
+            "bytes": 451898,
+            "checksum": 0
+        }
+    },
+    "Modules": {
+        "...MASTER...": {},
+        "conv_activation_bram_shared_p5_0000_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "std": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "mac_unit": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8cd_p7n_head": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "k_tile_controller_p2": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_residual_p7": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "pkg_accelerator": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "systolic_array_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "fpga_system_top_p7_residual_tile_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_branch_p8b": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "conv_weight_bram_reader_p5_shared_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8g13d_layer31_chain": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "systolic_array_p2_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_fpga_system_top_p7d_layer2_1_block": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "output_bram_0001": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_branch_p7b": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_p8g13d_p7o_full_network_bb": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "requant_branch_p7b_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8g13a_conv2_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "fpga_system_top_p8c_layer4_0_block_tile_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8f_layer31_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "k_tile_controller": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "fpga_system_top_p7b_downsample_tile_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "fpga_system_top_p8g9_layer31_shape_tile_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8f_layer31_tile_perf": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_fpga_system_top_p7b_layer2_block_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_fpga_system_top_p7e_layer3_0_block": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8d_layer41_block_stage_0001": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8d_layer41_block_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "p8d_layer41_conv1_8tiles_fixture": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        },
+        "tb_fpga_system_top_p8de_p7n_layer4_head_0000": {
+            "Compiled": "Yes",
+            "Compiled Times": 1
+        }
+    },
+    "reusePaths": {},
+    "ObjArchives": [
+        {
+            "archive": "archive.0/_1567_archive_1.a",
+            "size": 2812606,
+            "objects": [
+                [
+                    "reYIK_d.o",
+                    32494
+                ],
+                [
+                    "F5rUV_d.o",
+                    10334
+                ],
+                [
+                    "wzpvM_d.o",
+                    19495
+                ],
+                [
+                    "DKrtK_d.o",
+                    26563
+                ],
+                [
+                    "H9k27_d.o",
+                    13675
+                ],
+                [
+                    "j1U7Q_d.o",
+                    150441
+                ],
+                [
+                    "NCLat_d.o",
+                    24228
+                ],
+                [
+                    "zCfVh_d.o",
+                    12546
+                ],
+                [
+                    "LrI8t_d.o",
+                    18800
+                ],
+                [
+                    "DFWbY_d.o",
+                    18965
+                ],
+                [
+                    "AyL6g_d.o",
+                    18970
+                ],
+                [
+                    "Rsmi6_d.o",
+                    63630
+                ],
+                [
+                    "bqs4M_d.o",
+                    16875
+                ],
+                [
+                    "yfDnc_d.o",
+                    124079
+                ],
+                [
+                    "I2C5C_d.o",
+                    17143
+                ],
+                [
+                    "CE3LN_d.o",
+                    111224
+                ],
+                [
+                    "uWePs_d.o",
+                    51585
+                ],
+                [
+                    "LTIJU_d.o",
+                    99134
+                ],
+                [
+                    "QRNtc_d.o",
+                    213566
+                ],
+                [
+                    "FnTZf_d.o",
+                    102783
+                ],
+                [
+                    "F9Cz9_d.o",
+                    146753
+                ],
+                [
+                    "sIaTz_d.o",
+                    23730
+                ],
+                [
+                    "RHKrr_d.o",
+                    130177
+                ],
+                [
+                    "gi6tx_d.o",
+                    22503
+                ],
+                [
+                    "Vpv6f_d.o",
+                    125612
+                ],
+                [
+                    "iMRpU_d.o",
+                    427535
+                ],
+                [
+                    "vaWCD_d.o",
+                    21376
+                ],
+                [
+                    "UxFaQ_d.o",
+                    9361
+                ],
+                [
+                    "Bd8xZ_d.o",
+                    25196
+                ],
+                [
+                    "S5J2r_d.o",
+                    451898
+                ],
+                [
+                    "UrTjb_d.o",
+                    281935
+                ]
+            ]
+        }
+    ]
+}

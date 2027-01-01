@@ -1,0 +1,302 @@
+{
+    "MlibObjs": {},
+    "CompileStrategy": "fullobj",
+    "CurCompileModules": [
+        "...MASTER...",
+        "...MASTER...",
+        "std",
+        "std",
+        "pkg_accelerator",
+        "pkg_accelerator",
+        "conv_activation_bram_shared_p5_0000_0000",
+        "conv_activation_bram_shared_p5_0000_0000",
+        "conv_weight_bram_reader_p5_shared_0000",
+        "conv_weight_bram_reader_p5_shared_0000",
+        "mac_unit",
+        "mac_unit",
+        "systolic_array_p2_0000",
+        "systolic_array_p2_0000",
+        "k_tile_controller_p2",
+        "k_tile_controller_p2",
+        "output_bram_0001",
+        "output_bram_0001",
+        "requant_branch_p8b",
+        "requant_branch_p8b",
+        "requant_branch_p7b",
+        "requant_branch_p7b",
+        "requant_branch_p7b_0000",
+        "requant_branch_p7b_0000",
+        "fpga_system_top_p8c_layer4_0_block_tile_0000",
+        "fpga_system_top_p8c_layer4_0_block_tile_0000",
+        "k_tile_controller",
+        "k_tile_controller",
+        "systolic_array_0000",
+        "systolic_array_0000",
+        "requant_residual_p7",
+        "requant_residual_p7",
+        "fpga_system_top_p7_residual_tile_0000",
+        "fpga_system_top_p7_residual_tile_0000",
+        "fpga_system_top_p7b_downsample_tile_0000",
+        "fpga_system_top_p7b_downsample_tile_0000",
+        "fpga_system_top_p8g9_layer31_shape_tile_0000",
+        "fpga_system_top_p8g9_layer31_shape_tile_0000",
+        "tb_fpga_system_top_p7b_layer2_block_0000",
+        "tb_fpga_system_top_p7b_layer2_block_0000",
+        "tb_fpga_system_top_p7d_layer2_1_block",
+        "tb_fpga_system_top_p7d_layer2_1_block",
+        "tb_fpga_system_top_p7e_layer3_0_block",
+        "tb_fpga_system_top_p7e_layer3_0_block",
+        "p8d_layer41_block_fixture",
+        "p8d_layer41_block_fixture",
+        "p8d_layer41_block_stage_0001",
+        "p8d_layer41_block_stage_0001",
+        "p8d_layer41_conv1_8tiles_fixture",
+        "p8d_layer41_conv1_8tiles_fixture",
+        "p8cd_p7n_head",
+        "p8cd_p7n_head",
+        "tb_fpga_system_top_p8de_p7n_layer4_head_0000",
+        "tb_fpga_system_top_p8de_p7n_layer4_head_0000",
+        "p8f_layer31_fixture",
+        "p8f_layer31_fixture",
+        "p8f_layer31_tile_perf",
+        "p8f_layer31_tile_perf",
+        "p8g13a_conv2_fixture",
+        "p8g13a_conv2_fixture",
+        "p8g13d_layer31_chain",
+        "p8g13d_layer31_chain",
+        "tb_p8g13d_p7o_full_network_ee",
+        "tb_p8g13d_p7o_full_network_ee"
+    ],
+    "NameTable": {
+        "fpga_system_top_p7_residual_tile_0000": [
+            "fpga_system_top_p7_residual_tile_0000",
+            "CE3LN",
+            "module"
+        ],
+        "tb_p8g13d_p7o_full_network_ee": [
+            "tb_p8g13d_p7o_full_network_ee",
+            "C3PeJ",
+            "module"
+        ],
+        "...MASTER...": [
+            "SIM",
+            "amcQw",
+            "module"
+        ],
+        "fpga_system_top_p8g9_layer31_shape_tile_0000": [
+            "fpga_system_top_p8g9_layer31_shape_tile_0000",
+            "LTIJU",
+            "module"
+        ],
+        "systolic_array_p2_0000": [
+            "systolic_array_p2_0000",
+            "j1U7Q",
+            "module"
+        ],
+        "p8f_layer31_tile_perf": [
+            "p8f_layer31_tile_perf",
+            "UxFaQ",
+            "module"
+        ],
+        "mac_unit": [
+            "mac_unit",
+            "H9k27",
+            "module"
+        ],
+        "std": [
+            "std",
+            "reYIK",
+            "module"
+        ],
+        "conv_activation_bram_shared_p5_0000_0000": [
+            "conv_activation_bram_shared_p5_0000_0000",
+            "wzpvM",
+            "module"
+        ],
+        "p8d_layer41_conv1_8tiles_fixture": [
+            "p8d_layer41_conv1_8tiles_fixture",
+            "gi6tx",
+            "module"
+        ],
+        "pkg_accelerator": [
+            "pkg_accelerator",
+            "F5rUV",
+            "module"
+        ],
+        "requant_branch_p8b": [
+            "requant_branch_p8b",
+            "LrI8t",
+            "module"
+        ],
+        "p8d_layer41_block_fixture": [
+            "p8d_layer41_block_fixture",
+            "sIaTz",
+            "module"
+        ],
+        "conv_weight_bram_reader_p5_shared_0000": [
+            "conv_weight_bram_reader_p5_shared_0000",
+            "DKrtK",
+            "module"
+        ],
+        "fpga_system_top_p8c_layer4_0_block_tile_0000": [
+            "fpga_system_top_p8c_layer4_0_block_tile_0000",
+            "Rsmi6",
+            "module"
+        ],
+        "tb_fpga_system_top_p8de_p7n_layer4_head_0000": [
+            "tb_fpga_system_top_p8de_p7n_layer4_head_0000",
+            "iMRpU",
+            "module"
+        ],
+        "systolic_array_0000": [
+            "systolic_array_0000",
+            "yfDnc",
+            "module"
+        ],
+        "k_tile_controller_p2": [
+            "k_tile_controller_p2",
+            "NCLat",
+            "module"
+        ],
+        "output_bram_0001": [
+            "output_bram_0001",
+            "zCfVh",
+            "module"
+        ],
+        "tb_fpga_system_top_p7e_layer3_0_block": [
+            "tb_fpga_system_top_p7e_layer3_0_block",
+            "F9Cz9",
+            "module"
+        ],
+        "requant_branch_p7b": [
+            "requant_branch_p7b",
+            "DFWbY",
+            "module"
+        ],
+        "requant_branch_p7b_0000": [
+            "requant_branch_p7b_0000",
+            "AyL6g",
+            "module"
+        ],
+        "k_tile_controller": [
+            "k_tile_controller",
+            "bqs4M",
+            "module"
+        ],
+        "p8g13d_layer31_chain": [
+            "p8g13d_layer31_chain",
+            "S5J2r",
+            "module"
+        ],
+        "requant_residual_p7": [
+            "requant_residual_p7",
+            "I2C5C",
+            "module"
+        ],
+        "p8f_layer31_fixture": [
+            "p8f_layer31_fixture",
+            "vaWCD",
+            "module"
+        ],
+        "p8d_layer41_block_stage_0001": [
+            "p8d_layer41_block_stage_0001",
+            "RHKrr",
+            "module"
+        ],
+        "fpga_system_top_p7b_downsample_tile_0000": [
+            "fpga_system_top_p7b_downsample_tile_0000",
+            "uWePs",
+            "module"
+        ],
+        "p8g13a_conv2_fixture": [
+            "p8g13a_conv2_fixture",
+            "Bd8xZ",
+            "module"
+        ],
+        "tb_fpga_system_top_p7b_layer2_block_0000": [
+            "tb_fpga_system_top_p7b_layer2_block_0000",
+            "QRNtc",
+            "module"
+        ],
+        "tb_fpga_system_top_p7d_layer2_1_block": [
+            "tb_fpga_system_top_p7d_layer2_1_block",
+            "FnTZf",
+            "module"
+        ],
+        "p8cd_p7n_head": [
+            "p8cd_p7n_head",
+            "Vpv6f",
+            "module"
+        ]
+    },
+    "PrevCompiledModules": {},
+    "Misc": {
+        "daidir_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/verification_results/vcs/p8g13d-network.wtrrtD/net_ee/simv.daidir",
+        "cwd": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/verification_results/vcs/p8g13d-network.wtrrtD/net_ee",
+        "daidir": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/verification_results/vcs/p8g13d-network.wtrrtD/net_ee/simv.daidir",
+        "csrc": "csrc",
+        "csrc_abs": "/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/verification_results/vcs/p8g13d-network.wtrrtD/net_ee/csrc",
+        "default_output_dir": "csrc",
+        "archive_dir": "archive.0"
+    },
+    "stat": {
+        "ru_self_cgstart": {
+            "ru_nivcsw": 3,
+            "ru_nvcsw": 302,
+            "ru_utime_sec": 1.2388440000000001,
+            "ru_stime_sec": 0.065361000000000002,
+            "ru_minflt": 19576,
+            "ru_maxrss_kb": 75100,
+            "ru_majflt": 0
+        },
+        "ru_childs_cgstart": {
+            "ru_nivcsw": 0,
+            "ru_nvcsw": 0,
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.0,
+            "ru_minflt": 0,
+            "ru_maxrss_kb": 0,
+            "ru_majflt": 0
+        },
+        "totalObjSize": 3031662,
+        "nMops": 215663,
+        "ru_childs_end": {
+            "ru_nivcsw": 0,
+            "ru_nvcsw": 0,
+            "ru_utime_sec": 0.0,
+            "ru_stime_sec": 0.0,
+            "ru_minflt": 0,
+            "ru_maxrss_kb": 0,
+            "ru_majflt": 0
+        },
+        "quadSpeed": 90698.447592683064,
+        "nQuads": 80205,
+        "mopSpeed": 243878.80185999387,
+        "ru_self_end": {
+            "ru_nivcsw": 3,
+            "ru_nvcsw": 736,
+            "ru_utime_sec": 2.123148,
+            "ru_stime_sec": 0.092267000000000002,
+            "ru_minflt": 26962,
+            "ru_maxrss_kb": 82576,
+            "ru_majflt": 0
+        },
+        "outputSizePerQuad": 37.0,
+        "mop/quad": 2.6888972009226357,
+        "Frontend(%)": 58.349394389839993,
+        "CodeGen(%)": 41.650605610160007
+    },
+    "CurCompileUdps": {},
+    "SIMBData": {
+        "out": "amcQwB.o",
+        "bytes": 206475
+    },
+    "LVLData": [
+        "SIM"
+    ],
+    "PEModules": [],
+    "CompileProcesses": [
+        "cgproc.16859.json"
+    ],
+    "CompileStatus": "Successful"
+}

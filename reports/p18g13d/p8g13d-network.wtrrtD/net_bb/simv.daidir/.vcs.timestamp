@@ -1,0 +1,254 @@
+0 
+88
+-Mamsrun=
+-Masflags=
+-Mcc=gcc
+-Mcfl= -pipe -fPIC -O -I/home/dell/Synopsys_EDA_Tools/vcs2016/include
+-Mcplusplus=g++
+-Mcrt0=
+-Mcrtn=
+-Mcsrc=
+-Mexternalobj=
+-Mldflags= -rdynamic
+-Mobjects= /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvirsim.so /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/liberrorinf.so /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libsnpsmalloc.so
+-Mout=simv
+-Msaverestoreobj=/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/vcs_save_restore_new.o
+-Msyslibs=-ldl
+-Mvcsaceobjs=
+-Mxcflags= -pipe -fPIC -I/home/dell/Synopsys_EDA_Tools/vcs2016/include
+-full64
+-gen_obj
+-l
+-o simv
+-picarchive
+-sverilog
+-top
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_outmem.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_p5_multimode.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_bram_shared_p5.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_line_buffer_p3.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_addr_gen.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p3.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_1x1.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_3x3s2.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader_p5_shared.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_conv1_7x7_tile_p1.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7_residual_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7b_downsample_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7e_layer3_0_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7g_layer4_0_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7i_classification_head.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7j_stem_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8c_layer4_0_block_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8e_layer4_1_conv1_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8g9_layer31_shape_tile.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem_p2.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller_p2.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/mac_unit.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/output_bram.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/pkg_accelerator.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p7b.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p8b.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_residual_p7.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_fmap_bram.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_weight_bram.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array_p2.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g11_layer31_tile_case.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13a_conv2_fixture.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13b_layer31_conv2_tile_case.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13d_layer31_chain.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7b_layer2_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7c_layer1_chain.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7d_layer2_1_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7e_layer3_0_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7g_layer4_0_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7h_layer4_1_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7i_classification_head.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7j_stem.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8c_layer4_0_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8cd_p7n_layer4_head.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_conv1_8tiles.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8de_p7n_layer4_head.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_conv1_8tiles.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13c_layer31_block.sv
+/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13d_p7o_full_network.sv
+/home/dell/Synopsys_EDA_Tools/vcs2016/linux64/bin/vcs1
+compile.log
+tb_p8g13d_p7o_full_network_bb
+93
+sysc_uni_pwd=/UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/verification_results/vcs/p8g13d-network.wtrrtD/net_bb
+pulsic_LICENSE=5053@localhost
+XMODIFIERS=@im=ibus
+XDG_SESSION_ID=c25
+XDG_RUNTIME_DIR=/run/user/9003
+XDG_MENU_PREFIX=gnome-
+XDG_DATA_DIRS=/home/jiang_group_stu/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+XDG_CURRENT_DESKTOP=GNOME
+XCELIUMMAIN_HOME=/home/dell/Cadence_EDA_Tools/XCELIUMMAIN20.09.009
+W3264_NO_HOST_CHECK=1
+VTE_VERSION=5204
+VRST_HOME=/home/dell/Cadence_EDA_Tools/Cadence_INCISIV152/INCISIV152
+VNCDESKTOP=poweredge840:4 (jiang_group_stu)
+VMR_MODE_FLAG=64
+VERDI_HOME=/home/dell/Synopsys_EDA_Tools/verdi2016
+VCS_MX_HOME_INTERNAL=1
+VCS_MODE_FLAG=64
+VCS_LOG_FILE=compile.log
+VCS_HOME=/home/dell/Synopsys_EDA_Tools/vcs2016
+VCS_DEPTH=0
+VCS_ARG_ADDED_FOR_TMP=1
+VCS_ARCH_OVERRIDE=linux
+VCS_ARCH=linux64
+UNAME=/bin/uname
+TOOL_HOME=/home/dell/Synopsys_EDA_Tools/vcs2016/linux64
+SYNOPSYS=/home/dell/Synopsys_EDA_Tools/dc2016
+SSH_AUTH_SOCK=/run/user/9003/keyring/ssh
+SSH_AGENT_PID=7861
+SPECTRE_HOME=/home/dell/Cadence_EDA_Tools/SPECTRE20.10.534
+SPECTRE_DEFAULTS=-E
+SPECMAN_HOME=/home/dell/Cadence_EDA_Tools/Cadence_INCISIV152/INCISIV152/components/sn
+SPECMAN_DIR=/home/dell/Cadence_EDA_Tools/Cadence_INCISIV152/INCISIV152/components/sn/
+SESSION_MANAGER=local/unix:@/tmp/.ICE-unix/7168,unix/unix:/tmp/.ICE-unix/7168
+SCRNAME=vcs
+SCRIPT_NAME=vcs
+QT_IM_MODULE=ibus
+QT_GRAPHICSSYSTEM_CHECKED=1
+QTLIB=/usr/lib64/qt-3.3/lib
+QTINC=/usr/lib64/qt-3.3/include
+QTDIR=/usr/lib64/qt-3.3
+PT_HOME=/home/dell/Synopsys_EDA_Tools/pt2016
+PASHOME=/home/dell/Cadence_EDA_Tools/PAS03.05.003
+OVA_UUM=0
+NOVAS_HOME=/home/dell/Synopsys_EDA_Tools/verdi2016
+MGLS_LICENSE_FILE=/home/dell/Mentor_EDA_Tools/license/license.dat
+MGC_LIB_PATH=/home/dell/Mentor_EDA_Tools/Calibre_2021.2_28.15/aoi_cal_2021.2_28.15/lib
+MGC_HOME=/home/dell/Mentor_EDA_Tools/Calibre_2021.2_28.15/aoi_cal_2021.2_28.15
+MGC_CALIBRE_REALTIME_VIRTUOSO_ENABLED=1
+MENTOR_HOME=/home/dell/Mentor_EDA_Tools
+MC_PATH=/UserData/jiang_group/pub_space/lib/smic55/MemCompiler/S55NLLGSPH
+MC_HOME=/UserData/jiang_group/pub_space/lib/ts/sram/TSMCHOME/sram/Compiler/tsn40lpd303spsram_20100400_260a
+MC2_INSTALL_DIR=/UserData/jiang_group/pub_space/lib/ts/sram/TSMCHOME/sram/Compiler/tsn40lpd303spsram_20100400_260a/MC2_2010.04.00.b
+LESSOPEN=||/usr/bin/lesspipe.sh %s
+LC_HOME=/home/dell/Synopsys_EDA_Tools/lc2016
+LC_ALL=C
+JAVA_HOME=/usr/java/jdk
+INNOVUS_HOME=/home/dell/Cadence_EDA_Tools/INNOVUS20.10.000
+INCISIVDIR=/home/dell/Cadence_EDA_Tools/Cadence_INCISIV152/INCISIV152
+IMSETTINGS_MODULE=none
+IMSETTINGS_INTEGRATE_DESKTOP=yes
+HISTCONTROL=ignoredups
+GNOME_TERMINAL_SERVICE=:1.297
+GNOME_TERMINAL_SCREEN=/org/gnome/Terminal/screen/ab0a0efa_2fdf_443f_aaef_05014b72f49d
+GNOME_SHELL_SESSION_MODE=classic
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+GIT_HOME=/usr/local/git/bin
+FM_HOME=/home/dell/Synopsys_EDA_Tools/fm2015
+DC_HOME=/home/dell/Synopsys_EDA_Tools/dc2016
+DBUS_STARTER_BUS_TYPE=session
+DBUS_STARTER_ADDRESS=unix:abstract=/tmp/dbus-kh9smKDcLH,guid=75906976a2f13213b9ee06936a966a2f
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-kh9smKDcLH,guid=75906976a2f13213b9ee06936a966a2f
+COLORTERM=truecolor
+CDS_SPECTRE_FBENABLE=1
+CDS_SPECTRERF_FBENABLE=1
+CDS_ROOT=/home/dell/Cadence_EDA_Tools/IC06.18.250
+CDS_Netlisting_Mode=Analog
+CDS_LOAD_ENV=CWD
+CDS_LIC_ONLY=1
+CDS_LIC_FILE=/home/dell/Cadence_EDA_Tools/license/license.dat
+CDS_INST_DIR=/home/dell/Cadence_EDA_Tools/IC06.18.250
+CDS_HOME=/home/dell/Cadence_EDA_Tools/IC06.18.250
+CDS_ENABLE_VMS=1
+CDS_AUTO_64BIT=ALL
+CDSROOT=/home/dell/Cadence_EDA_Tools/IC06.18.250
+CDSHOME=/home/dell/Cadence_EDA_Tools/IC06.18.250
+CDSDIR=/home/dell/Cadence_EDA_Tools/IC06.18.250
+CDS=/home/dell/Cadence_EDA_Tools/IC06.18.250
+CALIBRE_HOME=/home/dell/Mentor_EDA_Tools/Calibre_2021.2_28.15/aoi_cal_2021.2_28.15
+CALIBRE_ENABLE_SKILL_PEXBA_MODE=1
+CADHOME=/home/dell/Cadence_EDA_Tools
+CADENCE_DIR=/home/dell/Cadence_EDA_Tools/IC06.18.250
+ASSURAHOME=/home/dell/Cadence_EDA_Tools/ASSURA04.16.001
+ALTOSHOME=/UserData/LIBERATE232/cadence/LIBERATE232
+0
+62
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13d_p7o_full_network.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13d_layer31_chain.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_p8g13c_layer31_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13b_layer31_conv2_tile_case.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g13a_conv2_fixture.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/p8g11_layer31_tile_case.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8f_layer3_1_tile_perf.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8de_p7n_layer4_head.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8cd_p7n_layer4_head.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8e_layer4_1_conv1_8tiles.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_conv1_8tiles.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8d_layer4_1_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8bc_p7n_layer4_head.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7e_layer3_0_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7d_layer2_1_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7b_layer2_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7c_layer1_chain.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7j_stem.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7i_classification_head.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7h_layer4_1_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p8c_layer4_0_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/tb/tb_fpga_system_top_p7g_layer4_0_block.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8g9_layer31_shape_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8e_layer4_1_conv1_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7e_layer3_0_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7b_downsample_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7_residual_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_p5_multimode.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem_p2.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_3x3s2.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p4_1x1.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader_p3.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_line_buffer_p3.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7j_stem_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_residual_p7.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_conv1_7x7_tile_p1.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top_outmem.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_accelerator_top.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/gemm_mn_controller_mem.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_bram_reader.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_addr_gen.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7i_classification_head.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8c_layer4_0_block_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p7g_layer4_0_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p7b.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_reuse4_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/fpga_system_top_p8f_layer3_1_position_tile.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/requant_branch_p8b.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/output_bram.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/k_tile_controller_p2.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/systolic_array_p2.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/mac_unit.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_weight_bram_reader_p5_shared.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/conv_activation_bram_shared_p5.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_weight_bram.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/sync_fmap_bram.sv
+1798735030 /UserData/jiang_group/stu_space/bsc_space/resnet18/resnet18_p8g13d_network_vcs/rtl/pkg_accelerator.sv
+4
+0 
+1464147802 /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libvirsim.so
+1464147272 /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/liberrorinf.so
+1464147248 /home/dell/Synopsys_EDA_Tools/vcs2016/linux64/lib/libsnpsmalloc.so
+1798751739 simv.daidir
